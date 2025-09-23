@@ -27,7 +27,7 @@ public class GameStateContext {
   private GameState gameState;
   private Timeline gameTimer;
   private Timeline verdictTimer; // Add this field
-  private int timeRemaining = 120; // 2 minutes in seconds
+  private int timeRemaining = 300; // 5 minutes in seconds
   private boolean gameEnded = false;
   private boolean timeExpiredMessagePlayed = false;
   private boolean verdictMade = false; // Flag to prevent duplicate verdict timer messages
@@ -58,7 +58,7 @@ public class GameStateContext {
     startGameTimer();
   }
 
-  /** Starts the 2-minute game timer that counts down. */
+  /** Starts the 5-minute game timer that counts down. */
   private void startGameTimer() {
     gameTimer =
         new Timeline(
@@ -84,13 +84,13 @@ public class GameStateContext {
     timeExpiredMessagePlayed = true;
     gameTimer.stop();
     setState(guessingState);
-    TextToSpeech.speak("Time is up! You have 10 seconds to make your verdict!");
+    TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
 
-    // Start 10-second verdict timer
+    // Start 60-second verdict timer
     verdictTimer =
         new Timeline(
             new KeyFrame(
-                Duration.seconds(10),
+                Duration.seconds(60),
                 e -> {
                   if (!isGameOver() && !verdictMade) {
                     TextToSpeech.speak(
