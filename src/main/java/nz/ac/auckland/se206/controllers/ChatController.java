@@ -185,11 +185,32 @@ public class ChatController {
     ChatMessage msg = new ChatMessage("user", message);
     appendChatMessage(msg);
 
+    // Mark participant as chatted with based on their role
+    GameStateContext context = RoomController.getContext();
+    String rectangleId = getRectangleIdFromParticipantRole(participantRole);
+    if (rectangleId != null) {
+      context.markParticipantChatted(rectangleId);
+    }
+
     // Update conversation history with user message
     String currentHistory = conversationHistory.get(participantRole);
     conversationHistory.put(participantRole, currentHistory + " User asked: " + message);
 
     runGpt(msg);
+  }
+
+  /** Maps participant role to rectangle ID. */
+  private String getRectangleIdFromParticipantRole(String role) {
+    switch (role) {
+      case "AI Art System":
+        return "rectAiDefendant";
+      case "Museum Curator":
+        return "rectHumanWitness";
+      case "AI Art Expert":
+        return "rectAiWitness";
+      default:
+        return null;
+    }
   }
 
   /** Returns to the courtroom view. */
@@ -214,6 +235,8 @@ public class ChatController {
     btnInteract.setVisible(false);
     imgSketchFile.setVisible(false);
     // Play audio feedback only when button is clicked
-    TextToSpeech.speak("You found the original Michelangelo sketch file showing historical art!");
+    TextToSpeech.speak(
+        "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
+                               // showing historical art!"
   }
 }

@@ -21,6 +21,8 @@ public class GameStateContext {
 
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
+  private final Map<String, Boolean>
+      participantChatted; // Track if player has chatted with each participant
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
   private final GameOver gameOverState;
@@ -55,6 +57,12 @@ public class GameStateContext {
     participantFlashbackShown.put("rectHumanWitness", false);
     participantFlashbackShown.put("rectAiWitness", false);
 
+    // Track chat states
+    participantChatted = new HashMap<>();
+    participantChatted.put("rectAiDefendant", false);
+    participantChatted.put("rectHumanWitness", false);
+    participantChatted.put("rectAiWitness", false);
+
     startGameTimer();
   }
 
@@ -83,8 +91,20 @@ public class GameStateContext {
     gameEnded = true;
     timeExpiredMessagePlayed = true;
     gameTimer.stop();
+
+    // Check if player has chatted with all participants
+    if (!hasChattedWithAllParticipants()) {
+      TextToSpeech.speak(
+          "not chatted to all people game end"); // ORIGINAL TTS: "Time is up! You failed to
+                                                 // question all participants. Game Over!"
+      setState(gameOverState);
+      return;
+    }
+
     setState(guessingState);
-    TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
+    TextToSpeech.speak(
+        "verdict phase 60 sec"); // ORIGINAL TTS: "Time is up! You have 60 seconds to make your
+                                 // verdict!"
 
     // Start 60-second verdict timer
     verdictTimer =
@@ -94,7 +114,8 @@ public class GameStateContext {
                 e -> {
                   if (!isGameOver() && !verdictMade) {
                     TextToSpeech.speak(
-                        "Time expired! You failed to make a decision in time. Game Over!");
+                        "time up game over"); // ORIGINAL TTS: "Time expired! You failed to make a
+                                              // decision in time. Game Over!"
                     setState(gameOverState);
                   }
                 }));
@@ -149,6 +170,23 @@ public class GameStateContext {
   /** Marks a participant's flashback as shown. */
   public void markFlashbackShown(String rectangleId) {
     participantFlashbackShown.put(rectangleId, true);
+  }
+
+  /** Checks if a participant has been chatted with. */
+  public boolean hasChattedWith(String rectangleId) {
+    return participantChatted.getOrDefault(rectangleId, false);
+  }
+
+  /** Marks a participant as chatted with. */
+  public void markParticipantChatted(String rectangleId) {
+    participantChatted.put(rectangleId, true);
+  }
+
+  /** Checks if all three participants have been chatted with. */
+  public boolean hasChattedWithAllParticipants() {
+    return participantChatted.get("rectAiDefendant")
+        && participantChatted.get("rectHumanWitness")
+        && participantChatted.get("rectAiWitness");
   }
 
   /** Gets the system prompt for the AI Art System (defendant). */
@@ -254,7 +292,11 @@ public class GameStateContext {
       }
 
       boolean correct = (guilty == aiDefendantIsGuilty);
-      String result = correct ? "Correct!, game finished" : "Incorrect!, game finished";
+      String result =
+          correct
+              ? "correct!"
+              : "incorrect."; // ORIGINAL TTS: "Correct!, game finished" : "Incorrect!, game
+      // finished"
 
       TextToSpeech.speak(result);
       setState(gameOverState);
