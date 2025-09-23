@@ -41,8 +41,9 @@ public class RoomController {
   public void initialize() {
     if (isFirstTimeInit) {
       TextToSpeech.speak(
-          "Welcome to TrialAI. You have 2 minutes to determine if the AI Art System acted"
-              + " ethically");
+          "Welcome to TrialAI"); // ORIGINAL TTS: "Welcome to TrialAI. You have 5 minutes to
+                                 // question all three participants and determine if the AI Art
+                                 // System acted ethically"
       isFirstTimeInit = false;
     }
 
@@ -125,15 +126,23 @@ public class RoomController {
     System.out.println("DEBUG: isGameOver = " + context.isGameOver());
 
     if (context.isGameEnded() && !context.isGameOver()) {
+      // Check if all participants have been chatted with
+      if (!context.hasChattedWithAllParticipants()) {
+        TextToSpeech.speak(
+            "question all participants"); // ORIGINAL TTS: "You must question all three participants
+                                          // before making a verdict!"
+        return;
+      }
       System.out.println("DEBUG: Calling makeVerdict(true)");
       context.makeVerdict(true);
     } else if (context.isGameOver()) {
       System.out.println("DEBUG: Game is already over - verdict already made");
-      TextToSpeech.speak("The game has already ended.");
+      TextToSpeech.speak("game has ended."); // ORIGINAL TTS: "The game has already ended"
     } else {
       System.out.println("DEBUG: Game not in verdict phase yet");
       TextToSpeech.speak(
-          "You must wait for the investigation phase to complete before making a verdict.");
+          "investigation not complete"); // ORIGINAL TTS: "You must wait for the investigation phase
+                                         // to complete before making a verdict."
     }
   }
 
@@ -141,12 +150,20 @@ public class RoomController {
   @FXML
   private void onNotGuiltyClick(ActionEvent event) {
     if (context.isGameEnded() && !context.isGameOver()) {
+      // Check if all participants have been chatted with
+      if (!context.hasChattedWithAllParticipants()) {
+        TextToSpeech.speak(
+            "question all three participants"); // ORIGINAL TTS: "You must question all three
+                                                // participants before making a verdict!"
+        return;
+      }
       context.makeVerdict(false);
     } else if (context.isGameOver()) {
-      TextToSpeech.speak("The game has already ended.");
+      TextToSpeech.speak("game has ended."); // ORIGINAL TTS: "The game has already ended"
     } else {
       TextToSpeech.speak(
-          "You must wait for the investigation phase to complete before making a verdict.");
+          "investigation not complete"); // ORIGINAL TTS: "You must wait for the investigation phase
+                                         // to complete before making a verdict."
     }
   }
 
@@ -155,10 +172,12 @@ public class RoomController {
   private void handleGuessClick(ActionEvent event) throws IOException {
     if (!context.isGameEnded()) {
       TextToSpeech.speak(
-          "Continue investigating! Click on participants to learn more about the incident.");
+          "Continue investigating"); // ORIGINAL TTS: "Continue investigating! Click on participants
+                                     // to learn more about the incident."
     } else {
       TextToSpeech.speak(
-          "Make your verdict: Is the AI guilty or not guilty of acting unethically?");
+          "Make your verdict"); // ORIGINAL TTS: "Make your verdict: Is the AI guilty or not guilty
+                                // of acting unethically?"
     }
   }
 }
