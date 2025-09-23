@@ -1,14 +1,14 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
-import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
-import nz.ac.auckland.se206.GameStateContext;
+import javafx.scene.text.Text;
+import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GlobalTimer;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -17,16 +17,13 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
  */
 public class RoomController {
 
-  @FXML private Rectangle rectCashier;
-  @FXML private Rectangle rectPerson1;
-  @FXML private Rectangle rectPerson2;
-  @FXML private Rectangle rectPerson3;
-  @FXML private Rectangle rectWaitress;
-  @FXML private Label lblProfession;
-  @FXML private Button btnGuess;
+  @FXML private Rectangle defendantRect;
+  @FXML private Rectangle humanRect;
+  @FXML private Rectangle aiRect;
+  @FXML private Text timerText;
+  @FXML private Button exitButton;
 
   private static boolean isFirstTimeInit = true;
-  private static GameStateContext context = new GameStateContext();
 
   /**
    * Initializes the room view. If it's the first time initialization, it will provide instructions
@@ -34,13 +31,17 @@ public class RoomController {
    */
   @FXML
   public void initialize() {
+
     if (isFirstTimeInit) {
-      TextToSpeech.speak(
-          "Chat with the three customers, and guess who is the "
-              + context.getProfessionToGuess());
+
+      TextToSpeech.speak("Evaluate whether the decision made by the AI was reasonable and ethical");
       isFirstTimeInit = false;
     }
-    lblProfession.setText(context.getProfessionToGuess());
+    // Bind the text label to the global timer
+    timerText.textProperty().bind(GlobalTimer.getInstance().timeTextProperty());
+
+    // Start the timer if it hasn't already started
+    GlobalTimer.getInstance().start(120);
   }
 
   /**
@@ -64,25 +65,40 @@ public class RoomController {
   }
 
   /**
-   * Handles mouse clicks on rectangles representing people in the room.
+   * Handles mouse clicks on the defendant rectangle.
    *
-   * @param event the mouse event triggered by clicking a rectangle
+   * @param event the mouse event triggered by clicking the rectangle
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void handleRectangleClick(MouseEvent event) throws IOException {
-    Rectangle clickedRectangle = (Rectangle) event.getSource();
-    context.handleRectangleClick(event, clickedRectangle.getId());
+  private void defendantClicked(MouseEvent event) throws IOException {
+    App.setRoot("defendantflashback");
   }
 
   /**
-   * Handles the guess button click event.
+   * Handles mouse clicks on the human rectangle.
    *
-   * @param event the action event triggered by clicking the guess button
+   * @param event the mouse event triggered by clicking the rectangle
    * @throws IOException if there is an I/O error
    */
   @FXML
-  private void handleGuessClick(ActionEvent event) throws IOException {
-    context.handleGuessClick();
+  private void humanClicked(MouseEvent event) throws IOException {
+    App.setRoot("humanwitnessflashback");
+  }
+
+  /**
+   * Handles mouse clicks on the AI rectangle.
+   *
+   * @param event the mouse event triggered by clicking the rectangle
+   * @throws IOException if there is an I/O error
+   */
+  @FXML
+  private void aiClicked(MouseEvent event) throws IOException {
+    App.setRoot("aiwitnessflashback");
+  }
+
+  @FXML
+  private void exit(MouseEvent event) throws IOException {
+    GlobalTimer.getInstance().stop();
   }
 }

@@ -1,13 +1,16 @@
 package nz.ac.auckland.se206.controllers;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
 import java.io.IOException;
-import java.util.HashMap;
-import java.util.Map;
+import java.nio.file.Files;
+import java.nio.file.Paths;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.text.Text;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
@@ -16,21 +19,27 @@ import nz.ac.auckland.apiproxy.chat.openai.Choice;
 import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GlobalTimer;
 import nz.ac.auckland.se206.prompts.PromptEngineering;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
- * Controller class for the chat view. Handles user interactions and communication with the GPT
- * model via the API proxy.
+ * Controller class for the AI Defendant Flashback view. Handles user interactions and communication
+ * with the GPT model via the API proxy.
  */
-public class ChatController {
+public class DFlashbackController {
 
-  @FXML private TextArea txtaChat;
-  @FXML private TextField txtInput;
-  @FXML private Button btnSend;
+  @FXML private TextField inputText;
+  @FXML private Button sendButton;
+  @FXML private Button backButton;
+  @FXML private TextArea outputText;
+  @FXML private Text timerText;
 
+  // chat file
+  private static final String CHAT_FILE = "d_flashback_chat.txt";
+
+  private static boolean isFirstTimeInit = true;
   private ChatCompletionRequest chatCompletionRequest;
-  private String profession;
 
   /**
    * Initializes the chat view.
@@ -39,44 +48,80 @@ public class ChatController {
    */
   @FXML
   public void initialize() throws ApiProxyException {
-    // Any required initialization code can be placed here
+    // Bind label to the global timer
+    timerText.textProperty().bind(GlobalTimer.getInstance().timeTextProperty());
+
+    if (isFirstTimeInit) {
+      isFirstTimeInit = false;
+      startChat();
+    }
+
+    // Load saved chat
+    String history = loadChatHistory();
+    if (!history.isEmpty()) {
+      outputText.appendText(history);
+    }
+
+    // Register shutdown hook to delete the file when the app closes
+    Runtime.getRuntime().addShutdownHook(new Thread(this::clearChatHistory));
   }
 
   /**
-   * Generates the system prompt based on the profession.
+   * Sets the first prompt for the chat context and initializes the ChatCompletionRequest.
    *
-   * @return the system prompt string
+   * @param none
    */
-  private String getSystemPrompt() {
-    Map<String, String> map = new HashMap<>();
-    map.put("profession", profession);
-    return PromptEngineering.getPrompt("chat.txt", map);
-  }
-
-  /**
-   * Sets the profession for the chat context and initializes the ChatCompletionRequest.
-   *
-   * @param profession the profession to set
-   */
-  public void setProfession(String profession) {
-    this.profession = profession;
+  public void startChat() {
     try {
       ApiProxyConfig config = ApiProxyConfig.readConfig();
       chatCompletionRequest =
-          new ChatCompletionRequest(config).setN(1).setModel(Model.GPT_5_NANO).setMaxTokens(2000);
-      runGpt(new ChatMessage("system", getSystemPrompt()));
+          new ChatCompletionRequest(config)
+              .setN(1)
+              .setTemperature(0.2)
+              .setTopP(0.5)
+              .setModel(Model.GPT_4_1_MINI)
+              .setMaxTokens(100);
+      runGpt(new ChatMessage("system", PromptEngineering.getPrompt("aidefendant.txt")));
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
   }
 
   /**
-   * Appends a chat message to the chat text area.
+   * Appends a chat message to the chat text area and also saves to a file
    *
    * @param msg the chat message to append
    */
   private void appendChatMessage(ChatMessage msg) {
-    txtaChat.appendText(msg.getRole() + ": " + msg.getContent() + "\n\n");
+    String formatted = msg.getRole() + ": " + msg.getContent() + "\n\n";
+    outputText.appendText(formatted);
+    // Save to file
+    try (BufferedWriter writer = new BufferedWriter(new FileWriter(CHAT_FILE, true))) {
+      writer.write(formatted);
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
+
+  /** Loads the chat history from file. */
+  private String loadChatHistory() {
+    try {
+      if (Files.exists(Paths.get(CHAT_FILE))) {
+        return new String(Files.readAllBytes(Paths.get(CHAT_FILE)));
+      }
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+    return "";
+  }
+
+  /** Deletes the chat file when the app closes. */
+  private void clearChatHistory() {
+    try {
+      Files.deleteIfExists(Paths.get(CHAT_FILE));
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
   }
 
   /**
@@ -93,7 +138,10 @@ public class ChatController {
       Choice result = chatCompletionResult.getChoices().iterator().next();
       chatCompletionRequest.addMessage(result.getChatMessage());
       appendChatMessage(result.getChatMessage());
-      TextToSpeech.speak(result.getChatMessage().getContent());
+      String speechText = result.getChatMessage().getContent();
+      if (speechText != null && !speechText.isBlank()) {
+        TextToSpeech.speak(speechText);
+      }
       return result.getChatMessage();
     } catch (ApiProxyException e) {
       e.printStackTrace();
@@ -110,11 +158,11 @@ public class ChatController {
    */
   @FXML
   private void onSendMessage(ActionEvent event) throws ApiProxyException, IOException {
-    String message = txtInput.getText().trim();
+    String message = inputText.getText().trim();
     if (message.isEmpty()) {
       return;
     }
-    txtInput.clear();
+    inputText.clear();
     ChatMessage msg = new ChatMessage("user", message);
     appendChatMessage(msg);
     runGpt(msg);
