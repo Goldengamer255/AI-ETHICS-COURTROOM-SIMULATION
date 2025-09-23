@@ -7,33 +7,103 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.text.Text?>
 
-<Pane fx:id="room" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="599.0" prefWidth="789.0" style="-fx-background-color: #A9A9A9;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
+<Pane fx:id="room" focusTraversable="true" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
-      <ImageView fitHeight="452.0" fitWidth="789.0" layoutY="148.0" preserveRatio="true">
+      <ImageView fitHeight="805.0" fitWidth="801.0" layoutX="-6.0" layoutY="114.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/Courtroom.png" />
+            <Image url="@../images/Gemini_Generated_Image_wna2y1wna2y1wna2.png" />
          </image>
       </ImageView>
-      <Rectangle fx:id="defendantRect" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="220.0" layoutX="51.0" layoutY="183.0" onMouseClicked="#defendantClicked" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="131.0" />
-      <Rectangle fx:id="humanRect" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="213.0" layoutX="495.0" layoutY="243.0" onMouseClicked="#humanClicked" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="140.0" />
-      <Rectangle fx:id="aiRect" arcHeight="5.0" arcWidth="5.0" fill="#1f93ff" focusTraversable="true" height="213.0" layoutX="641.0" layoutY="243.0" onMouseClicked="#aiClicked" opacity="0.0" stroke="BLACK" strokeType="INSIDE" width="140.0" />
-      <Label layoutX="286.0" layoutY="6.0" text="SENTINEL AI">
+      <ImageView fitHeight="245.0" fitWidth="247.0" layoutX="28.0" layoutY="546.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/Gemini_Generated_Image_peq2s2peq2s2peq2-Photoroom.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="245.0" fitWidth="245.0" layoutX="178.0" layoutY="280.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/Gemini_Generated_Image_kq5vqkkq5vqkkq5v-Photoroom.png" />
+         </image>
+      </ImageView>
+      <ImageView fitHeight="563.0" fitWidth="351.0" layoutX="422.0" layoutY="382.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/Gemini_Generated_Image_79zomj79zomj79zo-Photoroom.png" />
+         </image>
+      </ImageView>
+      
+      <!-- Title -->
+      <Label layoutX="201.0" layoutY="14.0" text="TrialAI - AI Ethics Simulation">
          <font>
-            <Font name="Stormfaze-Regular" size="40.0" />
+            <Font size="34.0" />
          </font>
       </Label>
-      <Label layoutX="186.0" layoutY="56.0" prefHeight="82.0" prefWidth="418.0" text="Evaluate whether the decision made by the AI driver was reasonable and ethical" textAlignment="CENTER" wrapText="true">
+      
+      <!-- Timer Display -->
+      <Label fx:id="lblTimer" layoutX="597.0" layoutY="61.0" text="Time Remaining: 02:00" textFill="#E74C3C">
          <font>
-            <Font size="21.0" />
+            <Font size="18.0" />
          </font>
       </Label>
-      <Text fx:id="timerText" layoutX="594.0" layoutY="38.0" strokeType="OUTSIDE" strokeWidth="0.0" text="timer">
+      
+      <!-- Scenario Description -->
+      <Label fx:id="lblScenario" layoutX="15.0" layoutY="52.0" prefHeight="40.0" prefWidth="689.0" text="AI Art System Trial: Unauthorized Replacement of Historical Artwork" textAlignment="CENTER" wrapText="true">
          <font>
-            <Font size="20.0" />
+            <Font size="16.0" />
          </font>
-      </Text>
-      <Button fx:id="exitButton" layoutX="14.0" layoutY="17.0" mnemonicParsing="false" onAction="#exit" text="Exit" />
+      </Label>
+      
+      <!-- Instructions -->
+      <Label layoutX="16.0" layoutY="84.0" text="Click on participants to view flashbacks and gather evidence">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="185.0" layoutY="253.0" text="AI Art System" textFill="WHITE">
+         <font>
+            <Font size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="185.0" layoutY="268.0" text="(Defendant)" textFill="#BDC3C7">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Rectangle fx:id="rectAiDefendant" fill="TRANSPARENT" height="255.0" layoutX="186.0" layoutY="287.0" onMouseClicked="#handleRectangleClick" stroke="#E74C3C" strokeWidth="2.0" width="228.0" />
+      <Label layoutX="60.0" layoutY="797.0" text="Museum Curator" textFill="WHITE">
+         <font>
+            <Font size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="63.0" layoutY="810.0" text="(Human Witness)" textFill="#BDC3C7">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Rectangle fx:id="rectHumanWitness" fill="TRANSPARENT" height="238.0" layoutX="30.0" layoutY="558.0" onMouseClicked="#handleRectangleClick" stroke="#3498DB" strokeWidth="2.0" width="238.0" />
+      <Label layoutX="517.0" layoutY="735.0" text="AI Art Expert" textFill="WHITE">
+         <font>
+            <Font size="12.0" />
+         </font>
+      </Label>
+      <Label layoutX="515.0" layoutY="752.0" text="(AI Witness)" textFill="#BDC3C7">
+         <font>
+            <Font size="10.0" />
+         </font>
+      </Label>
+      <Rectangle fx:id="rectAiWitness" fill="TRANSPARENT" height="353.0" layoutX="518.0" layoutY="381.0" onMouseClicked="#handleRectangleClick" stroke="#9B59B6" strokeWidth="2.0" width="167.0" />
+      
+      <!-- Verdict Buttons -->
+      <Button fx:id="btnGuilty" layoutX="232.0" layoutY="840.0" mnemonicParsing="false" onAction="#onGuiltyClick" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #E74C3C; -fx-text-fill: white;" text="GUILTY">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
+      
+      <Button fx:id="btnNotGuilty" layoutX="465.0" layoutY="840.0" mnemonicParsing="false" onAction="#onNotGuiltyClick" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #27AE60; -fx-text-fill: white;" text="NOT GUILTY">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
+      
    </children>
 </Pane>

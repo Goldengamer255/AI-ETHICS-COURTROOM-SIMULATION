@@ -3,20 +3,24 @@ package nz.ac.auckland.se206;
 import java.io.IOException;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
+import nz.ac.auckland.se206.controllers.ChatController;
 
 /**
- * This is the entry point of the JavaFX application. This class initializes and runs the JavaFX
- * application.
+ * This is the entry point of the TrialAI JavaFX application. TrialAI is an interactive AI
+ * accountability simulation where players evaluate AI decision-making through simulated legal
+ * proceedings.
  */
 public class App extends Application {
 
   private static Scene scene;
 
   /**
-   * The main method that launches the JavaFX application.
+   * The main method that launches the TrialAI application.
    *
    * @param args the command line arguments
    */
@@ -35,8 +39,7 @@ public class App extends Application {
   }
 
   /**
-   * Loads the FXML file and returns the associated node. The method expects that the file is
-   * located in "src/main/resources/fxml".
+   * Loads the FXML file and returns the associated node.
    *
    * @param fxml the name of the FXML file (without extension)
    * @return the root node of the FXML file
@@ -47,15 +50,37 @@ public class App extends Application {
   }
 
   /**
-   * This method is invoked when the application starts. It loads and shows the "room" scene.
+   * Opens the chat view for interaction with trial participants.
+   *
+   * @param event the mouse event that triggered the method
+   * @param participantRole the role of the participant (AI Art System, Museum Curator, AI Art
+   *     Expert)
+   * @throws IOException if the FXML file is not found
+   */
+  public static void openChat(MouseEvent event, String participantRole) throws IOException {
+    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
+    Parent root = loader.load();
+
+    ChatController chatController = loader.getController();
+    chatController.setProfession(participantRole);
+
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    scene = new Scene(root);
+    stage.setScene(scene);
+    stage.show();
+  }
+
+  /**
+   * Starts the TrialAI application with the courtroom scene.
    *
    * @param stage the primary stage of the application
-   * @throws IOException if the "src/main/resources/fxml/room.fxml" file is not found
+   * @throws IOException if the room.fxml file is not found
    */
   @Override
   public void start(final Stage stage) throws IOException {
     Parent root = loadFxml("room");
     scene = new Scene(root);
+    stage.setTitle("TrialAI - AI Ethics Simulation");
     stage.setScene(scene);
     stage.show();
     root.requestFocus();

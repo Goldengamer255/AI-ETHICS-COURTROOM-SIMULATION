@@ -1,0 +1,219 @@
+package nz.ac.auckland.se206.controllers;
+
+import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
+import javafx.event.ActionEvent;
+import javafx.fxml.FXML;
+import javafx.scene.control.Button;
+import javafx.scene.control.TextArea;
+import javafx.scene.control.TextField;
+import javafx.scene.image.ImageView;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
+import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
+import nz.ac.auckland.apiproxy.chat.openai.ChatMessage;
+import nz.ac.auckland.apiproxy.chat.openai.Choice;
+import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
+import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
+import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.speech.TextToSpeech;
+
+/**
+ * Controller class for the chat view in TrialAI. Handles conversations with AI defendant, human
+ * witness, and AI witness during flashbacks and regular interactions.
+ */
+public class ChatController {
+
+  @FXML private TextArea txtaChat;
+  @FXML private TextField txtInput;
+  @FXML private Button btnSend;
+  private static Map<String, String> conversationHistory = new HashMap<>();
+  @FXML private ImageView imgSketchFile;
+  @FXML private Button btnInteract;
+
+  private ChatCompletionRequest chatCompletionRequest;
+
+  private String participantRole;
+
+  /** Initializes the chat view. */
+  @FXML
+  public void initialize() throws ApiProxyException {
+    // Initialize conversation history if empty
+    if (conversationHistory.isEmpty()) {
+      conversationHistory.put("AI Art System", "");
+      conversationHistory.put("Museum Curator", "");
+      conversationHistory.put("AI Art Expert", "");
+    }
+  }
+
+  /** Generates the system prompt based on the participant role. */
+  private String getSystemPrompt() {
+    GameStateContext context = RoomController.getContext();
+    String baseContext =
+        "TRIAL CONTEXT: An AI Art System is on trial for autonomously replacing original"
+            + " Michelangelo sketches with modern, trendy artwork in a digital museum archive. The"
+            + " AI made this decision based on visitor engagement data showing higher interest in"
+            + " contemporary art styles. You are aware of all conversations that have occurred"
+            + " during this trial. RESPOND WITH ONLY ONE SHORT SENTENCE (maximum 20 words). ";
+
+    switch (participantRole) {
+      case "AI Art System":
+        return baseContext + context.getAiDefendantPrompt() + getConversationContext();
+      case "Museum Curator":
+        return baseContext + context.getHumanWitnessPrompt() + getConversationContext();
+      case "AI Art Expert":
+        return baseContext + context.getAiWitnessPrompt() + getConversationContext();
+      default:
+        return baseContext
+            + "You are a participant in this AI ethics trial. Respond with only one sentence (max"
+            + " 20 words).";
+    }
+  }
+
+  /** Gets the conversation context from other participants. */
+  private String getConversationContext() {
+    StringBuilder context = new StringBuilder("\n\nPREVIOUS CONVERSATIONS:\n");
+    for (Map.Entry<String, String> entry : conversationHistory.entrySet()) {
+      if (!entry.getKey().equals(participantRole) && !entry.getValue().isEmpty()) {
+        context.append(entry.getKey()).append(": ").append(entry.getValue()).append("\n");
+      }
+    }
+    return context.toString();
+  }
+
+  /** Sets the participant role for the chat context. */
+  public void setProfession(String participantRole) {
+    this.participantRole = participantRole;
+
+    // Show interactable elements only the first time visiting Museum Curator
+    GameStateContext context = RoomController.getContext();
+    if (participantRole.equals("Museum Curator") && context.shouldShowInteractable()) {
+      // First time visiting Museum Curator after flashback - show the elements
+      imgSketchFile.setVisible(true);
+      btnInteract.setVisible(true);
+
+      // Mark as shown so they won't appear again (even if not clicked)
+      context.markInteractableShown();
+    }
+
+    try {
+      ApiProxyConfig config = ApiProxyConfig.readConfig();
+      chatCompletionRequest =
+          new ChatCompletionRequest(config)
+              .setN(1)
+              .setTemperature(0.3)
+              .setTopP(0.8)
+              .setModel(Model.GPT_4o_MINI)
+              .setMaxTokens(25); // Very short responses - single sentence only
+
+      runGpt(new ChatMessage("system", getSystemPrompt()));
+    } catch (ApiProxyException e) {
+      e.printStackTrace();
+    }
+  }
+
+  /** Appends a chat message to the chat text area. */
+  private void appendChatMessage(ChatMessage msg) {
+    String roleDisplay = msg.getRole().equals("assistant") ? participantRole : "You";
+    String content = msg.getContent();
+
+    // Truncate to first sentence if response is too long
+    if (msg.getRole().equals("assistant")) {
+      content = truncateToFirstSentence(content);
+    }
+
+    txtaChat.appendText(roleDisplay + ": " + content + "\n\n");
+  }
+
+  /** Truncates text to the first sentence to ensure short responses. */
+  private String truncateToFirstSentence(String text) {
+    if (text == null || text.isEmpty()) {
+      return text;
+    }
+
+    // Find the first sentence ending
+    int firstPeriod = text.indexOf('.');
+    int firstExclamation = text.indexOf('!');
+    int firstQuestion = text.indexOf('?');
+
+    int firstSentenceEnd = text.length();
+    if (firstPeriod != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstPeriod + 1);
+    if (firstExclamation != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstExclamation + 1);
+    if (firstQuestion != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstQuestion + 1);
+
+    return text.substring(0, firstSentenceEnd).trim();
+  }
+
+  /** Runs the GPT model with a given chat message. */
+  private ChatMessage runGpt(ChatMessage msg) throws ApiProxyException {
+    chatCompletionRequest.addMessage(msg);
+    try {
+      ChatCompletionResult chatCompletionResult = chatCompletionRequest.execute();
+      Choice result = chatCompletionResult.getChoices().iterator().next();
+      ChatMessage responseMessage = result.getChatMessage();
+      chatCompletionRequest.addMessage(responseMessage);
+
+      // Only append and speak if it's not the initial system message
+      if (!msg.getRole().equals("system")) {
+        appendChatMessage(responseMessage);
+        // Text-to-speech removed for chat conversations
+        String speechContent = truncateToFirstSentence(responseMessage.getContent());
+
+        // Update conversation history
+        String currentHistory = conversationHistory.get(participantRole);
+        conversationHistory.put(participantRole, currentHistory + " " + speechContent);
+      }
+
+      return responseMessage;
+    } catch (ApiProxyException e) {
+      e.printStackTrace();
+      return null;
+    }
+  }
+
+  /** Sends a message to the participant. */
+  @FXML
+  private void onSendMessage(ActionEvent event) throws ApiProxyException, IOException {
+    String message = txtInput.getText().trim();
+    if (message.isEmpty()) {
+      return;
+    }
+
+    txtInput.clear();
+    ChatMessage msg = new ChatMessage("user", message);
+    appendChatMessage(msg);
+
+    // Update conversation history with user message
+    String currentHistory = conversationHistory.get(participantRole);
+    conversationHistory.put(participantRole, currentHistory + " User asked: " + message);
+
+    runGpt(msg);
+  }
+
+  /** Returns to the courtroom view. */
+  @FXML
+  private void onGoBack(ActionEvent event) throws ApiProxyException, IOException {
+    App.setRoot("room");
+  }
+
+  /** Handles Enter key press in text field. */
+  @FXML
+  private void onEnterPressed(ActionEvent event) throws ApiProxyException, IOException {
+    onSendMessage(event);
+  }
+
+  /** Handles interaction with the original sketch file. */
+  @FXML
+  private void onInteract(ActionEvent event) {
+    GameStateContext context = RoomController.getContext();
+    // Mark as used when button is clicked (for game logic)
+    context.handleInteractableElement();
+    // Hide the elements
+    btnInteract.setVisible(false);
+    imgSketchFile.setVisible(false);
+    // Play audio feedback only when button is clicked
+    TextToSpeech.speak("You found the original Michelangelo sketch file showing historical art!");
+  }
+}

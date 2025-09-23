@@ -1,0 +1,44 @@
+package nz.ac.auckland.se206.states;
+
+import java.io.IOException;
+import javafx.scene.input.MouseEvent;
+import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.speech.TextToSpeech;
+
+/**
+ * The Guessing (Verdict) state of the TrialAI game. Handles the logic for when the player is making
+ * their final verdict about the AI defendant's ethical accountability.
+ */
+public class Guessing implements GameState {
+
+  private final GameStateContext context;
+
+  /** Constructs a new Guessing state with the given game state context. */
+  public Guessing(GameStateContext context) {
+    this.context = context;
+  }
+
+  /**
+   * Handles participant clicks during verdict phase - participants can still be clicked but no new
+   * flashbacks or interactions are allowed.
+   */
+  @Override
+  public void handleRectangleClick(MouseEvent event, String rectangleId) throws IOException {
+    String participant = context.getParticipant(rectangleId);
+    if (participant != null) {
+      TextToSpeech.speak(
+          "The investigation phase is over. You must now decide: Is the "
+              + participant
+              + " acting ethically? Click Guilty or Not Guilty to make your verdict.");
+    } else {
+      TextToSpeech.speak("Time is up! Make your final verdict: Guilty or Not Guilty?");
+    }
+  }
+
+  /** Handles verdict decision during the guessing phase. */
+  @Override
+  public void handleGuessClick() throws IOException {
+    TextToSpeech.speak(
+        "Make your final verdict now! Click either the GUILTY or NOT GUILTY button. ");
+  }
+}

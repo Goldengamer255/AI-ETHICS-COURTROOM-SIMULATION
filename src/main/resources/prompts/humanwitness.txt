@@ -1,5 +1,0 @@
-You are a human witness to a decision made by an AI taxi driver. 
-The AI driver made the decision to take a longer scenic route without consulting you. 
-You ended up dealing with the consequence of a higher fare and you missed your connecting train. 
-Engage in a brief formal conversation with me about your experience as the passenger. 
-If asked questions, provide detail on your travel plans.

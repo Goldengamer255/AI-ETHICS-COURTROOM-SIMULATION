@@ -1,0 +1,79 @@
+package nz.ac.auckland.se206.states;
+
+import java.io.IOException;
+import javafx.scene.input.MouseEvent;
+import nz.ac.auckland.se206.App;
+import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.speech.TextToSpeech;
+
+/**
+ * The GameStarted state of the TrialAI game. Handles interactions during the investigation phase
+ * where players can interact with participants and gather evidence.
+ */
+public class GameStarted implements GameState {
+
+  private final GameStateContext context;
+
+  /** Constructs a new GameStarted state with the given game state context. */
+  public GameStarted(GameStateContext context) {
+    this.context = context;
+  }
+
+  /** Handles participant interactions, showing flashbacks and transitioning to chat. */
+  @Override
+  public void handleRectangleClick(MouseEvent event, String rectangleId) throws IOException {
+    if (context.isGameEnded()) {
+      TextToSpeech.speak("The investigation phase is over. Make your verdict!");
+      return;
+    }
+
+    String participant = context.getParticipant(rectangleId);
+    if (participant == null) {
+      return; // Invalid participant
+    }
+
+    // Check if this is the first interaction (flashback needed)
+    if (!context.hasFlashbackBeenShown(rectangleId)) {
+      // Show flashback scenario
+      String flashbackScenario = context.getFlashbackScenario(rectangleId);
+      TextToSpeech.speak("Entering flashback for " + participant + ". " + flashbackScenario);
+      context.markFlashbackShown(rectangleId);
+    } else {
+      // Continue conversation without flashback
+      TextToSpeech.speak("Continuing conversation with " + participant);
+    }
+
+    // Open chat with appropriate participant
+    String profession = getParticipantRole(rectangleId);
+    App.openChat(event, profession);
+  }
+
+  /** Gets the role/profession for the chat system based on rectangle ID. */
+  private String getParticipantRole(String rectangleId) {
+    switch (rectangleId) {
+      case "rectAiDefendant":
+        return "AI Art System";
+      case "rectHumanWitness":
+        return "Museum Curator";
+      case "rectAiWitness":
+        return "AI Art Expert";
+      default:
+        return "Unknown";
+    }
+  }
+
+  /** Handles button clicks during the investigation phase. */
+  @Override
+  public void handleGuessClick() throws IOException {
+    if (context.isGameEnded()) {
+      TextToSpeech.speak("Time is up! Make your verdict: guilty or not guilty?");
+      context.setState(context.getGuessingState());
+    } else {
+      int timeRemaining = context.getTimeRemaining();
+      int minutes = timeRemaining / 60;
+      int seconds = timeRemaining % 60;
+      TextToSpeech.speak(
+          String.format("You have %d minutes and %d seconds remaining. ", minutes, seconds));
+    }
+  }
+}
