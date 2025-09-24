@@ -29,7 +29,7 @@ public class GameTimer {
    *
    * @param seconds the starting time in seconds
    */
-  private void startTimer(int seconds) {
+  public void startTimer(int seconds) {
     stopTimer(); // Stop any existing timer
     timeRemaining = seconds;
 
@@ -41,7 +41,7 @@ public class GameTimer {
                 e -> {
                   timeRemaining--;
                   if (timeRemaining <= 0) {
-                    stopTimer();
+                    GameStateContext.getInstance().endGame(); // Notify context that time expired
                   }
                 }));
     timer.setCycleCount(Timeline.INDEFINITE);

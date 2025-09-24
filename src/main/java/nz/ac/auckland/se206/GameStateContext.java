@@ -3,10 +3,7 @@ package nz.ac.auckland.se206;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
 import javafx.scene.input.MouseEvent;
-import javafx.util.Duration;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
 import nz.ac.auckland.se206.states.GameStarted;
@@ -25,9 +22,6 @@ public class GameStateContext {
   private final Guessing guessingState;
   private final GameOver gameOverState;
   private GameState gameState;
-  private Timeline gameTimer;
-  private Timeline verdictTimer; // Add this field
-  private int timeRemaining = 300; // 5 minutes in seconds
   private boolean gameEnded = false;
   private boolean timeExpiredMessagePlayed = false;
   private boolean verdictMade = false; // Flag to prevent duplicate verdict timer messages
@@ -35,8 +29,12 @@ public class GameStateContext {
   private boolean interactableUsed = false;
   private boolean interactableShown = false; // Flag to track if interactable has been shown once
 
+  // For timer instances
+  private static GameStateContext instance;
+  private final GameTimer gameTimer;
+
   /** Constructs a new GameStateContext and initializes the game states and participants. */
-  public GameStateContext() {
+  private GameStateContext() {
     gameStartedState = new GameStarted(this);
     guessingState = new Guessing(this);
     gameOverState = new GameOver(this);
@@ -55,50 +53,37 @@ public class GameStateContext {
     participantFlashbackShown.put("rectHumanWitness", false);
     participantFlashbackShown.put("rectAiWitness", false);
 
-    startGameTimer();
+    // timer stuff
+    gameTimer = GameTimer.getInstance();
+    GameStateContext.getInstance().getTimer().startTimer(300); // 5-minute main timer
   }
 
-  /** Starts the 5-minute game timer that counts down. */
-  private void startGameTimer() {
-    gameTimer =
-        new Timeline(
-            new KeyFrame(
-                Duration.seconds(1),
-                e -> {
-                  timeRemaining--;
-                  if (timeRemaining <= 0 && !gameEnded) {
-                    endGame();
-                  }
-                }));
-    gameTimer.setCycleCount(Timeline.INDEFINITE);
-    gameTimer.play();
+  /** Gets the singleton instance of GameStateContext. */
+  public static GameStateContext getInstance() {
+    if (instance == null) {
+      instance = new GameStateContext();
+    }
+    return instance;
+  }
+
+  /** Gets the game timer instance. */
+  public GameTimer getTimer() {
+    return gameTimer;
   }
 
   /** Ends the game when timer runs out. */
-  private void endGame() {
+  public void endGame() {
     if (timeExpiredMessagePlayed) {
       return; // Prevent multiple calls
     }
 
     gameEnded = true;
     timeExpiredMessagePlayed = true;
-    gameTimer.stop();
     setState(guessingState);
     TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
 
     // Start 60-second verdict timer
-    verdictTimer =
-        new Timeline(
-            new KeyFrame(
-                Duration.seconds(60),
-                e -> {
-                  if (!isGameOver() && !verdictMade) {
-                    TextToSpeech.speak(
-                        "Time expired! You failed to make a decision in time. Game Over!");
-                    setState(gameOverState);
-                  }
-                }));
-    verdictTimer.play();
+    GameStateContext.getInstance().getTimer().startTimer(60);
   }
 
   /** Sets the current state of the game. */
@@ -123,7 +108,7 @@ public class GameStateContext {
 
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
-    return timeRemaining;
+    return GameStateContext.getInstance().getTimer().getTimeRemaining();
   }
 
   /** Checks if the game has ended. */
@@ -245,13 +230,8 @@ public class GameStateContext {
       System.out.println("DEBUG: Processing verdict...");
       verdictMade = true; // Set flag to prevent verdict timer from executing
 
-      // Stop both timers when verdict is made
-      if (gameTimer != null) {
-        gameTimer.stop();
-      }
-      if (verdictTimer != null) {
-        verdictTimer.stop();
-      }
+      // Stop timer when verdict is made
+      GameStateContext.getInstance().getTimer().stopTimer();
 
       boolean correct = (guilty == aiDefendantIsGuilty);
       String result = correct ? "Correct!, game finished" : "Incorrect!, game finished";
