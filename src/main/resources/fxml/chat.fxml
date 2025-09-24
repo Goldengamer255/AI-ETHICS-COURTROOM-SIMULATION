@@ -72,7 +72,7 @@
       </font>
     </Button>
     <!-- Timer Label -->
-      <Label fx:id="lblTimer" layoutX="570.0" layoutY="40.0" text="Time Remaining: 02:00" textFill="#E74C3C">
+      <Label fx:id="lblTimer" layoutX="570.0" layoutY="40.0" text="Time Remaining: 02:00" textFill="WHITE">
          <font>
             <Font size="18.0" />
          </font>

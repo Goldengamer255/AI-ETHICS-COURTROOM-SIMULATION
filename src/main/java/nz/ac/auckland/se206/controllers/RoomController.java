@@ -1,7 +1,8 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-import javafx.application.Platform;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
@@ -9,6 +10,7 @@ import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.shape.Rectangle;
+import javafx.util.Duration;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -18,7 +20,7 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
  */
 public class RoomController {
 
-  private static GameStateContext context = new GameStateContext();
+  private static GameStateContext context = GameStateContext.getInstance();
 
   private static boolean isFirstTimeInit = true;
 
@@ -41,54 +43,39 @@ public class RoomController {
   public void initialize() {
     if (isFirstTimeInit) {
       TextToSpeech.speak(
-          "Welcome to TrialAI. You have 2 minutes to determine if the AI Art System acted"
+          "Welcome to TrialAI. You have  minutes to determine if the AI Art System acted"
               + " ethically");
       isFirstTimeInit = false;
     }
 
     lblScenario.setText("AI Art System Trial: Unauthorized Replacement of Historical Artwork");
 
+    // Start the main game timer for 5 minutes
+    GameStateContext.getInstance().getTimer().startTimer(300); // 5-minute main timer
+
     // Update timer display every second
-    Platform.runLater(() -> updateTimerDisplay());
+    Timeline timerUpdater =
+        new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTimerDisplay()));
+    timerUpdater.setCycleCount(Timeline.INDEFINITE);
+    timerUpdater.play();
   }
 
   /** Updates the timer display continuously. */
   private void updateTimerDisplay() { // Start a new thread to update the timer
-    new Thread(
-            () -> {
-              while (!context.isGameOver()) { // Continuously update until game is over
-                try {
-                  Thread.sleep(1000); // Sleep for 1 second
-                  Platform.runLater(
-                      () -> {
-                        int timeRemaining =
-                            context.getTimeRemaining(); // Get time remaining from context
-                        int minutes = timeRemaining / 60;
-                        int seconds = timeRemaining % 60;
-                        lblTimer.setText(
-                            String.format(
-                                "Time Remaining: %02d:%02d",
-                                minutes, seconds)); // Update timer label
+    int timeRemaining = context.getTimeRemaining(); // Get time remaining from context
+    int minutes = timeRemaining / 60;
+    int seconds = timeRemaining % 60;
+    lblTimer.setText(
+        String.format("Time Remaining: %02d:%02d", minutes, seconds)); // Update timer label
 
-                        // Change color when time is low
-                        if (timeRemaining <= 30) {
-                          lblTimer.setStyle(
-                              "-fx-text-fill: red; -fx-font-weight: bold;"); // Change to red when
-                          // under 30 seconds
-                        } else if (timeRemaining <= 60) {
-                          lblTimer.setStyle(
-                              "-fx-text-fill: orange; -fx-font-weight: bold;"); // Change to orange
-                          // when under 1
-                          // minute
-                        }
-                      });
-                } catch (InterruptedException e) { // Handle thread interruption
-                  Thread.currentThread().interrupt();
-                  break;
-                }
-              }
-            })
-        .start();
+    // Change color when time is low
+    if (timeRemaining <= 30) {
+      lblTimer.setStyle("-fx-text-fill: red; -fx-font-weight: bold;"); // Change to red when
+      // under 30 seconds
+    } else if (timeRemaining <= 60) {
+      lblTimer.setStyle("-fx-text-fill: orange; -fx-font-weight: bold;"); // Change to orange
+      // when under 1 minute
+    }
   }
 
   /** Handles key pressed events. */

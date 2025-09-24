@@ -31,7 +31,7 @@ public class GameStateContext {
 
   // For timer instances
   private static GameStateContext instance;
-  private final GameTimer gameTimer;
+  private final GameTimer timer;
 
   /** Constructs a new GameStateContext and initializes the game states and participants. */
   private GameStateContext() {
@@ -54,8 +54,7 @@ public class GameStateContext {
     participantFlashbackShown.put("rectAiWitness", false);
 
     // timer stuff
-    gameTimer = GameTimer.getInstance();
-    GameStateContext.getInstance().getTimer().startTimer(300); // 5-minute main timer
+    timer = GameTimer.getInstance();
   }
 
   /** Gets the singleton instance of GameStateContext. */
@@ -68,7 +67,7 @@ public class GameStateContext {
 
   /** Gets the game timer instance. */
   public GameTimer getTimer() {
-    return gameTimer;
+    return timer;
   }
 
   /** Ends the game when timer runs out. */
