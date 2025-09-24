@@ -20,6 +20,7 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
  */
 public class RoomController {
 
+  // getting shared game state context
   private static GameStateContext context = GameStateContext.getInstance();
 
   private static boolean isFirstTimeInit = true;
@@ -46,12 +47,11 @@ public class RoomController {
           "Welcome to TrialAI. You have  minutes to determine if the AI Art System acted"
               + " ethically");
       isFirstTimeInit = false;
+      // Start the main game timer for 5 minutes
+      GameStateContext.getInstance().getTimer().startTimer(90); // 5-minute main timer
     }
 
     lblScenario.setText("AI Art System Trial: Unauthorized Replacement of Historical Artwork");
-
-    // Start the main game timer for 5 minutes
-    GameStateContext.getInstance().getTimer().startTimer(300); // 5-minute main timer
 
     // Update timer display every second
     Timeline timerUpdater =
