@@ -62,6 +62,8 @@ public class GameStarted implements GameState {
         return "Museum Curator";
       case "rectAiWitness":
         return "AI Art Expert";
+      case "rectJudge":
+        return "Judge";
       default:
         return "Unknown";
     }

@@ -46,6 +46,10 @@ public class GameOver implements GameState {
             "AI Art Expert highlighted the missing ethical frameworks for cultural"
                 + " preservation decisions.";
         break;
+      case "rectJudge":
+        postTrialInfo =
+            "The Judge oversaw the trial and ensured fair proceedings based on presented evidence.";
+        break;
     }
 
     TextToSpeech.speak(
