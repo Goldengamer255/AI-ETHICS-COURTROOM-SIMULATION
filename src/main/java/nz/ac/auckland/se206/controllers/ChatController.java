@@ -3,12 +3,16 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
@@ -26,10 +30,14 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
  */
 public class ChatController {
 
+  // getting shared game state context
+  private static GameStateContext context = GameStateContext.getInstance();
+
+  private static Map<String, String> conversationHistory = new HashMap<>();
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
-  private static Map<String, String> conversationHistory = new HashMap<>();
+  @FXML private Label lblTimer;
   @FXML private ImageView imgSketchFile;
   @FXML private Button btnInteract;
 
@@ -45,6 +53,30 @@ public class ChatController {
       conversationHistory.put("AI Art System", "");
       conversationHistory.put("Museum Curator", "");
       conversationHistory.put("AI Art Expert", "");
+    }
+
+    // Update timer display every second
+    Timeline timerUpdater =
+        new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTimerDisplay()));
+    timerUpdater.setCycleCount(Timeline.INDEFINITE);
+    timerUpdater.play();
+  }
+
+  /** Updates the timer display continuously. */
+  private void updateTimerDisplay() { // Start a new thread to update the timer
+    int timeRemaining = context.getTimeRemaining(); // Get time remaining from context
+    int minutes = timeRemaining / 60;
+    int seconds = timeRemaining % 60;
+    lblTimer.setText(
+        String.format("Time Remaining: %02d:%02d", minutes, seconds)); // Update timer label
+
+    // Change color when time is low
+    if (timeRemaining <= 30) {
+      lblTimer.setStyle("-fx-text-fill: red; -fx-font-weight: bold;"); // Change to red when
+      // under 30 seconds
+    } else if (timeRemaining <= 60) {
+      lblTimer.setStyle("-fx-text-fill: orange; -fx-font-weight: bold;"); // Change to orange
+      // when under 1 minute
     }
   }
 
