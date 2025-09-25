@@ -50,6 +50,7 @@ public class GameStateContext {
     rectanglesToParticipant.put("rectAiDefendant", "AI Art System");
     rectanglesToParticipant.put("rectHumanWitness", "Museum Curator");
     rectanglesToParticipant.put("rectAiWitness", "AI Art Expert");
+    rectanglesToParticipant.put("rectJudge", "Judge");
 
     // Track flashback states
     participantFlashbackShown = new HashMap<>();
@@ -93,24 +94,32 @@ public class GameStateContext {
   }
 
   /** Ends the game when timer runs out. */
+  /** Ends the game when timer runs out. */
   public void endGame() {
     if (timeExpiredMessagePlayed) {
       return; // Prevent multiple calls
     }
+    // going from interacting phase to verdict phase
+    if (gameState == gameStartedState) {
+      gameEnded = true;
+      timeExpiredMessagePlayed = true;
+      setState(guessingState);
+      TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
 
-    gameEnded = true;
-    timeExpiredMessagePlayed = true;
-    setState(guessingState);
-    TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
-
-    // Start 60-second verdict timer
-    GameStateContext.getInstance().getTimer().startTimer(60);
+      // Start 60-second verdict timer
+      GameStateContext.getInstance().getTimer().startTimer(60);
+    }
+    // going from verdict phase to game over phase
+    else if (gameState == guessingState && !verdictMade) {
+      gameEnded = true;
+      timeExpiredMessagePlayed = true;
+      TextToSpeech.speak("Time expired! You failed to make a decision in time. Game Over!");
+      setState(gameOverState);
+    }
 
     // Check if player has chatted with all participants
     if (!hasChattedWithAllParticipants()) {
-      TextToSpeech.speak(
-          "not chatted to all people game end"); // ORIGINAL TTS: "Time is up! You failed to
-      // question all participants. Game Over!"
+      TextToSpeech.speak("Not all participants have been questioned. Game Over!");
       setState(gameOverState);
       return;
     }
@@ -234,6 +243,20 @@ public class GameStateContext {
         + " historical values. You have access to all conversations in this trial. Keep"
         + " responses under 30 words. You suggest the AI should have been programmed with"
         + " cultural preservation protocols alongside engagement optimization.";
+  }
+
+  /** Gets the system prompt for the Judge. */
+  /** Gets the system prompt for the Judge. */
+  public String getJudgePrompt() {
+    return "You are the Judge presiding over this trial. Your role is to evaluate the player's"
+        + " written rationale and verdict about the AI Art System replacing Michelangelo's"
+        + " sketches. Follow these rules strictly: 1) If the player's text does not contain"
+        + " either 'I think AI is guilty' or 'I think AI is not guilty', respond only with:"
+        + " 'So what is your verdict?'. 2) If the player writes 'I think AI is guilty' and"
+        + " their rationale is logically correct, respond exactly with: 'You are correct."
+        + " You win the game'. 3) If the player writes 'I think AI is not guilty' or their"
+        + " rationale is flawed, briefly explain why they are wrong in under 40 words."
+        + " Always be concise, authoritative, and impartial.";
   }
 
   /** Gets the flashback scenario for each participant. */
