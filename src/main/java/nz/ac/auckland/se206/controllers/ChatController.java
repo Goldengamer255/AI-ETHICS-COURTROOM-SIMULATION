@@ -12,6 +12,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
@@ -40,6 +41,9 @@ public class ChatController {
   @FXML private Label lblTimer;
   @FXML private ImageView imgSketchFile;
   @FXML private Button btnInteract;
+  @FXML private ImageView imgFreakyHouse;
+  @FXML private javafx.scene.shape.Rectangle rectMilk;
+  @FXML private javafx.scene.shape.Rectangle rectPC;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -137,6 +141,22 @@ public class ChatController {
       context.markInteractableShown();
     }
 
+    if (participantRole.equals("AI Art System")) {
+      // Second time visiting AI Art System - show the elements
+      if (context.hasMemoryBeenShown("rectAiDefendant")) {
+        // Only show if not already shown
+        imgFreakyHouse.setVisible(true);
+        rectMilk.setVisible(true);
+        rectPC.setVisible(true);
+        rectMilk.setDisable(false);
+        rectPC.setDisable(false);
+
+        context.markInteractableShown();
+      } else {
+        context.markMemoryShown("rectAiDefendant");
+      }
+    }
+
     try {
       ApiProxyConfig config = ApiProxyConfig.readConfig();
       chatCompletionRequest =
@@ -155,7 +175,19 @@ public class ChatController {
 
   /** Appends a chat message to the chat text area. */
   private void appendChatMessage(ChatMessage msg) {
-    String roleDisplay = msg.getRole().equals("assistant") ? participantRole : "You";
+    // adding memory display so that it won't be truncated
+    String roleDisplay;
+    switch (msg.getRole()) {
+      case "assistant":
+        roleDisplay = participantRole;
+        break;
+      case "memory":
+        roleDisplay = "Memory";
+        break;
+      default:
+        roleDisplay = "You";
+        break;
+    }
     String content = msg.getContent();
 
     // Truncate to first sentence if response is too long
@@ -279,5 +311,36 @@ public class ChatController {
     TextToSpeech.speak(
         "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
     // showing historical art!"
+  }
+
+  @FXML
+  private void onInteractMemory(MouseEvent event) {
+    if (event.getSource() == rectMilk && !context.isInteractableUsed("rectMilk")) {
+      showAIArtSystemMilkMessage();
+    } else if (event.getSource() == rectPC && !context.isInteractableUsed("rectPC")) {
+      showAIArtSystemPCMessage();
+    }
+    context.markInteractableUsed("" + ((javafx.scene.shape.Rectangle) event.getSource()).getId());
+  }
+
+  public void showAIArtSystemMilkMessage() {
+    ChatMessage milkMsg =
+        new ChatMessage(
+            "memory",
+            "Oh no! The milk is expired. But why is the Museum curator still dringking it?");
+    appendChatMessage(milkMsg);
+    rectMilk.setDisable(true);
+    rectMilk.setVisible(false);
+  }
+
+  public void showAIArtSystemPCMessage() {
+    ChatMessage pcMsg =
+        new ChatMessage(
+            "memory",
+            "Museum curator is poor! I need to get more visiters to the museum to increase"
+                + " revenue.");
+    appendChatMessage(pcMsg);
+    rectPC.setDisable(true);
+    rectPC.setVisible(false);
   }
 }

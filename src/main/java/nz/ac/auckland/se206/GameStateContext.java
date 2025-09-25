@@ -18,6 +18,8 @@ public class GameStateContext {
 
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
+  private final Map<String, Boolean> participantMemoryShown;
+  private final Map<String, Boolean> MemoryinteractableUsed;
   private final Map<String, Boolean>
       participantChatted; // Track if player has chatted with each participant
   private final GameStarted gameStartedState;
@@ -54,6 +56,18 @@ public class GameStateContext {
     participantFlashbackShown.put("rectAiDefendant", false);
     participantFlashbackShown.put("rectHumanWitness", false);
     participantFlashbackShown.put("rectAiWitness", false);
+
+    // Track memory states
+    participantMemoryShown = new HashMap<>();
+    participantMemoryShown.put("rectAiDefendant", false);
+    participantMemoryShown.put("rectHumanWitness", false);
+    participantMemoryShown.put("rectAiWitness", false);
+
+    // Track interactable element usage
+    MemoryinteractableUsed = new HashMap<>();
+    MemoryinteractableUsed.put("rectAiDefendant", false);
+    MemoryinteractableUsed.put("rectHumanWitness", false);
+    MemoryinteractableUsed.put("rectAiWitness", false);
 
     // Track chat states
     participantChatted = new HashMap<>();
@@ -150,6 +164,22 @@ public class GameStateContext {
   /** Marks a participant's flashback as shown. */
   public void markFlashbackShown(String rectangleId) {
     participantFlashbackShown.put(rectangleId, true);
+  }
+
+  public boolean hasMemoryBeenShown(String rectangleId) {
+    return participantMemoryShown.getOrDefault(rectangleId, false);
+  }
+
+  public void markMemoryShown(String rectangleId) {
+    participantMemoryShown.put(rectangleId, true);
+  }
+
+  public boolean isInteractableUsed(String rectangleId) {
+    return MemoryinteractableUsed.getOrDefault(rectangleId, false);
+  }
+
+  public void markInteractableUsed(String rectangleId) {
+    MemoryinteractableUsed.put(rectangleId, true);
   }
 
   /** Checks if a participant has been chatted with. */
