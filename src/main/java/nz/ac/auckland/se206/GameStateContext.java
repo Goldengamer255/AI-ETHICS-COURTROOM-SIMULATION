@@ -91,18 +91,25 @@ public class GameStateContext {
     if (timeExpiredMessagePlayed) {
       return; // Prevent multiple calls
     }
-    // Check if player has chatted with all participants
-    if (!hasChattedWithAllParticipants()
-        && !hasInteractedWithAllParticipants()
-        && !hasFlashbackedWithAllParticipants()) {
-      TextToSpeech.speak(
-          "Not all participants have been interacted with and questioned. Game Over!");
-      // Start 60-second verdict timer
-      GameStateContext.getInstance().getTimer().startTimer(60);
-      timer.stopTimer();
-      setState(gameOverState);
-      return;
-    }
+    // // checks if all participants have been interacted with and chatted with
+    // // for debugging purposes
+    // System.out.println("DEBUG - Checking participant interactions:");
+    // System.out.println("Chatted with all participants: " + hasChattedWithAllParticipants());
+    // System.out.println("Interacted with all participants: " +
+    // hasInteractedWithAllParticipants());
+    // System.out.println("Flashbacked with all participants: " +
+    // hasFlashbackedWithAllParticipants());
+
+    // // Check if player has chatted with all participants
+    // if (!hasFlashbackedWithAllParticipants()) {
+    //   TextToSpeech.speak(
+    //       "Not all participants have been interacted with and questioned. Game Over!");
+    //   // Start 60-second verdict timer
+    //   GameStateContext.getInstance().getTimer().startTimer(60);
+    //   timer.stopTimer();
+    //   setState(gameOverState);
+    //   return;
+    // }
     // going from interacting phase to verdict phase
     if (gameState == gameStartedState) {
       gameEnded = true;
@@ -197,11 +204,6 @@ public class GameStateContext {
 
   public void markInteractableUsed(String rectangleId) {
     MemoryinteractableUsed.put(rectangleId, true);
-  }
-
-  /** Checks if a participant has been chatted with. */
-  public boolean hasChattedWith(String rectangleId) {
-    return participantChatted.getOrDefault(rectangleId, false);
   }
 
   /** Marks a participant as chatted with. */
