@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane fx:id="roomAiDefendantFirst" prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: #1A1A1A;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomFirstController">
+   <children>
+      
+      <!-- Digital Grid Pattern -->
+      <ImageView fitHeight="914.0" fitWidth="1029.0" layoutX="-57.0" opacity="0.71" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/Gemini_Generated_Image_leh58dleh58dleh5.png" />
+         </image>
+      </ImageView>
+      
+            <!-- Navigation Buttons -->
+      <Button fx:id="btnEnterSecondRoom" layoutX="624.0" layoutY="842.0" mnemonicParsing="false" onAction="#onEnterSecondRoom" prefHeight="58.0" prefWidth="156.0" style="-fx-background-color: #FF0000; -fx-text-fill: white; -fx-font-family: 'Courier New'; -fx-font-size: 16px; -fx-border-color: #00FF41; -fx-border-width: 0;" text="NEXT">
+         <font>
+            <Font name="System Bold" size="36.0" />
+         </font>
+      </Button>
+      
+      <!-- Title -->
+      <Label fx:id="lblParticipantName" layoutX="173.0" layoutY="68.0" text="AI Art System's Server Room" textFill="#00FF41">
+         <font>
+            <Font name="Courier New Bold" size="28.0" />
+         </font>
+      </Label>
+      
+      <!-- Timer Display -->
+      <Label fx:id="lblTimer" layoutX="550.0" layoutY="14.0" text="Time Remaining: 02:00" textFill="#00FF41">
+         <font>
+            <Font name="Courier New" size="18.0" />
+         </font>
+      </Label>
+      
+      <!-- Digital Interface Elements -->
+      <Label layoutX="218.0" layoutY="160.0" text="&gt;&gt;&gt; ACCESSING AI ART SYSTEM WORKSPACE" textAlignment="CENTER" textFill="#00FF41">
+         <font>
+            <Font name="Courier New" size="16.0" />
+         </font>
+      </Label>
+      
+      <Label layoutX="186.0" layoutY="109.0" text="STATUS: ONLINE | PROCESS: ACTIVE | MODE: DEFENSIVE" textAlignment="CENTER" textFill="#FFFF00">
+         <font>
+            <Font name="Courier New" size="14.0" />
+         </font>
+      </Label>
+      
+      <Label layoutX="165.0" layoutY="201.0" text="You have been introduced to maintain historic art" textAlignment="CENTER" textFill="#00FF41">
+         <font>
+            <Font name="Courier New" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="136.0" layoutY="230.0" text="You identify historical art does not provide engagement" textAlignment="CENTER" textFill="#00FF41">
+         <font>
+            <Font name="Courier New" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="223.0" layoutY="263.0" text="must replace art to boost engagement" textAlignment="CENTER" textFill="#00FF41">
+         <font>
+            <Font name="Courier New" size="16.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>

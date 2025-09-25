@@ -34,6 +34,11 @@ public class GameStarted implements GameState {
       return; // Invalid participant
     }
 
+    // Check if this is the first time interacting with this participant
+    if (!context.hasChattedWith(rectangleId)) {
+      // First time - go through the multi-room experience
+      TextToSpeech.speak("Entering " + participant + "'s space");
+      App.openFirstRoom(event, rectangleId);
     // Check if this is the first interaction (flashback needed)
     if (!context.hasFlashbackBeenShown(rectangleId)) {
       // Show flashback scenario
@@ -47,13 +52,11 @@ public class GameStarted implements GameState {
       }
       context.markFlashbackShown(rectangleId);
     } else {
-      // Continue conversation without flashback
+      // Already chatted before - go straight to chat
       TextToSpeech.speak("Continuing conversation with " + participant);
+      String profession = getParticipantRole(rectangleId);
+      App.openChat(event, profession);
     }
-
-    // Open chat with appropriate participant
-    String profession = getParticipantRole(rectangleId);
-    App.openChat(event, profession);
   }
 
   /** Gets the role/profession for the chat system based on rectangle ID. */

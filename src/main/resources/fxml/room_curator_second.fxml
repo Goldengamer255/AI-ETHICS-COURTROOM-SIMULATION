@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.Cursor?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.Pane?>
+<?import javafx.scene.text.Font?>
+
+<Pane fx:id="roomCuratorSecond" prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: #2F1B14;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomSecondController">
+   <children>
+      <ImageView fitHeight="928.0" fitWidth="929.0" layoutX="-60.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/Gemini_Generated_Image_xwqjuzxwqjuzxwqj.png" />
+         </image>
+         <cursor>
+            <Cursor fx:constant="DEFAULT" />
+         </cursor>
+      </ImageView>
+      
+                        <!-- Navigation Buttons -->
+      <Button fx:id="btnStartChat" layoutX="630.0" layoutY="854.0" mnemonicParsing="false" onAction="#onStartChat" prefHeight="50.0" prefWidth="150.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 18px; -fx-border-color: #F4A460; -fx-border-width: 0;" text="NEXT">
+         <font>
+            <Font name="System Bold" size="15.0" />
+         </font>
+      </Button>
+      
+                        <!-- Title -->
+      <Label fx:id="lblParticipantName" layoutX="229.0" layoutY="69.0" text="Museum Curator's Office" textFill="#F4A460">
+         <font>
+            <Font name="Times New Roman Bold" size="32.0" />
+         </font>
+      </Label>
+      <Label layoutX="14.0" layoutY="879.0" prefHeight="20.0" prefWidth="572.0" text="A place filled with passion for preserving history has turned into an AI prision" textAlignment="CENTER" textFill="SANDYBROWN">
+         <font>
+            <Font name="Times New Roman Italic" size="18.0" />
+         </font>
+      </Label>
+      <Label layoutX="141.0" layoutY="322.0" prefHeight="50.0" prefWidth="526.0" text="There is luckily a backup file of an original artwork on the laptop in front of you" textAlignment="CENTER" textFill="SANDYBROWN">
+         <font>
+            <Font name="Times New Roman" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="110.0" layoutY="272.0" prefHeight="50.0" prefWidth="589.0" text="You look around in disbelief and realise there was only one person who could've done this" textFill="SANDYBROWN">
+         <font>
+            <Font name="Times New Roman" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="196.0" layoutY="122.0" prefHeight="50.0" prefWidth="417.0" text="THE ARTWORK HAS BEEN ENTIRELY REPLACED!!!!!!!!" textFill="SANDYBROWN">
+         <font>
+            <Font name="Times New Roman" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="116.0" layoutY="172.0" prefHeight="50.0" prefWidth="589.0" text="All the historical and meaningful art has been replaced with new trendy futuristic AI " textFill="SANDYBROWN">
+         <font>
+            <Font name="Times New Roman Bold" size="16.0" />
+         </font>
+      </Label>
+      <Label layoutX="163.0" layoutY="222.0" prefHeight="50.0" prefWidth="482.0" text="Generated art and the museum has been transformed into a futuristic style" textFill="SANDYBROWN">
+         <font>
+            <Font name="Times New Roman" size="16.0" />
+         </font>
+      </Label>
+      
+      <!-- Timer Display -->
+      <Label fx:id="lblTimer" layoutX="597.0" layoutY="20.0" text="Time Remaining: 02:00" textFill="#F4A460">
+         <font>
+            <Font name="Times New Roman" size="18.0" />
+         </font>
+      </Label>
+   </children>
+</Pane>
