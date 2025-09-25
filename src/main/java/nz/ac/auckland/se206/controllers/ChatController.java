@@ -45,6 +45,8 @@ public class ChatController {
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
+  @FXML private Button btnReturn;
+  @FXML private Button btnReplay;
   @FXML private Label lblTimer;
   @FXML private ImageView imgSketchFile;
   @FXML private ImageView imgCourtRoom;
@@ -556,10 +558,21 @@ public class ChatController {
   }
 
   public void showJudgeIntroMessage() {
+    // disable buttons
+    btnReturn.setDisable(true);
+    btnReturn.setVisible(false);
+    btnReplay.setDisable(false);
+    btnReplay.setVisible(true);
+
     ChatMessage judgeMsg =
         new ChatMessage("assistant", "Now make your verdict, and type your rational");
     appendChatMessage(judgeMsg);
     imgCourtRoom.setVisible(true);
     context.endGame();
+  }
+
+  /** Handles reset button click. */
+  public void handleResetClick() throws IOException {
+    context.handleResetClick();
   }
 }

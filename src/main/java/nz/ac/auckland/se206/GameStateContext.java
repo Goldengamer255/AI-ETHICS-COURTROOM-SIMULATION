@@ -349,4 +349,24 @@ public class GameStateContext {
   public void handleGuessClick() throws IOException {
     gameState.handleGuessClick();
   }
+
+  /** Handles reset button clicks. */
+  public void handleResetClick() throws IOException {
+    // Reset all game states and data
+    gameEnded = false;
+    timeExpiredMessagePlayed = false;
+    verdictMade = false;
+    interactableUsed = false;
+    interactableShown = false;
+    participantFlashbackShown.replaceAll((k, v) -> false);
+    participantMemoryShown.replaceAll((k, v) -> false);
+    MemoryinteractableUsed.replaceAll((k, v) -> false);
+    participantChatted.replaceAll((k, v) -> false);
+    setState(gameStartedState);
+    GameTimer.getInstance().stopTimer();
+    GameTimer.getInstance().startTimer(300);
+
+    instance = null; // Reset the singleton instance to start a new game
+    App.restartApp();
+  }
 }

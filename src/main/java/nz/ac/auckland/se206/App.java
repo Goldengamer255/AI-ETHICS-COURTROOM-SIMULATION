@@ -127,4 +127,15 @@ public class App extends Application {
     stage.show();
     root.requestFocus();
   }
+
+  /** Restarts the application by closing and reopening the main stage. */
+  public static void restartApp() {
+    Stage primaryStage = (Stage) scene.getWindow();
+    primaryStage.close();
+    try {
+      new App().start(new Stage());
+    } catch (IOException e) {
+      e.printStackTrace();
+    }
+  }
 }
