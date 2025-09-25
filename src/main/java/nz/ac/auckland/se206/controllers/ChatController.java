@@ -389,6 +389,6 @@ public class ChatController {
         new ChatMessage("assistant", "Now make your verdict, and type your rational");
     appendChatMessage(judgeMsg);
     imgCourtRoom.setVisible(true);
-    timer.startTimer(60);
+    context.endGame();
   }
 }

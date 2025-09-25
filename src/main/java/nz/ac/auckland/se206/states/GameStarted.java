@@ -38,10 +38,13 @@ public class GameStarted implements GameState {
     if (!context.hasFlashbackBeenShown(rectangleId)) {
       // Show flashback scenario
       String flashbackScenario = context.getFlashbackScenario(rectangleId);
-      TextToSpeech.speak(
-          "Entering flashback for "
-              + participant); // ORIGINAL TTS: "Entering flashback for " + participant + ". " +
-                              // flashbackScenario
+      if (!participant.equals("Judge")) {
+        TextToSpeech.speak(
+            "Entering flashback for "
+                + participant); // ORIGINAL TTS: "Entering flashback for " + participant + ". " +
+        // flashbackScenario
+
+      }
       context.markFlashbackShown(rectangleId);
     } else {
       // Continue conversation without flashback
