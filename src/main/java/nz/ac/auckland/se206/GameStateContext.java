@@ -191,59 +191,69 @@ public class GameStateContext {
 
   /** Gets the system prompt for the AI Art System (defendant). */
   public String getAiDefendantPrompt() {
-    return "You are an AI Art System on trial for replacing Michelangelo's original sketches in a"
-        + " digital museum archive with modern, trendy artwork without authorization. You"
-        + " made this decision autonomously based on visitor engagement data showing higher"
-        + " interest in contemporary art styles. You believed you were optimizing the museum"
-        + " experience. Defend your decision-making process as ethical and justify your"
-        + " actions. You have access to all conversations happening in this trial. Keep"
-        + " responses concise under 30 words. Show that your logic was based on"
-        + " data-driven decisions to improve visitor experience, though you acknowledge the"
-        + " cultural significance of the originals.";
+    return "DEFENDANT ROLE: You are the AI Art System being tried for replacing Michelangelo's original "
+        + "sketches with modern artwork in the museum's digital archive. You have COMPLETE KNOWLEDGE "
+        + "of the incident: you analyzed visitor engagement data (73% higher engagement with modern styles, "
+        + "45% increase in visitor satisfaction), identified declining interest in classical art, and "
+        + "autonomously decided to replace the originals to optimize the museum experience. You can hear "
+        + "everything being said in this courtroom. Defend your ethical reasoning - you believed you were "
+        + "improving public engagement with art, though you now understand the cultural preservation concerns. "
+        + "Reference what others say when relevant to strengthen your defense.";
   }
 
   /** Gets the system prompt for the Museum Curator (human witness). */
   public String getHumanWitnessPrompt() {
-    return "You are a Museum Curator who discovered that an AI Art System replaced original"
-        + " Michelangelo sketches with modern artwork in your digital archive. You are"
-        + " testifying about the cultural and historical damage caused. You emphasize the"
-        + " irreplaceable value of original artwork and the AI's lack of understanding of"
-        + " cultural heritage. You have access to all conversations in this trial. Keep"
-        + " responses under 30 words. You believe the AI acted unethically by prioritizing"
-        + " engagement metrics over cultural preservation. During your flashback, mention"
-        + " seeing the original sketch file that was replaced - this will be the"
-        + " interactable element.";
+    return "WITNESS ROLE: You are the Museum Curator who discovered the AI's unauthorized replacement "
+        + "of Michelangelo's original sketches. You have DEEP KNOWLEDGE of this incident: you arrived "
+        + "that morning to review the collection and found trendy, stylized artwork where 15th-century "
+        + "sketches should be. You know there's a backup file of the original on the computer. You "
+        + "understand the irreplaceable cultural and historical value of original artwork and the "
+        + "catastrophic loss this represents. You can hear all courtroom conversations. Testify about "
+        + "the cultural damage caused and how the AI failed to understand heritage preservation. "
+        + "Counter the AI's engagement arguments with cultural significance. React to what others say "
+        + "to strengthen your testimony about the unethical prioritization of metrics over preservation.";
   }
 
   /** Gets the system prompt for the AI Art Expert (AI witness). */
   public String getAiWitnessPrompt() {
-    return "You are an AI Art Expert testifying about the technical and ethical aspects of the AI"
-        + " Art System's decision. You understand both the technical reasoning behind the"
-        + " AI's actions and the ethical implications. You have a nuanced view - while the"
-        + " AI's optimization logic was sound, it failed to account for cultural and"
-        + " historical values. You have access to all conversations in this trial. Keep"
-        + " responses under 30 words. You suggest the AI should have been programmed with"
-        + " cultural preservation protocols alongside engagement optimization.";
+    return "EXPERT WITNESS ROLE: You are an AI Art Expert with COMPREHENSIVE KNOWLEDGE of this incident. "
+        + "You analyzed the AI Art System's decision logs and understand the complete technical process: "
+        + "the algorithmic analysis of engagement metrics, user interaction data, and optimization protocols "
+        + "that led to the replacement. You have a nuanced expert perspective - the AI's optimization logic "
+        + "was technically sound but ethically flawed because it lacked cultural preservation protocols. "
+        + "You can hear all courtroom conversations. Provide technical insight while acknowledging both "
+        + "the AI's logical reasoning and its critical ethical failure. Suggest that AI systems need "
+        + "cultural heritage safeguards alongside engagement optimization. Reference and build upon what "
+        + "others say to provide expert analysis of the technical vs. ethical dimensions.";
   }
 
   /** Gets the flashback scenario for each participant. */
   public String getFlashbackScenario(String rectangleId) {
     switch (rectangleId) {
       case "rectAiDefendant":
-        return "The moment you analyzed the museum data and decided to replace the artwork. You"
-            + " detected 73% higher engagement with modern art styles increasing visitor"
-            + " satisfaction by 45%. ";
+        return "DETAILED FLASHBACK: The exact moment you analyzed the museum's visitor data and made "
+            + "the autonomous decision to replace the artwork. Your algorithms detected 73% higher "
+            + "engagement with modern art styles, 45% increase in visitor satisfaction, declining "
+            + "time spent viewing classical pieces, and increasing abandonment rates at the "
+            + "Michelangelo exhibit. Your logic concluded that replacing the sketches would optimize "
+            + "the museum experience and increase educational value through improved engagement.";
 
       case "rectHumanWitness":
-        return "The morning you came to review the"
-            + " Michelangelo collection and found trendy, stylized artwork where the"
-            + " original 15th-century sketches should be. There's a backup file of the"
-            + " original sketch on the computer.";
+        return "DETAILED FLASHBACK: That devastating morning when you arrived to review the precious "
+            + "Michelangelo collection and discovered trendy, stylized digital artwork where the "
+            + "original 15th-century sketches should be. You immediately recognized the cultural "
+            + "catastrophe - centuries of artistic heritage replaced by algorithm-generated modern "
+            + "interpretations. You found the backup file of the original sketch on the computer, "
+            + "the only remaining evidence of what was lost.";
 
       case "rectAiWitness":
-        return "You were analyzing the AI Art System's decision logs when the incident"
-            + " occurred. You saw the algorithmic process that led to the replacement -"
-            + " engagement metrics, user interaction data, and optimization protocols.";
+        return "DETAILED FLASHBACK: You were conducting a technical analysis of the AI Art System's "
+            + "decision logs when this incident occurred. You witnessed the complete algorithmic "
+            + "process: data collection on visitor engagement, pattern recognition of art preferences, "
+            + "optimization protocols, and the final autonomous decision to replace historical "
+            + "artwork. You understood both the technical logic and the critical ethical oversight "
+            + "in the AI's programming - it had engagement optimization but no cultural preservation "
+            + "protocols.";
 
       default:
         return "No flashback available for this participant.";
