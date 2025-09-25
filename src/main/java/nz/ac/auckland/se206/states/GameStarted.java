@@ -39,6 +39,7 @@ public class GameStarted implements GameState {
       // First time - go through the multi-room experience
       TextToSpeech.speak("Entering " + participant + "'s space");
       App.openFirstRoom(event, rectangleId);
+    }
     // Check if this is the first interaction (flashback needed)
     if (!context.hasFlashbackBeenShown(rectangleId)) {
       // Show flashback scenario
