@@ -4,6 +4,7 @@ import java.io.IOException;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -13,6 +14,7 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class GameStarted implements GameState {
 
   private final GameStateContext context;
+  private final ChatController chatController = new ChatController();
 
   /** Constructs a new GameStarted state with the given game state context. */
   public GameStarted(GameStateContext context) {
@@ -34,12 +36,12 @@ public class GameStarted implements GameState {
       return; // Invalid participant
     }
 
-    // Check if this is the first time interacting with this participant
-    if (!context.hasChattedWith(rectangleId)) {
-      // First time - go through the multi-room experience
-      TextToSpeech.speak("Entering " + participant + "'s space");
-      App.openFirstRoom(event, rectangleId);
+    if (participant.equals("Judge")) {
+      App.openChat(event, "Judge");
+      chatController.showJudgeIntroMessage();
+      return;
     }
+
     // Check if this is the first interaction (flashback needed)
     if (!context.hasFlashbackBeenShown(rectangleId)) {
       // Show flashback scenario
@@ -49,9 +51,10 @@ public class GameStarted implements GameState {
             "Entering flashback for "
                 + participant); // ORIGINAL TTS: "Entering flashback for " + participant + ". " +
         // flashbackScenario
-
+        App.openFirstRoom(event, rectangleId);
+        context.markFlashbackShown(rectangleId);
       }
-      context.markFlashbackShown(rectangleId);
+
     } else {
       // Already chatted before - go straight to chat
       TextToSpeech.speak("Continuing conversation with " + participant);
