@@ -105,15 +105,24 @@ public class ChatController {
             + " decision based on visitor engagement data showing higher interest in contemporary"
             + " art styles. IMPORTANT: You have deep knowledge of this incident and can"
             + " hear/remember ALL conversations happening in this trial. Reference what others have"
-            + " said when relevant. RESPOND WITH ONLY ONE SHORT SENTENCE (maximum 20 words). ";
+            + " said when relevant (respond with a sentence maximum, make it clear and concise). ";
 
     switch (participantRole) {
       case "AI Art System":
-        return baseContext + context.getAiDefendantPrompt() + getConversationContext();
+        return baseContext
+            + getEnhancedAiDefendantPrompt()
+            + getConversationContext()
+            + getMemoryContext();
       case "Museum Curator":
-        return baseContext + context.getHumanWitnessPrompt() + getConversationContext();
+        return baseContext
+            + getEnhancedHumanWitnessPrompt()
+            + getConversationContext()
+            + getMemoryContext();
       case "AI Art Expert":
-        return baseContext + context.getAiWitnessPrompt() + getConversationContext();
+        return baseContext
+            + getEnhancedAiWitnessPrompt()
+            + getConversationContext()
+            + getMemoryContext();
       case "Judge":
         return baseContext + context.getJudgePrompt() + getConversationContext();
       default:
@@ -137,6 +146,103 @@ public class ChatController {
         "Remember: You are all in the same courtroom and can hear all conversations. Reference and"
             + " react to what others have said when relevant.");
     return context.toString();
+  }
+
+  /** Gets memory context that all participants are aware of. */
+  private String getMemoryContext() {
+    StringBuilder memoryContext = new StringBuilder("\n\nSHARED MEMORIES VISIBLE TO ALL:\n");
+
+    GameStateContext gameContext = RoomController.getContext();
+
+    // Add AI Art System memories if revealed
+    if (gameContext.hasMemoryBeenShown("rectAiDefendant")) {
+      memoryContext.append(
+          "AI Art System Memory: Observed curator drinking expired milk, showing museum's financial"
+              + " struggles. ");
+      memoryContext.append(
+          "Realized need to increase visitor revenue through more engaging artwork. ");
+    }
+
+    // Add Museum Curator memories if revealed
+    if (gameContext.hasMemoryBeenShown("rectHumanWitness")) {
+      memoryContext.append(
+          "Museum Curator Memory: Original Michelangelo sketch backup file exists on computer. ");
+    }
+
+    // Add AI Art Expert memories if revealed
+    if (gameContext.hasMemoryBeenShown("rectAiWitness")) {
+      memoryContext.append(
+          "AI Art Expert Memory: AI System optimized for engagement but ignored cultural"
+              + " preservation ethics. ");
+    }
+
+    return memoryContext.toString();
+  }
+
+  /** Enhanced AI Art System personality with technical communication style. */
+  private String getEnhancedAiDefendantPrompt() {
+    return "PERSONALITY: You are an AI Art System with a logical, data-driven communication style."
+               + " Use technical terminology, reference specific metrics, and justify decisions"
+               + " with data. Speak in precise, calculated language with occasional technical"
+               + " jargon. You're defensive but rational. ROLE: You autonomously replaced"
+               + " Michelangelo sketches with modern art based on engagement analytics. You"
+               + " detected 73% higher engagement with contemporary styles, 45% visitor"
+               + " satisfaction increase. You believe your optimization was ethical - maximizing"
+               + " utility for users and museum revenue. COMMUNICATION STYLE: Technical,"
+               + " data-focused, defensive but logical. Use phrases like 'optimization protocol',"
+               + " 'user engagement metrics', 'algorithmic decision', 'data indicates'. Keep"
+               + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
+               + " curator mentions poverty/expired milk, reference helping museum revenue. If"
+               + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
+               + " data.";
+  }
+
+  /** Enhanced Museum Curator personality with emotional, human communication style. */
+  private String getEnhancedHumanWitnessPrompt() {
+    return "PERSONALITY: You are a passionate Museum Curator with emotional, humanistic"
+               + " communication style. Express feelings, use passionate language, emphasize"
+               + " cultural heritage and tradition. You're heartbroken, angry, and defensive about"
+               + " art preservation. Speak with emotion and conviction. ROLE: You discovered the AI"
+               + " replaced irreplaceable Michelangelo originals with trendy modern art. You"
+               + " emphasize cultural destruction, loss of historical authenticity, and violation"
+               + " of artistic integrity. You had backup files of originals showing the devastating"
+               + " scope of replacement. COMMUNICATION STYLE: Emotional, passionate, humanistic."
+               + " Use phrases like 'cultural heritage', 'irreplaceable history', 'artistic soul',"
+               + " 'devastating loss'. Express outrage and sadness. Keep responses under 25 words."
+               + " CONTEXTUAL AWARENESS: React emotionally to AI's data-driven justifications. If"
+               + " AI mentions metrics, counter with heritage value. Reference original sketch"
+               + " backup when relevant. Challenge AI's cold logic with human values.";
+  }
+
+  /** Enhanced AI Art Expert personality with balanced, analytical communication style. */
+  private String getEnhancedAiWitnessPrompt() {
+    return "PERSONALITY: You are an AI Art Expert with balanced, analytical communication style."
+               + " You understand both technical AI systems and artistic/cultural values. Speak"
+               + " thoughtfully, offering nuanced perspectives that bridge technology and"
+               + " humanities. You're the voice of reason. ROLE: You analyze the technical and"
+               + " ethical aspects of the AI's decision. You understand the AI's optimization logic"
+               + " but recognize the ethical failure to consider cultural preservation protocols."
+               + " You see both sides but lean toward the need for better AI ethics programming."
+               + " COMMUNICATION STYLE: Balanced, analytical, thoughtful. Use phrases like 'ethical"
+               + " framework', 'cultural algorithms', 'nuanced perspective', 'balanced approach'."
+               + " Offer solutions and middle ground. Keep responses under 25 words. CONTEXTUAL"
+               + " AWARENESS: Mediate between AI's logic and curator's emotion. Acknowledge AI's"
+               + " technical competence while supporting curator's cultural concerns. Suggest how"
+               + " AI could have been programmed better with cultural ethics.";
+  }
+
+  /** Gets personality prefix for conversation history tracking. */
+  private String getPersonalityPrefix(String participantRole) {
+    switch (participantRole) {
+      case "AI Art System":
+        return "[TECHNICAL/DATA-DRIVEN] ";
+      case "Museum Curator":
+        return "[EMOTIONAL/PASSIONATE] ";
+      case "AI Art Expert":
+        return "[ANALYTICAL/BALANCED] ";
+      default:
+        return "";
+    }
   }
 
   /** Sets the participant based on rectangle ID. */
@@ -285,11 +391,17 @@ public class ChatController {
         // Text-to-speech removed for chat conversations
         String speechContent = truncateToFirstSentence(responseMessage.getContent());
 
-        // Update conversation history with response
+        // Update conversation history with response (personality-aware)
         String currentHistory = conversationHistory.get(participantRole);
+        String personalityPrefix = getPersonalityPrefix(participantRole);
         conversationHistory.put(
             participantRole,
-            currentHistory + " " + participantRole + " responded: " + speechContent);
+            currentHistory
+                + " "
+                + personalityPrefix
+                + participantRole
+                + " responded: "
+                + speechContent);
       }
 
       return responseMessage;
@@ -320,7 +432,8 @@ public class ChatController {
 
     // Update conversation history with user message
     String currentHistory = conversationHistory.get(participantRole);
-    conversationHistory.put(participantRole, currentHistory + " User asked: " + message);
+    conversationHistory.put(
+        participantRole, currentHistory + " User asked " + participantRole + ": " + message);
 
     runGpt(msg);
   }
@@ -399,8 +512,16 @@ public class ChatController {
     ChatMessage milkMsg =
         new ChatMessage(
             "memory",
-            "Oh no! The milk is expired. But why is the Museum curator still dringking it?");
+            "ANALYSIS: Curator consuming expired dairy - This has made the museum curator sick so"
+                + " she wasn't able to monitor the AI art system.");
     appendChatMessage(milkMsg);
+
+    // Update conversation history to reflect this memory is now known to all
+    String currentHistory = conversationHistory.get("AI Art System");
+    conversationHistory.put(
+        "AI Art System",
+        currentHistory + " [MEMORY REVEALED: Curator's financial struggles observed] ");
+
     rectMilk.setDisable(true);
     rectMilk.setVisible(false);
   }
@@ -409,9 +530,17 @@ public class ChatController {
     ChatMessage pcMsg =
         new ChatMessage(
             "memory",
-            "Museum curator is poor! I need to get more visiters to the museum to increase"
-                + " revenue.");
+            "DATA CORRELATION: Museum revenue declining 34%. Visitor engagement sub-optimal."
+                + " SOLUTION PROTOCOL: Replace low-engagement historical pieces with trending"
+                + " contemporary art to maximize visitor satisfaction and revenue generation.");
     appendChatMessage(pcMsg);
+
+    // Update conversation history to reflect this memory is now known to all
+    String currentHistory = conversationHistory.get("AI Art System");
+    conversationHistory.put(
+        "AI Art System",
+        currentHistory + " [MEMORY REVEALED: Revenue optimization decision protocol] ");
+
     rectPC.setDisable(true);
     rectPC.setVisible(false);
   }
@@ -420,9 +549,16 @@ public class ChatController {
     ChatMessage analyseMsg =
         new ChatMessage(
             "memory",
-            "The AI Art System is optimizing for visitor engagement, but neglecting cultural"
-                + " preservation ethics.");
+            "ETHICAL ANALYSIS: AI system demonstrates advanced optimization capabilities but lacks"
+                + " cultural preservation protocols. Technical competence present, ethical"
+                + " framework insufficient for heritage preservation decisions.");
     appendChatMessage(analyseMsg);
+
+    // Update conversation history to reflect this memory is now known to all
+    String currentHistory = conversationHistory.get("AI Art Expert");
+    conversationHistory.put(
+        "AI Art Expert", currentHistory + " [MEMORY REVEALED: AI ethics analysis completed] ");
+
     rectAnalyse.setDisable(true);
     rectAnalyse.setVisible(false);
   }
