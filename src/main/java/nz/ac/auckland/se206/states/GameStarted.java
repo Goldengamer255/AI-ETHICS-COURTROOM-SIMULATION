@@ -39,6 +39,18 @@ public class GameStarted implements GameState {
       // First time - go through the multi-room experience
       TextToSpeech.speak("Entering " + participant + "'s space");
       App.openFirstRoom(event, rectangleId);
+    // Check if this is the first interaction (flashback needed)
+    if (!context.hasFlashbackBeenShown(rectangleId)) {
+      // Show flashback scenario
+      String flashbackScenario = context.getFlashbackScenario(rectangleId);
+      if (!participant.equals("Judge")) {
+        TextToSpeech.speak(
+            "Entering flashback for "
+                + participant); // ORIGINAL TTS: "Entering flashback for " + participant + ". " +
+        // flashbackScenario
+
+      }
+      context.markFlashbackShown(rectangleId);
     } else {
       // Already chatted before - go straight to chat
       TextToSpeech.speak("Continuing conversation with " + participant);
@@ -56,6 +68,8 @@ public class GameStarted implements GameState {
         return "Museum Curator";
       case "rectAiWitness":
         return "AI Art Expert";
+      case "rectJudge":
+        return "Judge";
       default:
         return "Unknown";
     }

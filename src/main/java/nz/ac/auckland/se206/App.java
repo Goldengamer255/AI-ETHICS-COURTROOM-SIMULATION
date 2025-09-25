@@ -104,6 +104,12 @@ public class App extends Application {
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
+
+    // show message from judge if role is judge
+    if (participantRole.equals("Judge")) {
+      System.out.println("DEBUG - Now make your verdict, and type your rationale");
+      chatController.showJudgeIntroMessage();
+    }
   }
 
   /**
