@@ -1,0 +1,66 @@
+package nz.ac.auckland.se206;
+
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
+import javafx.util.Duration;
+
+public class GameTimer {
+  private static GameTimer instance;
+
+  private int timeRemaining; // Time remaining in seconds
+  private Timeline timer;
+
+  private GameTimer() {}
+
+  /**
+   * Gets the singleton instance of GameTimer.
+   *
+   * @return the singleton instance of GameTimer
+   */
+  public static GameTimer getInstance() {
+    if (instance == null) {
+      instance = new GameTimer();
+    }
+    return instance;
+  }
+
+  /**
+   * Starts a timer that counts down from the given time.
+   *
+   * @param seconds the starting time in seconds
+   */
+  public void startTimer(int seconds) {
+    stopTimer(); // Stop any existing timer
+    timeRemaining = seconds;
+
+    // actual timer logic
+    timer =
+        new Timeline(
+            new KeyFrame(
+                Duration.seconds(1),
+                e -> {
+                  timeRemaining--;
+                  if (timeRemaining <= 0) {
+                    GameStateContext.getInstance().endGame(); // Notify context that time expired
+                  }
+                }));
+    timer.setCycleCount(Timeline.INDEFINITE);
+    timer.play();
+  }
+
+  /** Stops the timer. */
+  public void stopTimer() {
+    if (timer != null) {
+      timer.stop();
+    }
+  }
+
+  /**
+   * Returns the time remaining in seconds.
+   *
+   * @return time remaining in seconds
+   */
+  public int getTimeRemaining() {
+    return timeRemaining;
+  }
+}

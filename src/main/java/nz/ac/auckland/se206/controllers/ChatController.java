@@ -3,12 +3,16 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.animation.KeyFrame;
+import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionResult;
@@ -26,10 +30,14 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
  */
 public class ChatController {
 
+  // getting shared game state context
+  private static GameStateContext context = GameStateContext.getInstance();
+
+  private static Map<String, String> conversationHistory = new HashMap<>();
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
-  private static Map<String, String> conversationHistory = new HashMap<>();
+  @FXML private Label lblTimer;
   @FXML private ImageView imgSketchFile;
   @FXML private ImageView imgCourtRoom;
   @FXML private Button btnInteract;
@@ -48,17 +56,43 @@ public class ChatController {
       conversationHistory.put("AI Art Expert", "");
       conversationHistory.put("Judge", "");
     }
+
+    // Update timer display every second
+    Timeline timerUpdater =
+        new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTimerDisplay()));
+    timerUpdater.setCycleCount(Timeline.INDEFINITE);
+    timerUpdater.play();
+  }
+
+  /** Updates the timer display continuously. */
+  private void updateTimerDisplay() { // Start a new thread to update the timer
+    int timeRemaining = context.getTimeRemaining(); // Get time remaining from context
+    int minutes = timeRemaining / 60;
+    int seconds = timeRemaining % 60;
+    lblTimer.setText(
+        String.format("Time Remaining: %02d:%02d", minutes, seconds)); // Update timer label
+
+    // Change color when time is low
+    if (timeRemaining <= 30) {
+      lblTimer.setStyle("-fx-text-fill: red; -fx-font-weight: bold;"); // Change to red when
+      // under 30 seconds
+    } else if (timeRemaining <= 60) {
+      lblTimer.setStyle("-fx-text-fill: orange; -fx-font-weight: bold;"); // Change to orange
+      // when under 1 minute
+    }
   }
 
   /** Generates the system prompt based on the participant role. */
   private String getSystemPrompt() {
     GameStateContext context = RoomController.getContext();
     String baseContext =
-        "TRIAL CONTEXT: An AI Art System is on trial for autonomously replacing original"
-            + " Michelangelo sketches with modern, trendy artwork in a digital museum archive. The"
-            + " AI made this decision based on visitor engagement data showing higher interest in"
-            + " contemporary art styles. You are aware of all conversations that have occurred"
-            + " during this trial. RESPOND WITH ONLY ONE SHORT SENTENCE (maximum 20 words). ";
+        "COURTROOM TRIAL SETTING: You are in a courtroom where everyone can hear all conversations."
+            + " An AI Art System is on trial for autonomously replacing original Michelangelo"
+            + " sketches with modern, trendy artwork in a digital museum archive. The AI made this"
+            + " decision based on visitor engagement data showing higher interest in contemporary"
+            + " art styles. IMPORTANT: You have deep knowledge of this incident and can"
+            + " hear/remember ALL conversations happening in this trial. Reference what others have"
+            + " said when relevant. RESPOND WITH ONLY ONE SHORT SENTENCE (maximum 20 words). ";
 
     switch (participantRole) {
       case "AI Art System":
@@ -76,14 +110,19 @@ public class ChatController {
     }
   }
 
-  /** Gets the conversation context from other participants. */
+  /** Gets the conversation context from ALL participants including current one. */
   private String getConversationContext() {
-    StringBuilder context = new StringBuilder("\n\nPREVIOUS CONVERSATIONS:\n");
+    StringBuilder context =
+        new StringBuilder("\n\nALL TRIAL CONVERSATIONS (everyone can hear everything):\n");
     for (Map.Entry<String, String> entry : conversationHistory.entrySet()) {
-      if (!entry.getKey().equals(participantRole) && !entry.getValue().isEmpty()) {
-        context.append(entry.getKey()).append(": ").append(entry.getValue()).append("\n");
+      if (!entry.getValue().isEmpty()) {
+        context.append("=== ").append(entry.getKey()).append(" conversations ===\n");
+        context.append(entry.getValue()).append("\n\n");
       }
     }
+    context.append(
+        "Remember: You are all in the same courtroom and can hear all conversations. Reference and"
+            + " react to what others have said when relevant.");
     return context.toString();
   }
 
@@ -170,9 +209,11 @@ public class ChatController {
         // Text-to-speech removed for chat conversations
         String speechContent = truncateToFirstSentence(responseMessage.getContent());
 
-        // Update conversation history
+        // Update conversation history with response
         String currentHistory = conversationHistory.get(participantRole);
-        conversationHistory.put(participantRole, currentHistory + " " + speechContent);
+        conversationHistory.put(
+            participantRole,
+            currentHistory + " " + participantRole + " responded: " + speechContent);
       }
 
       return responseMessage;
@@ -194,11 +235,32 @@ public class ChatController {
     ChatMessage msg = new ChatMessage("user", message);
     appendChatMessage(msg);
 
+    // Mark participant as chatted with based on their role
+    GameStateContext context = RoomController.getContext();
+    String rectangleId = getRectangleIdFromParticipantRole(participantRole);
+    if (rectangleId != null) {
+      context.markParticipantChatted(rectangleId);
+    }
+
     // Update conversation history with user message
     String currentHistory = conversationHistory.get(participantRole);
     conversationHistory.put(participantRole, currentHistory + " User asked: " + message);
 
     runGpt(msg);
+  }
+
+  /** Maps participant role to rectangle ID. */
+  private String getRectangleIdFromParticipantRole(String role) {
+    switch (role) {
+      case "AI Art System":
+        return "rectAiDefendant";
+      case "Museum Curator":
+        return "rectHumanWitness";
+      case "AI Art Expert":
+        return "rectAiWitness";
+      default:
+        return null;
+    }
   }
 
   /** Returns to the courtroom view. */
@@ -223,7 +285,9 @@ public class ChatController {
     btnInteract.setVisible(false);
     imgSketchFile.setVisible(false);
     // Play audio feedback only when button is clicked
-    TextToSpeech.speak("You found the original Michelangelo sketch file showing historical art!");
+    TextToSpeech.speak(
+        "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
+    // showing historical art!"
   }
 
   public void showJudgeIntroMessage() {

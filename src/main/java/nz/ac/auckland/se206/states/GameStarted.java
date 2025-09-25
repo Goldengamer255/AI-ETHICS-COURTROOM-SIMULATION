@@ -23,7 +23,9 @@ public class GameStarted implements GameState {
   @Override
   public void handleRectangleClick(MouseEvent event, String rectangleId) throws IOException {
     if (context.isGameEnded()) {
-      TextToSpeech.speak("The investigation phase is over. Make your verdict!");
+      TextToSpeech.speak(
+          "investigation over make verdict"); // ORIGINAL TTS: "The investigation phase is over.
+      // Make your verdict!"
       return;
     }
 
@@ -36,7 +38,10 @@ public class GameStarted implements GameState {
     if (!context.hasFlashbackBeenShown(rectangleId)) {
       // Show flashback scenario
       String flashbackScenario = context.getFlashbackScenario(rectangleId);
-      TextToSpeech.speak("Entering flashback for " + participant + ". " + flashbackScenario);
+      TextToSpeech.speak(
+          "Entering flashback for "
+              + participant); // ORIGINAL TTS: "Entering flashback for " + participant + ". " +
+                              // flashbackScenario
       context.markFlashbackShown(rectangleId);
     } else {
       // Continue conversation without flashback
@@ -68,7 +73,9 @@ public class GameStarted implements GameState {
   @Override
   public void handleGuessClick() throws IOException {
     if (context.isGameEnded()) {
-      TextToSpeech.speak("Time is up! Make your verdict: guilty or not guilty?");
+      TextToSpeech.speak(
+          "Time up Make verdict"); // ORIGINAL TTS: "Time is up! Make your final verdict: Guilty or
+      // Not Guilty?"
       context.setState(context.getGuessingState());
     } else {
       int timeRemaining = context.getTimeRemaining();

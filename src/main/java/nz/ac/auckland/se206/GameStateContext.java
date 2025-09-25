@@ -3,15 +3,7 @@ package nz.ac.auckland.se206;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
-import javafx.animation.KeyFrame;
-import javafx.animation.Timeline;
-import javafx.fxml.FXMLLoader;
-import javafx.scene.Node;
-import javafx.scene.Parent;
-import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
-import javafx.stage.Stage;
-import javafx.util.Duration;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
 import nz.ac.auckland.se206.states.GameStarted;
@@ -26,14 +18,12 @@ public class GameStateContext {
 
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
+  private final Map<String, Boolean>
+      participantChatted; // Track if player has chatted with each participant
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
   private final GameOver gameOverState;
   private GameState gameState;
-  private Timeline gameTimer;
-  private Timeline verdictTimer; // Add this field
-  private int timeRemaining = 120; // 2 minutes in seconds
-  private int verdictTimeRemaining = 60; // 10 seconds for verdict
   private boolean gameEnded = false;
   private boolean timeExpiredMessagePlayed = false;
   private boolean verdictMade = false; // Flag to prevent duplicate verdict timer messages
@@ -41,9 +31,12 @@ public class GameStateContext {
   private boolean interactableUsed = false;
   private boolean interactableShown = false; // Flag to track if interactable has been shown once
 
-  /** Constructs a new GameStateContext and initializes the game states and participants. */
-  public GameStateContext() {
+  // For timer instances
+  private static GameStateContext instance;
+  private final GameTimer timer;
 
+  /** Constructs a new GameStateContext and initializes the game states and participants. */
+  private GameStateContext() {
     gameStartedState = new GameStarted(this);
     guessingState = new Guessing(this);
     gameOverState = new GameOver(this);
@@ -63,64 +56,59 @@ public class GameStateContext {
     participantFlashbackShown.put("rectHumanWitness", false);
     participantFlashbackShown.put("rectAiWitness", false);
 
-    startGameTimer();
+    // Track chat states
+    participantChatted = new HashMap<>();
+    participantChatted.put("rectAiDefendant", false);
+    participantChatted.put("rectHumanWitness", false);
+    participantChatted.put("rectAiWitness", false);
+
+    // timer stuff
+    timer = GameTimer.getInstance();
   }
 
-  /** Starts the 2-minute game timer that counts down. */
-  private void startGameTimer() {
-    gameTimer =
-        new Timeline(
-            new KeyFrame(
-                Duration.seconds(1),
-                e -> {
-                  timeRemaining--;
-                  if (timeRemaining <= 0 && !gameEnded) {
-                    endGame();
-                    try {
-                      Parent root = FXMLLoader.load(getClass().getResource("/fxml/chat.fxml"));
-                      Scene scene = new Scene(root);
+  /** Gets the singleton instance of GameStateContext. */
+  public static GameStateContext getInstance() {
+    if (instance == null) {
+      instance = new GameStateContext();
+    }
+    return instance;
+  }
 
-                      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
-                      stage.setScene(scene);
-                      stage.show();
-                    } catch (IOException ex) {
-                      ex.printStackTrace(); // Handle error gracefully
-                    }
-                  }
-                }));
-    gameTimer.setCycleCount(Timeline.INDEFINITE);
-    gameTimer.play();
+  /** Gets the game timer instance. */
+  public GameTimer getTimer() {
+    return timer;
   }
 
   /** Ends the game when timer runs out. */
-  private void endGame() {
+    /** Ends the game when timer runs out. */
+  public void endGame() {
     if (timeExpiredMessagePlayed) {
       return; // Prevent multiple calls
     }
+    // going from interacting phase to verdict phase
+    if (gameState == gameStartedState) {
+      gameEnded = true;
+      timeExpiredMessagePlayed = true;
+      setState(guessingState);
+      TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
 
-    gameEnded = true;
-    timeExpiredMessagePlayed = true;
-    gameTimer.stop();
-    setState(guessingState);
-    TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
+      // Start 60-second verdict timer
+      GameStateContext.getInstance().getTimer().startTimer(60);
+    }
+    // going from verdict phase to game over phase
+    else if (gameState == guessingState && !verdictMade) {
+      gameEnded = true;
+      timeExpiredMessagePlayed = true;
+      TextToSpeech.speak("Time expired! You failed to make a decision in time. Game Over!");
+      setState(gameOverState);
+    }
 
-    // Start 60-second verdict timer
-    verdictTimer =
-        new Timeline(
-            new KeyFrame(
-                Duration.seconds(1),
-                e -> {
-                  verdictTimeRemaining--;
-                  if (verdictTimeRemaining <= 0 && !isGameOver() && !verdictMade) {
-                    TextToSpeech.speak(
-                        "Time expired! You failed to make a decision in time. Game Over!");
-                    setState(gameOverState);
-
-                    verdictTimer.stop();
-                  }
-                }));
-    verdictTimer.setCycleCount(60); // Run for 60 seconds
-    verdictTimer.play();
+    // Check if player has chatted with all participants
+    if (!hasChattedWithAllParticipants()) {
+      TextToSpeech.speak("Not all participants have been questioned. Game Over!");
+      setState(gameOverState);
+      return;
+    }
   }
 
   /** Sets the current state of the game. */
@@ -145,7 +133,7 @@ public class GameStateContext {
 
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
-    return timeRemaining;
+    return GameStateContext.getInstance().getTimer().getTimeRemaining();
   }
 
   /** Gets the remaining verdict time in seconds. */
@@ -176,6 +164,23 @@ public class GameStateContext {
   /** Marks a participant's flashback as shown. */
   public void markFlashbackShown(String rectangleId) {
     participantFlashbackShown.put(rectangleId, true);
+  }
+
+  /** Checks if a participant has been chatted with. */
+  public boolean hasChattedWith(String rectangleId) {
+    return participantChatted.getOrDefault(rectangleId, false);
+  }
+
+  /** Marks a participant as chatted with. */
+  public void markParticipantChatted(String rectangleId) {
+    participantChatted.put(rectangleId, true);
+  }
+
+  /** Checks if all three participants have been chatted with. */
+  public boolean hasChattedWithAllParticipants() {
+    return participantChatted.get("rectAiDefendant")
+        && participantChatted.get("rectHumanWitness")
+        && participantChatted.get("rectAiWitness");
   }
 
   /** Gets the system prompt for the AI Art System (defendant). */
@@ -286,13 +291,8 @@ public class GameStateContext {
       System.out.println("DEBUG: Processing verdict...");
       verdictMade = true; // Set flag to prevent verdict timer from executing
 
-      // Stop both timers when verdict is made
-      if (gameTimer != null) {
-        gameTimer.stop();
-      }
-      if (verdictTimer != null) {
-        verdictTimer.stop();
-      }
+      // Stop timer when verdict is made
+      GameStateContext.getInstance().getTimer().stopTimer();
 
       boolean correct = (guilty == aiDefendantIsGuilty);
       String result = correct ? "Correct!, game finished" : "Incorrect!, game finished";
