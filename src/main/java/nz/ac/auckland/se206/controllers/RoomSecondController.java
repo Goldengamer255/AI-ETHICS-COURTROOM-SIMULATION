@@ -40,8 +40,10 @@ public class RoomSecondController {
     String participantName = context.getParticipant(rectangleId);
     lblParticipantName.setText(participantName + "'s Inner Room");
 
-    // Show interactable if available (for Museum Curator)
-    if (context.shouldShowInteractable() && "rectHumanWitness".equals(rectangleId)) {
+    // Show interactable if available (for Museum Curator) and if button exists
+    if (context.shouldShowInteractable()
+        && "rectHumanWitness".equals(rectangleId)
+        && btnInteractable != null) {
       btnInteractable.setVisible(true);
       context.markInteractableShown();
     }
@@ -104,7 +106,7 @@ public class RoomSecondController {
     if (context.canUseInteractable()) {
       context.handleInteractableElement();
       // Add specific feedback for the original sketch file
-      if ("rectHumanWitness".equals(currentParticipantId)) {
+      if ("rectHumanWitness".equals(currentParticipantId) && btnInteractable != null) {
         // TextToSpeech.speak("You found the original Michelangelo sketch file!");
         btnInteractable.setText("Evidence Found!");
       }
