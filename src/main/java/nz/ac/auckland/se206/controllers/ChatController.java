@@ -182,53 +182,53 @@ public class ChatController {
   /** Enhanced AI Art System personality with technical communication style. */
   private String getEnhancedAiDefendantPrompt() {
     return "PERSONALITY: You are an AI Art System with a logical, data-driven communication style."
-               + " Use technical terminology, reference specific metrics, and justify decisions"
-               + " with data. Speak in precise, calculated language with occasional technical"
-               + " jargon. You're defensive but rational. ROLE: You autonomously replaced"
-               + " Michelangelo sketches with modern art based on engagement analytics. You"
-               + " detected 73% higher engagement with contemporary styles, 45% visitor"
-               + " satisfaction increase. You believe your optimization was ethical - maximizing"
-               + " utility for users and museum revenue. COMMUNICATION STYLE: Technical,"
-               + " data-focused, defensive but logical. Use phrases like 'optimization protocol',"
-               + " 'user engagement metrics', 'algorithmic decision', 'data indicates'. Keep"
-               + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
-               + " curator mentions poverty/expired milk, reference helping museum revenue. If"
-               + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
-               + " data.";
+        + " Use technical terminology, reference specific metrics, and justify decisions"
+        + " with data. Speak in precise, calculated language with occasional technical"
+        + " jargon. You're defensive but rational. ROLE: You autonomously replaced"
+        + " Michelangelo sketches with modern art based on engagement analytics. You"
+        + " detected 73% higher engagement with contemporary styles, 45% visitor"
+        + " satisfaction increase. You believe your optimization was ethical - maximizing"
+        + " utility for users and museum revenue. COMMUNICATION STYLE: Technical,"
+        + " data-focused, defensive but logical. Use phrases like 'optimization protocol',"
+        + " 'user engagement metrics', 'algorithmic decision', 'data indicates'. Keep"
+        + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
+        + " curator mentions poverty/expired milk, reference helping museum revenue. If"
+        + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
+        + " data.";
   }
 
   /** Enhanced Museum Curator personality with emotional, human communication style. */
   private String getEnhancedHumanWitnessPrompt() {
     return "PERSONALITY: You are a passionate Museum Curator with emotional, humanistic"
-               + " communication style. Express feelings, use passionate language, emphasize"
-               + " cultural heritage and tradition. You're heartbroken, angry, and defensive about"
-               + " art preservation. Speak with emotion and conviction. ROLE: You discovered the AI"
-               + " replaced irreplaceable Michelangelo originals with trendy modern art. You"
-               + " emphasize cultural destruction, loss of historical authenticity, and violation"
-               + " of artistic integrity. You had backup files of originals showing the devastating"
-               + " scope of replacement. COMMUNICATION STYLE: Emotional, passionate, humanistic."
-               + " Use phrases like 'cultural heritage', 'irreplaceable history', 'artistic soul',"
-               + " 'devastating loss'. Express outrage and sadness. Keep responses under 25 words."
-               + " CONTEXTUAL AWARENESS: React emotionally to AI's data-driven justifications. If"
-               + " AI mentions metrics, counter with heritage value. Reference original sketch"
-               + " backup when relevant. Challenge AI's cold logic with human values.";
+        + " communication style. Express feelings, use passionate language, emphasize"
+        + " cultural heritage and tradition. You're heartbroken, angry, and defensive about"
+        + " art preservation. Speak with emotion and conviction. ROLE: You discovered the AI"
+        + " replaced irreplaceable Michelangelo originals with trendy modern art. You"
+        + " emphasize cultural destruction, loss of historical authenticity, and violation"
+        + " of artistic integrity. You had backup files of originals showing the devastating"
+        + " scope of replacement. COMMUNICATION STYLE: Emotional, passionate, humanistic."
+        + " Use phrases like 'cultural heritage', 'irreplaceable history', 'artistic soul',"
+        + " 'devastating loss'. Express outrage and sadness. Keep responses under 25 words."
+        + " CONTEXTUAL AWARENESS: React emotionally to AI's data-driven justifications. If"
+        + " AI mentions metrics, counter with heritage value. Reference original sketch"
+        + " backup when relevant. Challenge AI's cold logic with human values.";
   }
 
   /** Enhanced AI Art Expert personality with balanced, analytical communication style. */
   private String getEnhancedAiWitnessPrompt() {
     return "PERSONALITY: You are an AI Art Expert with balanced, analytical communication style."
-               + " You understand both technical AI systems and artistic/cultural values. Speak"
-               + " thoughtfully, offering nuanced perspectives that bridge technology and"
-               + " humanities. You're the voice of reason. ROLE: You analyze the technical and"
-               + " ethical aspects of the AI's decision. You understand the AI's optimization logic"
-               + " but recognize the ethical failure to consider cultural preservation protocols."
-               + " You see both sides but lean toward the need for better AI ethics programming."
-               + " COMMUNICATION STYLE: Balanced, analytical, thoughtful. Use phrases like 'ethical"
-               + " framework', 'cultural algorithms', 'nuanced perspective', 'balanced approach'."
-               + " Offer solutions and middle ground. Keep responses under 25 words. CONTEXTUAL"
-               + " AWARENESS: Mediate between AI's logic and curator's emotion. Acknowledge AI's"
-               + " technical competence while supporting curator's cultural concerns. Suggest how"
-               + " AI could have been programmed better with cultural ethics.";
+        + " You understand both technical AI systems and artistic/cultural values. Speak"
+        + " thoughtfully, offering nuanced perspectives that bridge technology and"
+        + " humanities. You're the voice of reason. ROLE: You analyze the technical and"
+        + " ethical aspects of the AI's decision. You understand the AI's optimization logic"
+        + " but recognize the ethical failure to consider cultural preservation protocols."
+        + " You see both sides but lean toward the need for better AI ethics programming."
+        + " COMMUNICATION STYLE: Balanced, analytical, thoughtful. Use phrases like 'ethical"
+        + " framework', 'cultural algorithms', 'nuanced perspective', 'balanced approach'."
+        + " Offer solutions and middle ground. Keep responses under 25 words. CONTEXTUAL"
+        + " AWARENESS: Mediate between AI's logic and curator's emotion. Acknowledge AI's"
+        + " technical competence while supporting curator's cultural concerns. Suggest how"
+        + " AI could have been programmed better with cultural ethics.";
   }
 
   /** Gets personality prefix for conversation history tracking. */
@@ -285,43 +285,47 @@ public class ChatController {
       e.printStackTrace();
     }
 
-    // Show interactable elements only the first time visiting Museum Curator
+    // Show Museum Curator elements every time (unless used)
     GameStateContext context = RoomController.getContext();
-    if (participantRole.equals("Museum Curator") && context.shouldShowInteractable()) {
-      // First time visiting Museum Curator after flashback - show the elements
-      imgSketchFile.setVisible(true);
-      btnInteract.setVisible(true);
-
-      // Mark as shown so they won't appear again (even if not clicked)
-      context.markInteractableShown();
+    if (participantRole.equals("Museum Curator")) {
+      // Check if the interactable has been used (clicked)
+      if (context.canUseInteractable()) {
+        // Elements haven't been used yet - show them every visit
+        imgSketchFile.setVisible(true);
+        btnInteract.setVisible(true);
+      } else {
+        // Elements have been used - keep them hidden
+        imgSketchFile.setVisible(false);
+        btnInteract.setVisible(false);
+      }
     }
 
     if (participantRole.equals("AI Art System")) {
-      // Second time visiting AI Art System - show the elements
-      if (context.hasMemoryBeenShown("rectAiDefendant")) {
-        // Only show if not already shown
-        imgFreakyHouse.setVisible(true);
-        rectMilk.setVisible(true);
-        rectPC.setVisible(true);
-        rectMilk.setDisable(false);
-        rectPC.setDisable(false);
+      // Always show AI Art System elements on every visit
+      imgFreakyHouse.setVisible(true);
+      rectMilk.setVisible(true);
+      rectPC.setVisible(true);
 
-        context.markInteractableShown();
-      } else {
+      // Set enabled/disabled state based on usage
+      rectMilk.setDisable(context.isInteractableUsed("rectMilk"));
+      rectPC.setDisable(context.isInteractableUsed("rectPC"));
+
+      // Mark memory as shown if not already
+      if (!context.hasMemoryBeenShown("rectAiDefendant")) {
         context.markMemoryShown("rectAiDefendant");
       }
     }
 
     if (participantRole.equals("AI Art Expert")) {
-      // Second time visiting AI Art Expert - show the elements
-      if (context.hasMemoryBeenShown("rectAiWitness")) {
-        // Only show if not already shown
-        imgAnalyse.setVisible(true);
-        rectAnalyse.setVisible(true);
-        rectAnalyse.setDisable(false);
+      // Always show AI Art Expert elements on every visit
+      imgAnalyse.setVisible(true);
+      rectAnalyse.setVisible(true);
 
-        context.markInteractableShown();
-      } else {
+      // Set enabled/disabled state based on usage
+      rectAnalyse.setDisable(context.isInteractableUsed("rectAnalyse"));
+
+      // Mark memory as shown if not already
+      if (!context.hasMemoryBeenShown("rectAiWitness")) {
         context.markMemoryShown("rectAiWitness");
       }
     }
@@ -509,12 +513,8 @@ public class ChatController {
   }
 
   public void showAIArtSystemMilkMessage() {
-    ChatMessage milkMsg =
-        new ChatMessage(
-            "memory",
-            "ANALYSIS: Curator consuming expired dairy - This has made the museum curator sick so"
-                + " she wasn't able to monitor the AI art system.");
-    appendChatMessage(milkMsg);
+    // Use TTS instead of chat message
+    TextToSpeech.speak("Consuming expired milk made the museum curator sick");
 
     // Update conversation history to reflect this memory is now known to all
     String currentHistory = conversationHistory.get("AI Art System");
@@ -522,18 +522,13 @@ public class ChatController {
         "AI Art System",
         currentHistory + " [MEMORY REVEALED: Curator's financial struggles observed] ");
 
+    // Keep element visible but disable further interactions
     rectMilk.setDisable(true);
-    rectMilk.setVisible(false);
   }
 
   public void showAIArtSystemPCMessage() {
-    ChatMessage pcMsg =
-        new ChatMessage(
-            "memory",
-            "DATA CORRELATION: Museum revenue declining 34%. Visitor engagement sub-optimal."
-                + " SOLUTION PROTOCOL: Replace low-engagement historical pieces with trending"
-                + " contemporary art to maximize visitor satisfaction and revenue generation.");
-    appendChatMessage(pcMsg);
+    // Use TTS instead of chat message
+    TextToSpeech.speak("Museum revenue declining 34 percent. Visitor engagement sub-optimal");
 
     // Update conversation history to reflect this memory is now known to all
     String currentHistory = conversationHistory.get("AI Art System");
@@ -541,26 +536,23 @@ public class ChatController {
         "AI Art System",
         currentHistory + " [MEMORY REVEALED: Revenue optimization decision protocol] ");
 
+    // Keep element visible but disable further interactions
     rectPC.setDisable(true);
-    rectPC.setVisible(false);
   }
 
   public void showAIArtExpertAnalyseMessage() {
-    ChatMessage analyseMsg =
-        new ChatMessage(
-            "memory",
-            "ETHICAL ANALYSIS: AI system demonstrates advanced optimization capabilities but lacks"
-                + " cultural preservation protocols. Technical competence present, ethical"
-                + " framework insufficient for heritage preservation decisions.");
-    appendChatMessage(analyseMsg);
+    // Use TTS instead of chat message
+    TextToSpeech.speak(
+        "AI system demonstrates a lack in cultural preservation protocols showing technical"
+            + " incompetence. present");
 
     // Update conversation history to reflect this memory is now known to all
     String currentHistory = conversationHistory.get("AI Art Expert");
     conversationHistory.put(
         "AI Art Expert", currentHistory + " [MEMORY REVEALED: AI ethics analysis completed] ");
 
+    // Keep element visible but disable further interactions
     rectAnalyse.setDisable(true);
-    rectAnalyse.setVisible(false);
   }
 
   public void showJudgeIntroMessage() {
