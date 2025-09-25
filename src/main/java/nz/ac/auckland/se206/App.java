@@ -109,6 +109,9 @@ public class App extends Application {
     if (participantRole.equals("Judge")) {
       System.out.println("DEBUG - Now make your verdict, and type your rationale");
       chatController.showJudgeIntroMessage();
+    } else {
+      // load chat history
+      chatController.loadChatHistory(participantRole);
     }
   }
 

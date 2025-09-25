@@ -1,7 +1,9 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
@@ -41,7 +43,7 @@ public class ChatController {
   private static GameStateContext context = GameStateContext.getInstance();
   private GameTimer timer = GameTimer.getInstance();
 
-  private static Map<String, String> conversationHistory = new HashMap<>();
+  private static Map<String, List<String>> conversationHistory = new HashMap<>();
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
@@ -66,10 +68,9 @@ public class ChatController {
   public void initialize() throws ApiProxyException {
     // Initialize conversation history if empty
     if (conversationHistory.isEmpty()) {
-      conversationHistory.put("AI Art System", "");
-      conversationHistory.put("Museum Curator", "");
-      conversationHistory.put("AI Art Expert", "");
-      conversationHistory.put("Judge", "");
+      conversationHistory.put("AI Art System", new ArrayList<>());
+      conversationHistory.put("Museum Curator", new ArrayList<>());
+      conversationHistory.put("AI Art Expert", new ArrayList<>());
     }
 
     // Update timer display every second
@@ -94,6 +95,17 @@ public class ChatController {
     } else if (timeRemaining <= 60) {
       lblTimer.setStyle("-fx-text-fill: orange; -fx-font-weight: bold;"); // Change to orange
       // when under 1 minute
+    }
+  }
+
+  /** loads chat history */
+  public void loadChatHistory(String participantRole) {
+    txtaChat.clear();
+    List<String> history = conversationHistory.get(participantRole);
+    if (history != null) {
+      for (String msg : history) {
+        txtaChat.appendText(msg + "\n\n");
+      }
     }
   }
 
@@ -138,10 +150,13 @@ public class ChatController {
   private String getConversationContext() {
     StringBuilder context =
         new StringBuilder("\n\nALL TRIAL CONVERSATIONS (everyone can hear everything):\n");
-    for (Map.Entry<String, String> entry : conversationHistory.entrySet()) {
+    for (Map.Entry<String, List<String>> entry : conversationHistory.entrySet()) {
       if (!entry.getValue().isEmpty()) {
         context.append("=== ").append(entry.getKey()).append(" conversations ===\n");
-        context.append(entry.getValue()).append("\n\n");
+        for (String message : entry.getValue()) {
+          context.append(message).append("\n");
+        }
+        context.append("\n");
       }
     }
     context.append(
@@ -398,16 +413,9 @@ public class ChatController {
         String speechContent = truncateToFirstSentence(responseMessage.getContent());
 
         // Update conversation history with response (personality-aware)
-        String currentHistory = conversationHistory.get(participantRole);
-        String personalityPrefix = getPersonalityPrefix(participantRole);
-        conversationHistory.put(
-            participantRole,
-            currentHistory
-                + " "
-                + personalityPrefix
-                + participantRole
-                + " responded: "
-                + speechContent);
+        List<String> currentHistory = conversationHistory.get(participantRole);
+        currentHistory.add(participantRole + " responded: " + speechContent);
+        conversationHistory.put(participantRole, currentHistory);
       }
 
       return responseMessage;
@@ -437,9 +445,9 @@ public class ChatController {
     }
 
     // Update conversation history with user message
-    String currentHistory = conversationHistory.get(participantRole);
-    conversationHistory.put(
-        participantRole, currentHistory + " User asked " + participantRole + ": " + message);
+    List<String> currentHistory = conversationHistory.get(participantRole);
+    currentHistory.add(" User asked " + participantRole + ": " + message);
+    conversationHistory.put(participantRole, currentHistory);
 
     runGpt(msg);
   }
@@ -519,10 +527,9 @@ public class ChatController {
     TextToSpeech.speak("Consuming expired milk made the museum curator sick");
 
     // Update conversation history to reflect this memory is now known to all
-    String currentHistory = conversationHistory.get("AI Art System");
-    conversationHistory.put(
-        "AI Art System",
-        currentHistory + " [MEMORY REVEALED: Curator's financial struggles observed] ");
+    List<String> currentHistory = conversationHistory.get("AI Art System");
+    currentHistory.add(" [MEMORY REVEALED: Curator's financial struggles observed] ");
+    conversationHistory.put("AI Art System", currentHistory);
 
     // Keep element visible but disable further interactions
     rectMilk.setDisable(true);
@@ -533,10 +540,9 @@ public class ChatController {
     TextToSpeech.speak("Museum revenue declining 34 percent. Visitor engagement sub-optimal");
 
     // Update conversation history to reflect this memory is now known to all
-    String currentHistory = conversationHistory.get("AI Art System");
-    conversationHistory.put(
-        "AI Art System",
-        currentHistory + " [MEMORY REVEALED: Revenue optimization decision protocol] ");
+    List<String> currentHistory = conversationHistory.get("AI Art System");
+    currentHistory.add(" [MEMORY REVEALED: Revenue optimization decision protocol] ");
+    conversationHistory.put("AI Art System", currentHistory);
 
     // Keep element visible but disable further interactions
     rectPC.setDisable(true);
@@ -549,9 +555,9 @@ public class ChatController {
             + " incompetence. present");
 
     // Update conversation history to reflect this memory is now known to all
-    String currentHistory = conversationHistory.get("AI Art Expert");
-    conversationHistory.put(
-        "AI Art Expert", currentHistory + " [MEMORY REVEALED: AI ethics analysis completed] ");
+    List<String> currentHistory = conversationHistory.get("AI Art Expert");
+    currentHistory.add(" [MEMORY REVEALED: AI ethics analysis completed] ");
+    conversationHistory.put("AI Art Expert", currentHistory);
 
     // Keep element visible but disable further interactions
     rectAnalyse.setDisable(true);
