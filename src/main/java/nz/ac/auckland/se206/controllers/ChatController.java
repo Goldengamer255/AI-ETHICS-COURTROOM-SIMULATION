@@ -16,8 +16,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
-import javafx.stage.Stage;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
@@ -163,6 +163,22 @@ public class ChatController {
   public void setProfession(String participantRole) {
     this.participantRole = participantRole;
 
+    // Initialize the chat completion request for ALL participants
+    try {
+      ApiProxyConfig config = ApiProxyConfig.readConfig();
+      chatCompletionRequest =
+          new ChatCompletionRequest(config)
+              .setN(1)
+              .setTemperature(0.3)
+              .setTopP(0.8)
+              .setModel(Model.GPT_4o_MINI)
+              .setMaxTokens(1000); // Very short responses - single sentence only
+
+      runGpt(new ChatMessage("system", getSystemPrompt()));
+    } catch (ApiProxyException e) {
+      e.printStackTrace();
+    }
+
     // Show interactable elements only the first time visiting Museum Curator
     GameStateContext context = RoomController.getContext();
     if (participantRole.equals("Museum Curator") && context.shouldShowInteractable()) {
@@ -202,25 +218,11 @@ public class ChatController {
       } else {
         context.markMemoryShown("rectAiWitness");
       }
-      // Show background image for judge
-      if (participantRole.equals("Judge")) {
-        imgCourtRoom.setVisible(true);
-      }
+    }
 
-      try {
-        ApiProxyConfig config = ApiProxyConfig.readConfig();
-        chatCompletionRequest =
-            new ChatCompletionRequest(config)
-                .setN(1)
-                .setTemperature(0.3)
-                .setTopP(0.8)
-                .setModel(Model.GPT_4o_MINI)
-                .setMaxTokens(25); // Very short responses - single sentence only
-
-        runGpt(new ChatMessage("system", getSystemPrompt()));
-      } catch (ApiProxyException e) {
-        e.printStackTrace();
-      }
+    // Show background image for judge
+    if (participantRole.equals("Judge")) {
+      imgCourtRoom.setVisible(true);
     }
   }
 
