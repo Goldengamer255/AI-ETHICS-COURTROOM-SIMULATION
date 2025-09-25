@@ -386,5 +386,6 @@ public class ChatController {
     ChatMessage judgeMsg =
         new ChatMessage("assistant", "Now make your verdict, and type your rational");
     appendChatMessage(judgeMsg);
+    imgCourtRoom.setVisible(true);
   }
 }
