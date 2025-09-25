@@ -80,7 +80,7 @@ public class GameStateContext {
   }
 
   /** Ends the game when timer runs out. */
-    /** Ends the game when timer runs out. */
+  /** Ends the game when timer runs out. */
   public void endGame() {
     if (timeExpiredMessagePlayed) {
       return; // Prevent multiple calls
@@ -134,11 +134,6 @@ public class GameStateContext {
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
     return GameStateContext.getInstance().getTimer().getTimeRemaining();
-  }
-
-  /** Gets the remaining verdict time in seconds. */
-  public int getVerdictTimeRemaining() {
-    return verdictTimeRemaining;
   }
 
   /** Checks if the game has ended. */
