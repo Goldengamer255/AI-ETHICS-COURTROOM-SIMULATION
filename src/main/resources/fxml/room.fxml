@@ -39,7 +39,7 @@
       </Label>
       
       <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="597.0" layoutY="61.0" text="Time Remaining: 02:00">
+      <Label fx:id="lblTimer" layoutX="597.0" layoutY="61.0" text="Time Remaining: --:--">
          <font>
             <Font size="18.0" />
          </font>

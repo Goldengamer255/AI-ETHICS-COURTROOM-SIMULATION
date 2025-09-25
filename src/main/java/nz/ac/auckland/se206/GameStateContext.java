@@ -99,6 +99,15 @@ public class GameStateContext {
     if (timeExpiredMessagePlayed) {
       return; // Prevent multiple calls
     }
+    // Check if player has chatted with all participants
+    if (!hasChattedWithAllParticipants()) {
+      TextToSpeech.speak("Not all participants have been questioned. Game Over!");
+      // Start 60-second verdict timer
+      GameStateContext.getInstance().getTimer().startTimer(60);
+      timer.stopTimer();
+      setState(gameOverState);
+      return;
+    }
     // going from interacting phase to verdict phase
     if (gameState == gameStartedState) {
       gameEnded = true;
@@ -109,19 +118,21 @@ public class GameStateContext {
       // Start 60-second verdict timer
       GameStateContext.getInstance().getTimer().startTimer(60);
     }
-    // going from verdict phase to game over phase
+    // going from verdict phase to game over phase if no verdict made
     else if (gameState == guessingState && !verdictMade) {
+      timer.stopTimer();
       gameEnded = true;
       timeExpiredMessagePlayed = true;
-      TextToSpeech.speak("Time expired! You failed to make a decision in time. Game Over!");
+      TextToSpeech.speak("Time is up! You failed to make a decision in time. Game Over!");
       setState(gameOverState);
     }
-
-    // Check if player has chatted with all participants
-    if (!hasChattedWithAllParticipants()) {
-      TextToSpeech.speak("Not all participants have been questioned. Game Over!");
+    // going from verdict phase to game over phase after making a verdict
+    else {
+      timer.stopTimer();
+      gameEnded = true;
+      timeExpiredMessagePlayed = true;
+      TextToSpeech.speak("Time is up! Game Over!");
       setState(gameOverState);
-      return;
     }
   }
 
