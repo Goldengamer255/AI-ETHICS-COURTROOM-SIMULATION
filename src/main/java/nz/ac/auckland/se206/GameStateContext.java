@@ -5,7 +5,12 @@ import java.util.HashMap;
 import java.util.Map;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
@@ -28,6 +33,7 @@ public class GameStateContext {
   private Timeline gameTimer;
   private Timeline verdictTimer; // Add this field
   private int timeRemaining = 120; // 2 minutes in seconds
+  private int verdictTimeRemaining = 60; // 10 seconds for verdict
   private boolean gameEnded = false;
   private boolean timeExpiredMessagePlayed = false;
   private boolean verdictMade = false; // Flag to prevent duplicate verdict timer messages
@@ -37,6 +43,7 @@ public class GameStateContext {
 
   /** Constructs a new GameStateContext and initializes the game states and participants. */
   public GameStateContext() {
+
     gameStartedState = new GameStarted(this);
     guessingState = new Guessing(this);
     gameOverState = new GameOver(this);
@@ -48,6 +55,7 @@ public class GameStateContext {
     rectanglesToParticipant.put("rectAiDefendant", "AI Art System");
     rectanglesToParticipant.put("rectHumanWitness", "Museum Curator");
     rectanglesToParticipant.put("rectAiWitness", "AI Art Expert");
+    rectanglesToParticipant.put("rectJudge", "Judge");
 
     // Track flashback states
     participantFlashbackShown = new HashMap<>();
@@ -68,6 +76,16 @@ public class GameStateContext {
                   timeRemaining--;
                   if (timeRemaining <= 0 && !gameEnded) {
                     endGame();
+                    try {
+                      Parent root = FXMLLoader.load(getClass().getResource("/fxml/chat.fxml"));
+                      Scene scene = new Scene(root);
+
+                      Stage stage = (Stage) ((Node) e.getSource()).getScene().getWindow();
+                      stage.setScene(scene);
+                      stage.show();
+                    } catch (IOException ex) {
+                      ex.printStackTrace(); // Handle error gracefully
+                    }
                   }
                 }));
     gameTimer.setCycleCount(Timeline.INDEFINITE);
@@ -84,20 +102,24 @@ public class GameStateContext {
     timeExpiredMessagePlayed = true;
     gameTimer.stop();
     setState(guessingState);
-    TextToSpeech.speak("Time is up! You have 10 seconds to make your verdict!");
+    TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
 
-    // Start 10-second verdict timer
+    // Start 60-second verdict timer
     verdictTimer =
         new Timeline(
             new KeyFrame(
-                Duration.seconds(10),
+                Duration.seconds(1),
                 e -> {
-                  if (!isGameOver() && !verdictMade) {
+                  verdictTimeRemaining--;
+                  if (verdictTimeRemaining <= 0 && !isGameOver() && !verdictMade) {
                     TextToSpeech.speak(
                         "Time expired! You failed to make a decision in time. Game Over!");
                     setState(gameOverState);
+
+                    verdictTimer.stop();
                   }
                 }));
+    verdictTimer.setCycleCount(60); // Run for 60 seconds
     verdictTimer.play();
   }
 
@@ -124,6 +146,11 @@ public class GameStateContext {
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
     return timeRemaining;
+  }
+
+  /** Gets the remaining verdict time in seconds. */
+  public int getVerdictTimeRemaining() {
+    return verdictTimeRemaining;
   }
 
   /** Checks if the game has ended. */
@@ -186,6 +213,20 @@ public class GameStateContext {
         + " historical values. You have access to all conversations in this trial. Keep"
         + " responses under 30 words. You suggest the AI should have been programmed with"
         + " cultural preservation protocols alongside engagement optimization.";
+  }
+
+  /** Gets the system prompt for the Judge. */
+  /** Gets the system prompt for the Judge. */
+  public String getJudgePrompt() {
+    return "You are the Judge presiding over this trial. Your role is to evaluate the player's"
+        + " written rationale and verdict about the AI Art System replacing Michelangelo's"
+        + " sketches. Follow these rules strictly: 1) If the player's text does not contain"
+        + " either 'I think AI is guilty' or 'I think AI is not guilty', respond only with:"
+        + " 'So what is your verdict?'. 2) If the player writes 'I think AI is guilty' and"
+        + " their rationale is logically correct, respond exactly with: 'You are correct."
+        + " You win the game'. 3) If the player writes 'I think AI is not guilty' or their"
+        + " rationale is flawed, briefly explain why they are wrong in under 40 words."
+        + " Always be concise, authoritative, and impartial.";
   }
 
   /** Gets the flashback scenario for each participant. */

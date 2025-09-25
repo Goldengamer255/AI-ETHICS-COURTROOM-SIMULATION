@@ -31,6 +31,7 @@ public class ChatController {
   @FXML private Button btnSend;
   private static Map<String, String> conversationHistory = new HashMap<>();
   @FXML private ImageView imgSketchFile;
+  @FXML private ImageView imgCourtRoom;
   @FXML private Button btnInteract;
 
   private ChatCompletionRequest chatCompletionRequest;
@@ -45,6 +46,7 @@ public class ChatController {
       conversationHistory.put("AI Art System", "");
       conversationHistory.put("Museum Curator", "");
       conversationHistory.put("AI Art Expert", "");
+      conversationHistory.put("Judge", "");
     }
   }
 
@@ -65,6 +67,8 @@ public class ChatController {
         return baseContext + context.getHumanWitnessPrompt() + getConversationContext();
       case "AI Art Expert":
         return baseContext + context.getAiWitnessPrompt() + getConversationContext();
+      case "Judge":
+        return baseContext + context.getJudgePrompt() + getConversationContext();
       default:
         return baseContext
             + "You are a participant in this AI ethics trial. Respond with only one sentence (max"
@@ -96,6 +100,11 @@ public class ChatController {
 
       // Mark as shown so they won't appear again (even if not clicked)
       context.markInteractableShown();
+    }
+
+    // Show background image for judge
+    if (participantRole.equals("Judge")) {
+      imgCourtRoom.setVisible(true);
     }
 
     try {
@@ -215,5 +224,11 @@ public class ChatController {
     imgSketchFile.setVisible(false);
     // Play audio feedback only when button is clicked
     TextToSpeech.speak("You found the original Michelangelo sketch file showing historical art!");
+  }
+
+  public void showJudgeIntroMessage() {
+    ChatMessage judgeMsg =
+        new ChatMessage("assistant", "Now make your verdict, and type your rational");
+    appendChatMessage(judgeMsg);
   }
 }
