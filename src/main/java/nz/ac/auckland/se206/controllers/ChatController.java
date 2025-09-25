@@ -175,24 +175,25 @@ public class ChatController {
       } else {
         context.markMemoryShown("rectAiWitness");
       }
-    // Show background image for judge
-    if (participantRole.equals("Judge")) {
-      imgCourtRoom.setVisible(true);
-    }
+      // Show background image for judge
+      if (participantRole.equals("Judge")) {
+        imgCourtRoom.setVisible(true);
+      }
 
-    try {
-      ApiProxyConfig config = ApiProxyConfig.readConfig();
-      chatCompletionRequest =
-          new ChatCompletionRequest(config)
-              .setN(1)
-              .setTemperature(0.3)
-              .setTopP(0.8)
-              .setModel(Model.GPT_4o_MINI)
-              .setMaxTokens(25); // Very short responses - single sentence only
+      try {
+        ApiProxyConfig config = ApiProxyConfig.readConfig();
+        chatCompletionRequest =
+            new ChatCompletionRequest(config)
+                .setN(1)
+                .setTemperature(0.3)
+                .setTopP(0.8)
+                .setModel(Model.GPT_4o_MINI)
+                .setMaxTokens(25); // Very short responses - single sentence only
 
-      runGpt(new ChatMessage("system", getSystemPrompt()));
-    } catch (ApiProxyException e) {
-      e.printStackTrace();
+        runGpt(new ChatMessage("system", getSystemPrompt()));
+      } catch (ApiProxyException e) {
+        e.printStackTrace();
+      }
     }
   }
 
@@ -379,6 +380,7 @@ public class ChatController {
     appendChatMessage(analyseMsg);
     rectAnalyse.setDisable(true);
     rectAnalyse.setVisible(false);
+  }
 
   public void showJudgeIntroMessage() {
     ChatMessage judgeMsg =
