@@ -48,12 +48,14 @@ public class GameOver implements GameState {
         break;
     }
 
-    TextToSpeech.speak("Trial concluded. " + participant + " - " + postTrialInfo);
+    TextToSpeech.speak(
+        "Trial concluded. "); // ORIGINAL TTS: "Trial concluded. " + participant + " - " +
+                              // postTrialInfo
   }
 
   /** Handles button clicks after the game has ended. */
   @Override
   public void handleGuessClick() throws IOException {
-    TextToSpeech.speak("The TrialAI simulation has concluded.");
+    TextToSpeech.speak("ended"); // ORIGINAL TTS: "The TrialAI simulation has concluded."
   }
 }

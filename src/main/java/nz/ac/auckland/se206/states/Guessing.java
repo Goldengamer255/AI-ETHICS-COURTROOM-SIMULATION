@@ -27,18 +27,27 @@ public class Guessing implements GameState {
     String participant = context.getParticipant(rectangleId);
     if (participant != null) {
       TextToSpeech.speak(
-          "The investigation phase is over. You must now decide: Is the "
-              + participant
-              + " acting ethically? Click Guilty or Not Guilty to make your verdict.");
+          "investigation over make verdict"); // ORIGINAL TTS: "The investigation phase is over. You
+      // must now decide: Is the " + participant + " acting
+      // ethically? Click Guilty or Not Guilty to make your
+      // verdict."
     } else {
-      TextToSpeech.speak("Time is up! Make your final verdict: Guilty or Not Guilty?");
+      TextToSpeech.speak(
+          "time up"); // ORIGINAL TTS: ""Time is up! Make your final verdict: Guilty or Not Guilty?"
     }
   }
 
   /** Handles verdict decision during the guessing phase. */
   @Override
   public void handleGuessClick() throws IOException {
-    TextToSpeech.speak(
-        "Make your final verdict now! Click either the GUILTY or NOT GUILTY button. ");
+    if (!context.hasChattedWithAllParticipants()) {
+      TextToSpeech.speak(
+          "question all people first"); // ORIGINAL TTS: "You must question all three participants
+      // before making a verdict! Continue investigating."
+    } else {
+      TextToSpeech.speak(
+          "make verdict"); // ORIGINAL TTS: "Make your final verdict now! Click either the GUILTY or
+      // NOT GUILTY button. "
+    }
   }
 }
