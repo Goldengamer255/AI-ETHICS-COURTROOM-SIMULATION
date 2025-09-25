@@ -44,6 +44,8 @@ public class ChatController {
   @FXML private ImageView imgFreakyHouse;
   @FXML private javafx.scene.shape.Rectangle rectMilk;
   @FXML private javafx.scene.shape.Rectangle rectPC;
+  @FXML private ImageView imgAnalyse;
+  @FXML private javafx.scene.shape.Rectangle rectAnalyse;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -154,6 +156,20 @@ public class ChatController {
         context.markInteractableShown();
       } else {
         context.markMemoryShown("rectAiDefendant");
+      }
+    }
+
+    if (participantRole.equals("AI Art Expert")) {
+      // Second time visiting AI Art Expert - show the elements
+      if (context.hasMemoryBeenShown("rectAiWitness")) {
+        // Only show if not already shown
+        imgAnalyse.setVisible(true);
+        rectAnalyse.setVisible(true);
+        rectAnalyse.setDisable(false);
+
+        context.markInteractableShown();
+      } else {
+        context.markMemoryShown("rectAiWitness");
       }
     }
 
@@ -319,7 +335,10 @@ public class ChatController {
       showAIArtSystemMilkMessage();
     } else if (event.getSource() == rectPC && !context.isInteractableUsed("rectPC")) {
       showAIArtSystemPCMessage();
+    } else if (event.getSource() == rectAnalyse && !context.isInteractableUsed("rectAnalyse")) {
+      showAIArtExpertAnalyseMessage();
     }
+    // Mark as used for game logic
     context.markInteractableUsed("" + ((javafx.scene.shape.Rectangle) event.getSource()).getId());
   }
 
@@ -342,5 +361,16 @@ public class ChatController {
     appendChatMessage(pcMsg);
     rectPC.setDisable(true);
     rectPC.setVisible(false);
+  }
+
+  public void showAIArtExpertAnalyseMessage() {
+    ChatMessage analyseMsg =
+        new ChatMessage(
+            "memory",
+            "The AI Art System is optimizing for visitor engagement, but neglecting cultural"
+                + " preservation ethics.");
+    appendChatMessage(analyseMsg);
+    rectAnalyse.setDisable(true);
+    rectAnalyse.setVisible(false);
   }
 }
