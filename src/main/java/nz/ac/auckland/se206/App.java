@@ -9,6 +9,7 @@ import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.controllers.ChatController;
+import nz.ac.auckland.se206.controllers.RoomFirstController;
 
 /**
  * This is the entry point of the TrialAI JavaFX application. TrialAI is an interactive AI
@@ -47,6 +48,41 @@ public class App extends Application {
    */
   private static Parent loadFxml(final String fxml) throws IOException {
     return new FXMLLoader(App.class.getResource("/fxml/" + fxml + ".fxml")).load();
+  }
+
+  /**
+   * Opens the first room view for a participant.
+   *
+   * @param event the mouse event that triggered the method
+   * @param rectangleId the ID of the participant rectangle
+   * @throws IOException if the FXML file is not found
+   */
+  public static void openFirstRoom(MouseEvent event, String rectangleId) throws IOException {
+    String fxmlFile = getFirstRoomFxml(rectangleId);
+    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/" + fxmlFile));
+    Parent root = loader.load();
+
+    RoomFirstController controller = loader.getController();
+    controller.setParticipant(rectangleId);
+
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    scene = new Scene(root);
+    stage.setScene(scene);
+    stage.show();
+  }
+
+  /** Gets the appropriate first room FXML file for a participant. */
+  private static String getFirstRoomFxml(String rectangleId) {
+    switch (rectangleId) {
+      case "rectAiDefendant":
+        return "room_ai_defendant_first.fxml";
+      case "rectHumanWitness":
+        return "room_curator_first.fxml";
+      case "rectAiWitness":
+        return "room_expert_first.fxml";
+      default:
+        return "room_first.fxml"; // fallback
+    }
   }
 
   /**

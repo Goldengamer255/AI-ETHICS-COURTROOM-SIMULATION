@@ -7,11 +7,16 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest.Model;
@@ -120,6 +125,26 @@ public class ChatController {
         "Remember: You are all in the same courtroom and can hear all conversations. Reference and"
             + " react to what others have said when relevant.");
     return context.toString();
+  }
+
+  /** Sets the participant based on rectangle ID. */
+  public void setParticipant(String rectangleId) {
+    String participantRole = getParticipantRole(rectangleId);
+    setProfession(participantRole);
+  }
+
+  /** Gets the role/profession for the chat system based on rectangle ID. */
+  private String getParticipantRole(String rectangleId) {
+    switch (rectangleId) {
+      case "rectAiDefendant":
+        return "AI Art System";
+      case "rectHumanWitness":
+        return "Museum Curator";
+      case "rectAiWitness":
+        return "AI Art Expert";
+      default:
+        return "Unknown";
+    }
   }
 
   /** Sets the participant role for the chat context. */
@@ -256,8 +281,24 @@ public class ChatController {
 
   /** Returns to the courtroom view. */
   @FXML
-  private void onGoBack(ActionEvent event) throws ApiProxyException, IOException {
-    App.setRoot("room");
+  private void onGoBack(ActionEvent event) {
+    try {
+      System.out.println("DEBUG: onGoBack method called - attempting to return to main courtroom");
+
+      // Use the same pattern as other navigation methods
+      FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/room.fxml"));
+      Parent root = loader.load();
+
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+      Scene scene = new Scene(root);
+      stage.setScene(scene);
+      stage.show();
+
+      System.out.println("DEBUG: Successfully returned to room using stage navigation");
+    } catch (IOException e) {
+      System.err.println("ERROR: Failed to return to room - " + e.getMessage());
+      e.printStackTrace();
+    }
   }
 
   /** Handles Enter key press in text field. */
