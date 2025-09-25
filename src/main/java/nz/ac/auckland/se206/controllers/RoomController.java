@@ -45,11 +45,11 @@ public class RoomController {
     if (isFirstTimeInit) {
       TextToSpeech.speak(
           "Welcome to TrialAI"); // ORIGINAL TTS: "Welcome to TrialAI. You have 5 minutes to
-                                 // question all three participants and determine if the AI Art
-                                 // System acted ethically"
+      // question all three participants and determine if the AI Art
+      // System acted ethically"
       isFirstTimeInit = false;
       // Start the main game timer for 5 minutes
-      GameStateContext.getInstance().getTimer().startTimer(90); // 5-minute main timer
+      GameStateContext.getInstance().getTimer().startTimer(300); // 5-minute main timer
     }
 
     lblScenario.setText("AI Art System Trial: Unauthorized Replacement of Historical Artwork");
@@ -117,7 +117,7 @@ public class RoomController {
       if (!context.hasChattedWithAllParticipants()) {
         TextToSpeech.speak(
             "question all participants"); // ORIGINAL TTS: "You must question all three participants
-                                          // before making a verdict!"
+        // before making a verdict!"
         return;
       }
       System.out.println("DEBUG: Calling makeVerdict(true)");
@@ -129,7 +129,7 @@ public class RoomController {
       System.out.println("DEBUG: Game not in verdict phase yet");
       TextToSpeech.speak(
           "investigation not complete"); // ORIGINAL TTS: "You must wait for the investigation phase
-                                         // to complete before making a verdict."
+      // to complete before making a verdict."
     }
   }
 
@@ -141,7 +141,7 @@ public class RoomController {
       if (!context.hasChattedWithAllParticipants()) {
         TextToSpeech.speak(
             "question all three participants"); // ORIGINAL TTS: "You must question all three
-                                                // participants before making a verdict!"
+        // participants before making a verdict!"
         return;
       }
       context.makeVerdict(false);
@@ -150,7 +150,7 @@ public class RoomController {
     } else {
       TextToSpeech.speak(
           "investigation not complete"); // ORIGINAL TTS: "You must wait for the investigation phase
-                                         // to complete before making a verdict."
+      // to complete before making a verdict."
     }
   }
 
@@ -160,11 +160,11 @@ public class RoomController {
     if (!context.isGameEnded()) {
       TextToSpeech.speak(
           "Continue investigating"); // ORIGINAL TTS: "Continue investigating! Click on participants
-                                     // to learn more about the incident."
+      // to learn more about the incident."
     } else {
       TextToSpeech.speak(
           "Make your verdict"); // ORIGINAL TTS: "Make your verdict: Is the AI guilty or not guilty
-                                // of acting unethically?"
+      // of acting unethically?"
     }
   }
 }
