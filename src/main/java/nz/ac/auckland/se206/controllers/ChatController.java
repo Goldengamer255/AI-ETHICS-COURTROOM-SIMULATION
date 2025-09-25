@@ -17,6 +17,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
+import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
@@ -302,6 +303,11 @@ public class ChatController {
       e.printStackTrace();
     }
 
+    Image image = new Image(getClass().getResourceAsStream("/images/" + participantRole + ".png"));
+    // set background image
+    imgCourtRoom.setImage(image);
+    imgCourtRoom.setVisible(true);
+
     // Show Museum Curator elements every time (unless used)
     GameStateContext context = RoomController.getContext();
     if (participantRole.equals("Museum Curator")) {
@@ -345,11 +351,6 @@ public class ChatController {
       if (!context.hasMemoryBeenShown("rectAiWitness")) {
         context.markMemoryShown("rectAiWitness");
       }
-    }
-
-    // Show background image for judge
-    if (participantRole.equals("Judge")) {
-      imgCourtRoom.setVisible(true);
     }
   }
 
