@@ -40,6 +40,8 @@ public class RoomFirstController {
     if (lblParticipantName != null) {
       lblParticipantName.setText(participantName + "'s Space");
     }
+    // Mark flashback as shown for game logic
+    context.markFlashbackShown(rectangleId);
   }
 
   /** Handles entering the second room. */
