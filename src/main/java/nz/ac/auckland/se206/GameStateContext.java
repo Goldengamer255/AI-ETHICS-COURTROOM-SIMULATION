@@ -86,56 +86,14 @@ public class GameStateContext {
   }
 
   /** Ends the game when timer runs out. */
-  /** Ends the game when timer runs out. */
   public void endGame() {
-    if (timeExpiredMessagePlayed) {
-      return; // Prevent multiple calls
-    }
-    // // checks if all participants have been interacted with and chatted with
-    // // for debugging purposes
-    // System.out.println("DEBUG - Checking participant interactions:");
-    // System.out.println("Chatted with all participants: " + hasChattedWithAllParticipants());
-    // System.out.println("Interacted with all participants: " +
-    // hasInteractedWithAllParticipants());
-    // System.out.println("Flashbacked with all participants: " +
-    // hasFlashbackedWithAllParticipants());
+    TextToSpeech.speak("You have 60 seconds to make your verdict!");
+    timer.startVerdictTimer(60);
+  }
 
-    // // Check if player has chatted with all participants
-    // if (!hasFlashbackedWithAllParticipants()) {
-    //   TextToSpeech.speak(
-    //       "Not all participants have been interacted with and questioned. Game Over!");
-    //   // Start 60-second verdict timer
-    //   GameStateContext.getInstance().getTimer().startTimer(60);
-    //   timer.stopTimer();
-    //   setState(gameOverState);
-    //   return;
-    // }
-    // going from interacting phase to verdict phase
-    if (gameState == gameStartedState) {
-      gameEnded = true;
-      timeExpiredMessagePlayed = true;
-      setState(guessingState);
-      TextToSpeech.speak("Time is up! You have 60 seconds to make your verdict!");
-
-      // Start 60-second verdict timer
-      GameStateContext.getInstance().getTimer().startTimer(60);
-    }
-    // going from verdict phase to game over phase if no verdict made
-    else if (gameState == guessingState && !verdictMade) {
-      timer.stopTimer();
-      gameEnded = true;
-      timeExpiredMessagePlayed = true;
-      TextToSpeech.speak("Time is up! You failed to make a decision in time. Game Over!");
-      setState(gameOverState);
-    }
-    // going from verdict phase to game over phase after making a verdict
-    else {
-      timer.stopTimer();
-      gameEnded = true;
-      timeExpiredMessagePlayed = true;
-      TextToSpeech.speak("Time is up! Game Over!");
-      setState(gameOverState);
-    }
+  /** Ends the verdict timer when time runs out. */
+  public void endVerdict() {
+    TextToSpeech.speak("Time is up!");
   }
 
   /** Sets the current state of the game. */
