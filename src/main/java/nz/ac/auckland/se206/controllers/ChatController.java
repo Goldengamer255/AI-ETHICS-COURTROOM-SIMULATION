@@ -579,6 +579,7 @@ public class ChatController {
 
   /** Handles reset button click. */
   public void handleResetClick() throws IOException {
+    conversationHistory.clear();
     context.handleResetClick();
   }
 }
