@@ -18,10 +18,8 @@ public class GameStateContext {
 
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
-  private final Map<String, Boolean> participantMemoryShown;
   private final Map<String, Boolean> MemoryinteractableUsed;
-  private final Map<String, Boolean>
-      participantChatted; // Track if player has chatted with each participant
+  private final Map<String, Boolean> participantChatted;
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
   private final GameOver gameOverState;
@@ -57,12 +55,6 @@ public class GameStateContext {
     participantFlashbackShown.put("rectAiDefendant", false);
     participantFlashbackShown.put("rectHumanWitness", false);
     participantFlashbackShown.put("rectAiWitness", false);
-
-    // Track memory states
-    participantMemoryShown = new HashMap<>();
-    participantMemoryShown.put("rectAiDefendant", false);
-    participantMemoryShown.put("rectHumanWitness", false);
-    participantMemoryShown.put("rectAiWitness", false);
 
     // Track interactable element usage
     MemoryinteractableUsed = new HashMap<>();
@@ -100,8 +92,11 @@ public class GameStateContext {
       return; // Prevent multiple calls
     }
     // Check if player has chatted with all participants
-    if (!hasChattedWithAllParticipants()) {
-      TextToSpeech.speak("Not all participants have been questioned. Game Over!");
+    if (!hasChattedWithAllParticipants()
+        && !hasInteractedWithAllParticipants()
+        && !hasFlashbackedWithAllParticipants()) {
+      TextToSpeech.speak(
+          "Not all participants have been interacted with and questioned. Game Over!");
       // Start 60-second verdict timer
       GameStateContext.getInstance().getTimer().startTimer(60);
       timer.stopTimer();
@@ -176,6 +171,16 @@ public class GameStateContext {
     return rectanglesToParticipant.get(rectangleId);
   }
 
+  /** Checks if a participant's memory has been shown */
+  public boolean hasMemoryBeenShown(String rectangleId) {
+    return MemoryinteractableUsed.getOrDefault(rectangleId, false);
+  }
+
+  /** Marks a participant's memory as shown. */
+  public void markMemoryShown(String rectangleId) {
+    MemoryinteractableUsed.put(rectangleId, true);
+  }
+
   /** Checks if a participant's flashback has been shown. */
   public boolean hasFlashbackBeenShown(String rectangleId) {
     return participantFlashbackShown.getOrDefault(rectangleId, false);
@@ -184,14 +189,6 @@ public class GameStateContext {
   /** Marks a participant's flashback as shown. */
   public void markFlashbackShown(String rectangleId) {
     participantFlashbackShown.put(rectangleId, true);
-  }
-
-  public boolean hasMemoryBeenShown(String rectangleId) {
-    return participantMemoryShown.getOrDefault(rectangleId, false);
-  }
-
-  public void markMemoryShown(String rectangleId) {
-    participantMemoryShown.put(rectangleId, true);
   }
 
   public boolean isInteractableUsed(String rectangleId) {
@@ -217,6 +214,20 @@ public class GameStateContext {
     return participantChatted.get("rectAiDefendant")
         && participantChatted.get("rectHumanWitness")
         && participantChatted.get("rectAiWitness");
+  }
+
+  /** Checks if all three participants' interactable has been used. */
+  public boolean hasInteractedWithAllParticipants() {
+    return MemoryinteractableUsed.get("rectAiDefendant")
+        && MemoryinteractableUsed.get("rectHumanWitness")
+        && MemoryinteractableUsed.get("rectAiWitness");
+  }
+
+  /** Checks if all three participants' flashbacks have been shown. */
+  public boolean hasFlashbackedWithAllParticipants() {
+    return participantFlashbackShown.get("rectAiDefendant")
+        && participantFlashbackShown.get("rectHumanWitness")
+        && participantFlashbackShown.get("rectAiWitness");
   }
 
   /** Gets the system prompt for the AI Art System (defendant). */
@@ -256,7 +267,6 @@ public class GameStateContext {
         + " cultural preservation protocols alongside engagement optimization.";
   }
 
-  /** Gets the system prompt for the Judge. */
   /** Gets the system prompt for the Judge. */
   public String getJudgePrompt() {
     return "You are the Judge presiding over this trial. Your role is to evaluate the player's"
@@ -359,7 +369,6 @@ public class GameStateContext {
     interactableUsed = false;
     interactableShown = false;
     participantFlashbackShown.replaceAll((k, v) -> false);
-    participantMemoryShown.replaceAll((k, v) -> false);
     MemoryinteractableUsed.replaceAll((k, v) -> false);
     participantChatted.replaceAll((k, v) -> false);
     setState(gameStartedState);

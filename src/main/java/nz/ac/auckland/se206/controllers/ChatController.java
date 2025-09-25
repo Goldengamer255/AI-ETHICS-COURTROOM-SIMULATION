@@ -499,6 +499,7 @@ public class ChatController {
   private void onInteract(ActionEvent event) {
     GameStateContext context = RoomController.getContext();
     // Mark as used when button is clicked (for game logic)
+    context.markInteractableUsed("rectSketchFile");
     context.handleInteractableElement();
     // Hide the elements
     btnInteract.setVisible(false);
@@ -512,10 +513,13 @@ public class ChatController {
   @FXML
   private void onInteractMemory(MouseEvent event) {
     if (event.getSource() == rectMilk && !context.isInteractableUsed("rectMilk")) {
+      context.markInteractableUsed("rectMilk");
       showAIArtSystemMilkMessage();
     } else if (event.getSource() == rectPC && !context.isInteractableUsed("rectPC")) {
+      context.markInteractableUsed("rectPC");
       showAIArtSystemPCMessage();
     } else if (event.getSource() == rectAnalyse && !context.isInteractableUsed("rectAnalyse")) {
+      context.markInteractableUsed("rectAnalyse");
       showAIArtExpertAnalyseMessage();
     }
     // Mark as used for game logic
