@@ -407,6 +407,12 @@ public class ChatController {
       ChatMessage responseMessage = result.getChatMessage();
       chatCompletionRequest.addMessage(responseMessage);
 
+      if (participantRole == "Judge") {
+        // Judges do not have TTS or chat history updates
+        appendChatMessage(responseMessage);
+        return responseMessage;
+      }
+
       // Only append and speak if it's not the initial system message
       if (!msg.getRole().equals("system")) {
         appendChatMessage(responseMessage);
@@ -576,9 +582,10 @@ public class ChatController {
     btnReplay.setVisible(true);
 
     ChatMessage judgeMsg =
-        new ChatMessage("assistant", "Now make your verdict, and type your rational");
+        new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
     appendChatMessage(judgeMsg);
     imgCourtRoom.setVisible(true);
+    txtInput.setPromptText("Type your verdict here...");
     context.endGame();
   }
 

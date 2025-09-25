@@ -10,6 +10,8 @@ public class GameTimer {
   private int timeRemaining; // Time remaining in seconds
   private Timeline timer;
 
+  private static GameStateContext context = GameStateContext.getInstance();
+
   private GameTimer() {}
 
   /**
@@ -41,7 +43,35 @@ public class GameTimer {
                 e -> {
                   timeRemaining--;
                   if (timeRemaining <= 0) {
-                    GameStateContext.getInstance().endGame(); // Notify context that time expired
+                    stopTimer();
+                    context.setState(context.getGuessingState());
+                    context.endGame(); // Notify context that time expired
+                  }
+                }));
+    timer.setCycleCount(Timeline.INDEFINITE);
+    timer.play();
+  }
+
+  /**
+   * Starts a verdict countdown timer of 60 seconds.
+   *
+   * @param seconds the starting time in seconds
+   */
+  public void startVerdictTimer(int seconds) {
+    stopTimer(); // Stop any existing timer
+    timeRemaining = seconds;
+
+    // actual timer logic
+    timer =
+        new Timeline(
+            new KeyFrame(
+                Duration.seconds(1),
+                e -> {
+                  timeRemaining--;
+                  if (timeRemaining <= 0) {
+                    stopTimer();
+                    context.setState(context.getGameOverState());
+                    context.endVerdict();
                   }
                 }));
     timer.setCycleCount(Timeline.INDEFINITE);
