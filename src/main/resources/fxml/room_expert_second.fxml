@@ -9,48 +9,55 @@
 
 <Pane fx:id="roomExpertSecond" prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: #1B2631;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomSecondController">
    <children>
-      <!-- Deep Academic Background -->
-      <Pane prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: linear-gradient(to bottom, #2C3E50, #1B2631);" />
+      <ImageView fitHeight="914.0" fitWidth="920.0" pickOnBounds="true" preserveRatio="true">
+         <image>
+            <Image url="@../images/Gemini_Generated_Image_l1bfynl1bfynl1bf.png" />
+         </image>
+      </ImageView>
       
-      <!-- Focused lighting -->
-      <Pane prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: radial-gradient(center 50% 50%, radius 70%, #3498DB 0%, transparent 60%);" opacity="0.2" />
-      
-      <!-- Title -->
-      <Label fx:id="lblParticipantName" layoutX="200.0" layoutY="50.0" text="Analysis Chamber" textFill="#3498DB">
-         <font>
-            <Font name="Arial Bold" size="32.0" />
-         </font>
-      </Label>
+            <!-- Navigation Buttons -->
+      <Button fx:id="btnStartChat" layoutX="621.0" layoutY="842.0" mnemonicParsing="false" onAction="#onStartChat" prefHeight="58.0" prefWidth="162.0" style="-fx-background-color: #3498DB; -fx-text-fill: white; -fx-font-family: 'Arial'; -fx-font-size: 18px; -fx-border-color: #ECF0F1; -fx-border-width: 2px;" text="NEXT" />
       
       <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="597.0" layoutY="20.0" text="Time Remaining: 02:00" textFill="#3498DB">
+      <Label fx:id="lblTimer" layoutX="597.0" layoutY="20.0" text="Time Remaining: 02:00" textFill="#ff3a3a">
          <font>
-            <Font name="Arial" size="18.0" />
+            <Font name="Arial Bold" size="16.0" />
          </font>
       </Label>
-      
-      <!-- Scholarly Environment -->
-      <Label layoutX="150.0" layoutY="150.0" text="Where evidence meets expertise" textFill="#ECF0F1" textAlignment="CENTER">
+      <Label layoutX="20.0" layoutY="871.0" prefHeight="20.0" prefWidth="298.0" text="An Intellectual AI designed to preserve art" textAlignment="CENTER" textFill="#ff3f3f">
          <font>
-            <Font name="Arial" size="18.0" />
+            <Font name="Arial Italic" size="16.0" />
          </font>
       </Label>
-      
-      <Label layoutX="200.0" layoutY="200.0" text="Objective analysis in progress..." textFill="#BDC3C7" textAlignment="CENTER">
+      <Label fx:id="lblParticipantName" layoutX="257.0" layoutY="60.0" text="AI Art Expert Library" textFill="#ff3f3f">
          <font>
-            <Font name="Arial" size="16.0" />
+            <Font name="Times New Roman Bold" size="32.0" />
          </font>
       </Label>
-      
-      <Label layoutX="180.0" layoutY="250.0" text="Balancing logic with human values" textFill="#95A5A6" textAlignment="CENTER">
+      <Label layoutX="153.0" layoutY="112.0" prefHeight="50.0" prefWidth="541.0" text="Today you receive an unexpected call from the distressed museum curator who  " textAlignment="CENTER" textFill="#ff3f3f">
          <font>
-            <Font name="Arial Italic" size="14.0" />
+            <Font name="Arial Bold" size="14.0" />
          </font>
       </Label>
-      
-      <!-- Navigation Buttons -->
-      <Button fx:id="btnStartChat" layoutX="200.0" layoutY="400.0" mnemonicParsing="false" onAction="#onStartChat" prefHeight="80.0" prefWidth="400.0" style="-fx-background-color: #3498DB; -fx-text-fill: white; -fx-font-family: 'Arial'; -fx-font-size: 18px; -fx-border-color: #ECF0F1; -fx-border-width: 2px;" text="Begin Expert Consultation" />
-      
-      <Button fx:id="btnBackToFirstRoom" layoutX="250.0" layoutY="520.0" mnemonicParsing="false" onAction="#onBackToFirstRoom" prefHeight="40.0" prefWidth="300.0" style="-fx-background-color: #7F8C8D; -fx-text-fill: white; -fx-font-family: 'Arial'; -fx-font-size: 14px;" text="Return to Laboratory" />
+      <Label layoutX="150.0" layoutY="162.0" prefHeight="50.0" prefWidth="556.0" text="eagerly explains that the AI art robot had went out of control and changed all the " textFill="#ff3f3f">
+         <font>
+            <Font name="Arial Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="157.0" layoutY="212.0" prefHeight="50.0" prefWidth="535.0" text="Historical museum art into futuristic Ai art without authorisation or permission" textFill="#ff3f3f">
+         <font>
+            <Font name="Arial Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="145.0" layoutY="262.0" prefHeight="50.0" prefWidth="556.0" text="You look at its code and algorithyms and find out that it has been learning that the " textFill="#ff3f3f">
+         <font>
+            <Font name="Arial Bold" size="14.0" />
+         </font>
+      </Label>
+      <Label layoutX="134.0" layoutY="312.0" prefHeight="50.0" prefWidth="579.0" text="historical art was'nt having enough engagement leading to the replacement into AI art" textFill="#ff3f3f">
+         <font>
+            <Font name="Arial Bold" size="14.0" />
+         </font>
+      </Label>
    </children>
 </Pane>

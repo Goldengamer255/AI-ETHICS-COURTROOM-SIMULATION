@@ -39,7 +39,7 @@
             </Label>
             
             <!-- Title -->
-            <Label fx:id="lblParticipantName" layoutX="226.0" layoutY="68.0" text="Museum Curator's Office" textFill="WHITE">
+            <Label fx:id="lblParticipantName" layoutX="226.0" layoutY="71.0" text="Museum Curator's Office" textFill="WHITE">
                <font>
                   <Font name="Times New Roman Bold" size="32.0" />
                </font>
@@ -78,8 +78,5 @@
             <Font name="Times New Roman" size="18.0" />
          </font>
       </Label>
-      
-      <!-- Flashback Button -->
-      <Button fx:id="btnViewFlashback" layoutX="250.0" layoutY="600.0" mnemonicParsing="false" onAction="#onViewFlashback" prefHeight="40.0" prefWidth="300.0" style="-fx-background-color: #CD853F; -fx-text-fill: white; -fx-font-family: 'Times New Roman'; -fx-font-size: 14px;" text="Relive That Heartbreaking Day" visible="false" />
    </children>
 </Pane>

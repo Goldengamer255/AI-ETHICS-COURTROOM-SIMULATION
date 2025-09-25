@@ -27,7 +27,7 @@
       </Button>
       
                         <!-- Title -->
-      <Label fx:id="lblParticipantName" layoutX="222.0" layoutY="68.0" text="Museum Curator's Office" textFill="#F4A460">
+      <Label fx:id="lblParticipantName" layoutX="229.0" layoutY="69.0" text="Museum Curator's Office" textFill="#F4A460">
          <font>
             <Font name="Times New Roman Bold" size="32.0" />
          </font>
@@ -47,7 +47,7 @@
             <Font name="Times New Roman" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="189.0" layoutY="122.0" prefHeight="50.0" prefWidth="417.0" text="THE ARTWORK HAS BEEN ENTIRELY REPLACED!!!!!!!!" textFill="SANDYBROWN">
+      <Label layoutX="196.0" layoutY="122.0" prefHeight="50.0" prefWidth="417.0" text="THE ARTWORK HAS BEEN ENTIRELY REPLACED!!!!!!!!" textFill="SANDYBROWN">
          <font>
             <Font name="Times New Roman" size="16.0" />
          </font>

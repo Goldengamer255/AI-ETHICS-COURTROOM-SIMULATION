@@ -14,7 +14,6 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /** Controller for the first room view where participants are initially encountered. */
 public class RoomFirstController {
@@ -27,7 +26,6 @@ public class RoomFirstController {
   @FXML private Label lblTimer;
   @FXML private Button btnEnterSecondRoom;
   @FXML private Button btnBackToMain;
-  @FXML private Button btnViewFlashback;
 
   /** Initializes the first room view. */
   @FXML
@@ -39,11 +37,8 @@ public class RoomFirstController {
   public void setParticipant(String rectangleId) {
     this.currentParticipantId = rectangleId;
     String participantName = context.getParticipant(rectangleId);
-    lblParticipantName.setText(participantName + "'s Space");
-
-    // Show flashback button if not viewed yet
-    if (!context.hasFlashbackBeenShown(rectangleId)) {
-      btnViewFlashback.setVisible(true);
+    if (lblParticipantName != null) {
+      lblParticipantName.setText(participantName + "'s Space");
     }
   }
 
@@ -82,17 +77,6 @@ public class RoomFirstController {
   @FXML
   private void onBackToMain(ActionEvent event) throws IOException {
     App.setRoot("room");
-  }
-
-  /** Handles viewing flashback. */
-  @FXML
-  private void onViewFlashback(ActionEvent event) {
-    if (currentParticipantId != null && !context.hasFlashbackBeenShown(currentParticipantId)) {
-      String flashback = context.getFlashbackScenario(currentParticipantId);
-      TextToSpeech.speak(flashback);
-      context.markFlashbackShown(currentParticipantId);
-      btnViewFlashback.setVisible(false); // Hide after viewing
-    }
   }
 
   /** Starts the timer display update. */
