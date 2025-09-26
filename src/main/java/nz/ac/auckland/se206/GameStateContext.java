@@ -154,7 +154,7 @@ public class GameStateContext {
 
   /** Checks if a participant's flashback has been shown. */
   public boolean hasFlashbackBeenShown(String rectangleId) {
-    return participantFlashbackShown.getOrDefault(rectangleId, false);
+    return participantFlashbackShown.get(rectangleId);
   }
 
   /** Marks a participant's flashback as shown. */
