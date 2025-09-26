@@ -5,13 +5,15 @@ import javafx.animation.Timeline;
 import javafx.util.Duration;
 
 public class GameTimer {
+  // Static fields first
   private static GameTimer instance;
+  private static GameStateContext context = GameStateContext.getInstance();
 
+  // Instance fields
   private int timeRemaining; // Time remaining in seconds
   private Timeline timer;
 
-  private static GameStateContext context = GameStateContext.getInstance();
-
+  // Constructor
   private GameTimer() {}
 
   /**

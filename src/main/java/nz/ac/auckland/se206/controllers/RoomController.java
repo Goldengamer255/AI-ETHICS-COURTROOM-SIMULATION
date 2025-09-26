@@ -62,14 +62,12 @@ public class RoomController {
   }
 
   /** Updates the timer display continuously. */
-  private void updateTimerDisplay() { // Start a new thread to update the timer
-    int timeRemaining = context.getTimeRemaining(); // Get time remaining from context
+  private void updateTimerDisplay() {
+    int timeRemaining = context.getTimeRemaining();
     int minutes = timeRemaining / 60;
     int seconds = timeRemaining % 60;
-    lblTimer.setText(
-        String.format("Time Remaining: %02d:%02d", minutes, seconds)); // Update timer label
+    lblTimer.setText(String.format("Time Remaining: %02d:%02d", minutes, seconds));
 
-    // Change color when time is low
     if (timeRemaining <= 30) {
       lblTimer.setStyle("-fx-text-fill: red; -fx-font-weight: bold;"); // Change to red when
       // under 30 seconds

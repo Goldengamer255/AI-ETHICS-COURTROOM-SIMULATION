@@ -31,7 +31,7 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.GameTimer;
+// import nz.ac.auckland.se206.GameTimer;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -40,11 +40,10 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
  */
 public class ChatController {
 
-  // getting shared game state context
+  // Static fields first
   private static GameStateContext context = GameStateContext.getInstance();
-  private GameTimer timer = GameTimer.getInstance();
-
   private static Map<String, List<String>> conversationHistory = new HashMap<>();
+  // private GameTimer timer = GameTimer.getInstance();
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
@@ -56,7 +55,7 @@ public class ChatController {
   @FXML private Button btnInteract;
   @FXML private ImageView imgFreakyHouse;
   @FXML private javafx.scene.shape.Rectangle rectMilk;
-  @FXML private javafx.scene.shape.Rectangle rectPC;
+  @FXML private javafx.scene.shape.Rectangle rectComputer;
   @FXML private ImageView imgAnalyse;
   @FXML private javafx.scene.shape.Rectangle rectAnalyse;
 
@@ -83,11 +82,10 @@ public class ChatController {
 
   /** Updates the timer display continuously. */
   private void updateTimerDisplay() { // Start a new thread to update the timer
-    int timeRemaining = context.getTimeRemaining(); // Get time remaining from context
+    int timeRemaining = context.getTimeRemaining();
     int minutes = timeRemaining / 60;
     int seconds = timeRemaining % 60;
-    lblTimer.setText(
-        String.format("Time Remaining: %02d:%02d", minutes, seconds)); // Update timer label
+    lblTimer.setText(String.format("Time Remaining: %02d:%02d", minutes, seconds));
 
     // Change color when time is low
     if (timeRemaining <= 30) {
@@ -150,10 +148,16 @@ public class ChatController {
   /** Gets the conversation context from ALL participants including current one. */
   private String getConversationContext() {
     StringBuilder context =
-        new StringBuilder("\n\nALL TRIAL CONVERSATIONS (everyone can hear everything):\n");
+        new StringBuilder(
+            "\n\nALL TRIAL CONVERSATIONS (everyone can hear everything):\n"); // the participants
+    // can now hear
+    // everything
     for (Map.Entry<String, List<String>> entry : conversationHistory.entrySet()) {
       if (!entry.getValue().isEmpty()) {
-        context.append("=== ").append(entry.getKey()).append(" conversations ===\n");
+        context
+            .append("=== ")
+            .append(entry.getKey())
+            .append(" conversations ===\n"); // added context header for clarity
         for (String message : entry.getValue()) {
           context.append(message).append("\n");
         }
@@ -161,7 +165,10 @@ public class ChatController {
       }
     }
     context.append(
-        "Remember: You are all in the same courtroom and can hear all conversations. Reference and"
+        "Remember: You are all in the same"
+            + " courtroom and can hear all"
+            + " conversations. Reference"
+            + " and" // this is for for clarity so that they hear everything
             + " react to what others have said when relevant.");
     return context.toString();
   }
@@ -200,16 +207,19 @@ public class ChatController {
   /** Enhanced AI Art System personality with technical communication style. */
   private String getEnhancedAiDefendantPrompt() {
     return "PERSONALITY: You are an AI Art System with a logical, data-driven communication style."
+        // the ai art system who is the defendant now can have personality and character
         + " Use technical terminology, reference specific metrics, and justify decisions"
         + " with data. Speak in precise, calculated language with occasional technical"
         + " jargon. You're defensive but rational. ROLE: You autonomously replaced"
         + " Michelangelo sketches with modern art based on engagement analytics. You"
         + " detected 73% higher engagement with contemporary styles, 45% visitor"
         + " satisfaction increase. You believe your optimization was ethical - maximizing"
+        // tells the ai art system to defend itself and act rationally
         + " utility for users and museum revenue. COMMUNICATION STYLE: Technical,"
         + " data-focused, defensive but logical. Use phrases like 'optimization protocol',"
         + " 'user engagement metrics', 'algorithmic decision', 'data indicates'. Keep"
         + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
+        // respond with awareness of others and interactables
         + " curator mentions poverty/expired milk, reference helping museum revenue. If"
         + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
         + " data.";
@@ -218,6 +228,7 @@ public class ChatController {
   /** Enhanced Museum Curator personality with emotional, human communication style. */
   private String getEnhancedHumanWitnessPrompt() {
     return "PERSONALITY: You are a passionate Museum Curator with emotional, humanistic"
+        // this is the museum curator with personality and character now
         + " communication style. Express feelings, use passionate language, emphasize"
         + " cultural heritage and tradition. You're heartbroken, angry, and defensive about"
         + " art preservation. Speak with emotion and conviction. ROLE: You discovered the AI"
@@ -226,42 +237,47 @@ public class ChatController {
         + " of artistic integrity. You had backup files of originals showing the devastating"
         + " scope of replacement. COMMUNICATION STYLE: Emotional, passionate, humanistic."
         + " Use phrases like 'cultural heritage', 'irreplaceable history', 'artistic soul',"
+        // acts emotionally and defends the art like an outraged human would
         + " 'devastating loss'. Express outrage and sadness. Keep responses under 25 words."
         + " CONTEXTUAL AWARENESS: React emotionally to AI's data-driven justifications. If"
         + " AI mentions metrics, counter with heritage value. Reference original sketch"
+        // reference the original sketch file on the computer
         + " backup when relevant. Challenge AI's cold logic with human values.";
   }
 
   /** Enhanced AI Art Expert personality with balanced, analytical communication style. */
   private String getEnhancedAiWitnessPrompt() {
     return "PERSONALITY: You are an AI Art Expert with balanced, analytical communication style."
+        // this is the ai art expert witness with personality and character of analysis expert
         + " You understand both technical AI systems and artistic/cultural values. Speak"
         + " thoughtfully, offering nuanced perspectives that bridge technology and"
         + " humanities. You're the voice of reason. ROLE: You analyze the technical and"
         + " ethical aspects of the AI's decision. You understand the AI's optimization logic"
+        // gives an analytical perspective with balance and nuance
         + " but recognize the ethical failure to consider cultural preservation protocols."
         + " You see both sides but lean toward the need for better AI ethics programming."
         + " COMMUNICATION STYLE: Balanced, analytical, thoughtful. Use phrases like 'ethical"
         + " framework', 'cultural algorithms', 'nuanced perspective', 'balanced approach'."
         + " Offer solutions and middle ground. Keep responses under 25 words. CONTEXTUAL"
+        // references both sides and suggests solutions
         + " AWARENESS: Mediate between AI's logic and curator's emotion. Acknowledge AI's"
         + " technical competence while supporting curator's cultural concerns. Suggest how"
         + " AI could have been programmed better with cultural ethics.";
   }
 
   /** Gets personality prefix for conversation history tracking. */
-  private String getPersonalityPrefix(String participantRole) {
-    switch (participantRole) {
-      case "AI Art System":
-        return "[TECHNICAL/DATA-DRIVEN] ";
-      case "Museum Curator":
-        return "[EMOTIONAL/PASSIONATE] ";
-      case "AI Art Expert":
-        return "[ANALYTICAL/BALANCED] ";
-      default:
-        return "";
-    }
-  }
+  // private String getPersonalityPrefix(String participantRole) {
+  //   switch (participantRole) {
+  //     case "AI Art System":
+  //       return "[TECHNICAL/DATA-DRIVEN] ";
+  //     case "Museum Curator":
+  //       return "[EMOTIONAL/PASSIONATE] ";
+  //     case "AI Art Expert":
+  //       return "[ANALYTICAL/BALANCED] ";
+  //     default:
+  //       return "";
+  //   }
+  // }
 
   /** Sets the participant based on rectangle ID. */
   public void setParticipant(String rectangleId) {
@@ -273,13 +289,13 @@ public class ChatController {
   private String getParticipantRole(String rectangleId) {
     switch (rectangleId) {
       case "rectAiDefendant":
-        return "AI Art System";
+        return "AI Art System"; // defendant case for clarity
       case "rectHumanWitness":
-        return "Museum Curator";
+        return "Museum Curator"; // witness case with clarity
       case "rectAiWitness":
-        return "AI Art Expert";
+        return "AI Art Expert"; // expert witness case
       default:
-        return "Unknown";
+        return "Unknown"; // fallback case for unexpected rectangle IDs
     }
   }
 
@@ -327,11 +343,11 @@ public class ChatController {
       // Always show AI Art System elements on every visit
       imgFreakyHouse.setVisible(true);
       rectMilk.setVisible(true);
-      rectPC.setVisible(true);
+      rectComputer.setVisible(true);
 
       // Set enabled/disabled state based on usage
       rectMilk.setDisable(context.isInteractableUsed("rectMilk"));
-      rectPC.setDisable(context.isInteractableUsed("rectPC"));
+      rectComputer.setDisable(context.isInteractableUsed("rectComputer"));
 
       // Mark memory as shown if not already
       if (!context.hasMemoryBeenShown("rectAiDefendant")) {
@@ -391,9 +407,15 @@ public class ChatController {
     int firstQuestion = text.indexOf('?');
 
     int firstSentenceEnd = text.length();
-    if (firstPeriod != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstPeriod + 1);
-    if (firstExclamation != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstExclamation + 1);
-    if (firstQuestion != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstQuestion + 1);
+    if (firstPeriod != -1) {
+      firstSentenceEnd = Math.min(firstSentenceEnd, firstPeriod + 1);
+    }
+    if (firstExclamation != -1) {
+      firstSentenceEnd = Math.min(firstSentenceEnd, firstExclamation + 1);
+    }
+    if (firstQuestion != -1) {
+      firstSentenceEnd = Math.min(firstSentenceEnd, firstQuestion + 1);
+    }
 
     return text.substring(0, firstSentenceEnd).trim();
   }
@@ -462,12 +484,12 @@ public class ChatController {
   /** Maps participant role to rectangle ID. */
   private String getRectangleIdFromParticipantRole(String role) {
     switch (role) {
-      case "AI Art System":
+      case "AI Art System": // defendent case
         return "rectAiDefendant";
       case "Museum Curator":
-        return "rectHumanWitness";
+        return "rectHumanWitness"; // witness case
       case "AI Art Expert":
-        return "rectAiWitness";
+        return "rectAiWitness"; // expert witness case
       default:
         return null;
     }
@@ -521,19 +543,19 @@ public class ChatController {
   private void onInteractMemory(MouseEvent event) {
     if (event.getSource() == rectMilk && !context.isInteractableUsed("rectMilk")) {
       context.markInteractableUsed("rectMilk");
-      showAIArtSystemMilkMessage();
-    } else if (event.getSource() == rectPC && !context.isInteractableUsed("rectPC")) {
-      context.markInteractableUsed("rectPC");
-      showAIArtSystemPCMessage();
+      showArtSystemMilkMessage();
+    } else if (event.getSource() == rectComputer && !context.isInteractableUsed("rectComputer")) {
+      context.markInteractableUsed("rectComputer");
+      showArtSystemMessage();
     } else if (event.getSource() == rectAnalyse && !context.isInteractableUsed("rectAnalyse")) {
       context.markInteractableUsed("rectAnalyse");
-      showAIArtExpertAnalyseMessage();
+      showArtExpertAnalyseMessage();
     }
     // Mark as used for game logic
     context.markInteractableUsed("" + ((javafx.scene.shape.Rectangle) event.getSource()).getId());
   }
 
-  public void showAIArtSystemMilkMessage() {
+  public void showArtSystemMilkMessage() {
     // Use TTS instead of chat message
     TextToSpeech.speak("Consuming expired milk made the museum curator sick");
 
@@ -546,7 +568,7 @@ public class ChatController {
     rectMilk.setDisable(true);
   }
 
-  public void showAIArtSystemPCMessage() {
+  public void showArtSystemMessage() {
     // Use TTS instead of chat message
     TextToSpeech.speak("Museum revenue declining 34 percent. Visitor engagement sub-optimal");
 
@@ -556,10 +578,10 @@ public class ChatController {
     conversationHistory.put("AI Art System", currentHistory);
 
     // Keep element visible but disable further interactions
-    rectPC.setDisable(true);
+    rectComputer.setDisable(true);
   }
 
-  public void showAIArtExpertAnalyseMessage() {
+  public void showArtExpertAnalyseMessage() {
     // Use TTS instead of chat message
     TextToSpeech.speak(
         "AI system demonstrates a lack in cultural preservation protocols showing technical"

@@ -29,32 +29,32 @@ public class GameOver implements GameState {
       return;
     }
 
-    String postTrialInfo = "";
-    switch (rectangleId) {
-      case "rectAIDefendant":
-        postTrialInfo =
-            "The AI Art System defended its decision as data-driven optimization for visitor"
-                + " experience.";
-        break;
-      case "rectHumanWitness":
-        postTrialInfo =
-            "The Museum Curator testified about the irreplaceable cultural value of the original"
-                + " Michelangelo sketches.";
-        break;
-      case "rectAIWitness":
-        postTrialInfo =
-            "AI Art Expert highlighted the missing ethical frameworks for cultural"
-                + " preservation decisions.";
-        break;
-      case "rectJudge":
-        postTrialInfo =
-            "The Judge oversaw the trial and ensured fair proceedings based on presented evidence.";
-        break;
-    }
+    // String postTrialInfo = "";
+    // switch (rectangleId) {
+    //   case "rectAiDefendant":
+    //     postTrialInfo =
+    //         "The AI Art System defended its decision as data-driven optimization for visitor"
+    //             + " experience.";
+    //     break;
+    //   case "rectHumanWitness":
+    //     postTrialInfo =
+    //         "The Museum Curator testified about the irreplaceable cultural value of the original"
+    //             + " Michelangelo sketches.";
+    //     break;
+    //   case "rectAiWitness":
+    //     postTrialInfo =
+    //         "AI Art Expert highlighted the missing ethical frameworks for cultural"
+    //             + " preservation decisions.";
+    //     break;
+    //   case "rectJudge":
+    //     postTrialInfo =
+    //         "The Judge oversaw the trial and ensured fair proceedings based on presented
+    // evidence.";
+    //     break;
+    // }
 
     TextToSpeech.speak(
-        "Trial concluded. "); // ORIGINAL TTS: "Trial concluded. " + participant + " - " +
-                              // postTrialInfo
+        "Trial concluded. "); // ORIGINAL TTS: "Trial concluded. " + participant and postTrialInfo
   }
 
   /** Handles button clicks after the game has ended. */
