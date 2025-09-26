@@ -31,7 +31,7 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.GameTimer;
+// import nz.ac.auckland.se206.GameTimer;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -42,7 +42,7 @@ public class ChatController {
 
   // getting shared game state context
   private static GameStateContext context = GameStateContext.getInstance();
-  private GameTimer timer = GameTimer.getInstance();
+  // private GameTimer timer = GameTimer.getInstance();
 
   private static Map<String, List<String>> conversationHistory = new HashMap<>();
   @FXML private TextArea txtaChat;
@@ -250,18 +250,18 @@ public class ChatController {
   }
 
   /** Gets personality prefix for conversation history tracking. */
-  private String getPersonalityPrefix(String participantRole) {
-    switch (participantRole) {
-      case "AI Art System":
-        return "[TECHNICAL/DATA-DRIVEN] ";
-      case "Museum Curator":
-        return "[EMOTIONAL/PASSIONATE] ";
-      case "AI Art Expert":
-        return "[ANALYTICAL/BALANCED] ";
-      default:
-        return "";
-    }
-  }
+  // private String getPersonalityPrefix(String participantRole) {
+  //   switch (participantRole) {
+  //     case "AI Art System":
+  //       return "[TECHNICAL/DATA-DRIVEN] ";
+  //     case "Museum Curator":
+  //       return "[EMOTIONAL/PASSIONATE] ";
+  //     case "AI Art Expert":
+  //       return "[ANALYTICAL/BALANCED] ";
+  //     default:
+  //       return "";
+  //   }
+  // }
 
   /** Sets the participant based on rectangle ID. */
   public void setParticipant(String rectangleId) {

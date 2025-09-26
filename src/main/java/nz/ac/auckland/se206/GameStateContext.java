@@ -25,7 +25,7 @@ public class GameStateContext {
   private final GameOver gameOverState;
   private GameState gameState;
   private boolean gameEnded = false;
-  private boolean timeExpiredMessagePlayed = false;
+  // private boolean timeExpiredMessagePlayed = false;
   private boolean verdictMade = false; // Flag to prevent duplicate verdict timer messages
   private boolean aiDefendantIsGuilty = true; // Pre-determined for this scenario
   private boolean interactableUsed = false;
@@ -118,7 +118,7 @@ public class GameStateContext {
 
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
-    return GameStateContext.getInstance().getTimer().getTimeRemaining();
+    return getInstance().getTimer().getTimeRemaining();
   }
 
   /** Checks if the game has ended. */
@@ -298,7 +298,7 @@ public class GameStateContext {
       verdictMade = true; // Set flag to prevent verdict timer from executing
 
       // Stop timer when verdict is made
-      GameStateContext.getInstance().getTimer().stopTimer();
+      getInstance().getTimer().stopTimer();
 
       boolean correct = (guilty == aiDefendantIsGuilty);
       String result = correct ? "Correct!, game finished" : "Incorrect!, game finished";
@@ -324,7 +324,7 @@ public class GameStateContext {
   public void handleResetClick() throws IOException {
     // Reset all game states and data
     gameEnded = false;
-    timeExpiredMessagePlayed = false;
+    // timeExpiredMessagePlayed = false;
     verdictMade = false;
     interactableUsed = false;
     interactableShown = false;

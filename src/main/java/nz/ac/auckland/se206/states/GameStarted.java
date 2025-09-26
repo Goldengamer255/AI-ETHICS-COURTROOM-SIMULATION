@@ -45,7 +45,7 @@ public class GameStarted implements GameState {
     // Check if this is the first interaction (flashback needed)
     if (!context.hasFlashbackBeenShown(rectangleId)) {
       // Show flashback scenario
-      String flashbackScenario = context.getFlashbackScenario(rectangleId);
+      // String flashbackScenario = context.getFlashbackScenario(rectangleId);
       if (!participant.equals("Judge")) {
         TextToSpeech.speak(
             "Entering flashback for "
