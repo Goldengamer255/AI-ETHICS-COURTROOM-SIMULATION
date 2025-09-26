@@ -9,13 +9,6 @@ public class GameTimer {
   private static GameTimer instance;
   private static GameStateContext context = GameStateContext.getInstance();
 
-  // Instance fields
-  private int timeRemaining; // Time remaining in seconds
-  private Timeline timer;
-
-  // Constructor
-  private GameTimer() {}
-
   /**
    * Gets the singleton instance of GameTimer.
    *
@@ -27,6 +20,13 @@ public class GameTimer {
     }
     return instance;
   }
+
+  // Instance fields after getInstance
+  private int timeRemaining; // Time remaining in seconds
+  private Timeline timer;
+
+  // Constructor
+  private GameTimer() {}
 
   /**
    * Starts a timer that counts down from the given time.

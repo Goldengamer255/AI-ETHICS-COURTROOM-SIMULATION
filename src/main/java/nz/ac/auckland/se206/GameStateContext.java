@@ -20,7 +20,15 @@ public class GameStateContext {
   // Static fields first
   private static GameStateContext instance;
 
-  // Instance fields in logical order
+  /** Gets the singleton instance of GameStateContext. */
+  public static GameStateContext getInstance() {
+    if (instance == null) {
+      instance = new GameStateContext();
+    }
+    return instance;
+  }
+
+  // Instance fields after getInstance
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
   private final Map<String, Boolean> memoryInteractableUsed;
@@ -31,7 +39,6 @@ public class GameStateContext {
   private final GameTimer timer;
   private GameState gameState;
   private boolean gameEnded = false;
-  // private boolean timeExpiredMessagePlayed = false;
   private boolean verdictMade = false; // Flag to prevent duplicate verdict timer messages
   private boolean aiDefendantIsGuilty = true; // Pre-determined for this scenario
   private boolean interactableUsed = false;
@@ -75,14 +82,6 @@ public class GameStateContext {
 
     // timer stuff
     timer = GameTimer.getInstance();
-  }
-
-  /** Gets the singleton instance of GameStateContext. */
-  public static GameStateContext getInstance() {
-    if (instance == null) {
-      instance = new GameStateContext();
-    }
-    return instance;
   }
 
   /** Gets the game timer instance. */
