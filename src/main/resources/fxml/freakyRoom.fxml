@@ -22,7 +22,7 @@
          </font>
       </Label>
       <Rectangle fx:id="rectMilk" arcHeight="5.0" arcWidth="5.0" fill="#ffffff00" height="120.0" layoutX="50.0" layoutY="267.0" onMouseClicked="#handleRectangleClick" stroke="RED" strokeType="INSIDE" strokeWidth="2.0" width="122.0" />
-      <Rectangle fx:id="rectPC" arcHeight="5.0" arcWidth="5.0" fill="#ffffff00" height="120.0" layoutX="241.0" layoutY="173.0" onMouseClicked="#handleRectangleClick" stroke="RED" strokeType="INSIDE" strokeWidth="2.0" width="122.0" />
+      <Rectangle fx:id="rectComputer" arcHeight="5.0" arcWidth="5.0" fill="#ffffff00" height="120.0" layoutX="241.0" layoutY="173.0" onMouseClicked="#handleRectangleClick" stroke="RED" strokeType="INSIDE" strokeWidth="2.0" width="122.0" />
       <Button layoutX="612.0" layoutY="29.0" mnemonicParsing="false" onAction="#onGoBack" style="-fx-background-color: orange; -fx-text-fill: white;" text="Return" />
    </children>
 </Pane>

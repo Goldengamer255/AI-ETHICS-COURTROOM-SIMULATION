@@ -56,7 +56,7 @@ public class ChatController {
   @FXML private Button btnInteract;
   @FXML private ImageView imgFreakyHouse;
   @FXML private javafx.scene.shape.Rectangle rectMilk;
-  @FXML private javafx.scene.shape.Rectangle rectPC;
+  @FXML private javafx.scene.shape.Rectangle rectComputer;
   @FXML private ImageView imgAnalyse;
   @FXML private javafx.scene.shape.Rectangle rectAnalyse;
 
@@ -327,11 +327,11 @@ public class ChatController {
       // Always show AI Art System elements on every visit
       imgFreakyHouse.setVisible(true);
       rectMilk.setVisible(true);
-      rectPC.setVisible(true);
+      rectComputer.setVisible(true);
 
       // Set enabled/disabled state based on usage
       rectMilk.setDisable(context.isInteractableUsed("rectMilk"));
-      rectPC.setDisable(context.isInteractableUsed("rectPC"));
+      rectComputer.setDisable(context.isInteractableUsed("rectComputer"));
 
       // Mark memory as shown if not already
       if (!context.hasMemoryBeenShown("rectAiDefendant")) {
@@ -391,9 +391,15 @@ public class ChatController {
     int firstQuestion = text.indexOf('?');
 
     int firstSentenceEnd = text.length();
-    if (firstPeriod != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstPeriod + 1);
-    if (firstExclamation != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstExclamation + 1);
-    if (firstQuestion != -1) firstSentenceEnd = Math.min(firstSentenceEnd, firstQuestion + 1);
+    if (firstPeriod != -1) {
+      firstSentenceEnd = Math.min(firstSentenceEnd, firstPeriod + 1);
+    }
+    if (firstExclamation != -1) {
+      firstSentenceEnd = Math.min(firstSentenceEnd, firstExclamation + 1);
+    }
+    if (firstQuestion != -1) {
+      firstSentenceEnd = Math.min(firstSentenceEnd, firstQuestion + 1);
+    }
 
     return text.substring(0, firstSentenceEnd).trim();
   }
@@ -521,19 +527,19 @@ public class ChatController {
   private void onInteractMemory(MouseEvent event) {
     if (event.getSource() == rectMilk && !context.isInteractableUsed("rectMilk")) {
       context.markInteractableUsed("rectMilk");
-      showAIArtSystemMilkMessage();
-    } else if (event.getSource() == rectPC && !context.isInteractableUsed("rectPC")) {
-      context.markInteractableUsed("rectPC");
-      showAIArtSystemPCMessage();
+      showArtSystemMilkMessage();
+    } else if (event.getSource() == rectComputer && !context.isInteractableUsed("rectComputer")) {
+      context.markInteractableUsed("rectComputer");
+      showArtSystemMessage();
     } else if (event.getSource() == rectAnalyse && !context.isInteractableUsed("rectAnalyse")) {
       context.markInteractableUsed("rectAnalyse");
-      showAIArtExpertAnalyseMessage();
+      showArtExpertAnalyseMessage();
     }
     // Mark as used for game logic
     context.markInteractableUsed("" + ((javafx.scene.shape.Rectangle) event.getSource()).getId());
   }
 
-  public void showAIArtSystemMilkMessage() {
+  public void showArtSystemMilkMessage() {
     // Use TTS instead of chat message
     TextToSpeech.speak("Consuming expired milk made the museum curator sick");
 
@@ -546,7 +552,7 @@ public class ChatController {
     rectMilk.setDisable(true);
   }
 
-  public void showAIArtSystemPCMessage() {
+  public void showArtSystemMessage() {
     // Use TTS instead of chat message
     TextToSpeech.speak("Museum revenue declining 34 percent. Visitor engagement sub-optimal");
 
@@ -556,10 +562,10 @@ public class ChatController {
     conversationHistory.put("AI Art System", currentHistory);
 
     // Keep element visible but disable further interactions
-    rectPC.setDisable(true);
+    rectComputer.setDisable(true);
   }
 
-  public void showAIArtExpertAnalyseMessage() {
+  public void showArtExpertAnalyseMessage() {
     // Use TTS instead of chat message
     TextToSpeech.speak(
         "AI system demonstrates a lack in cultural preservation protocols showing technical"

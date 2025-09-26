@@ -31,7 +31,7 @@ public class GameOver implements GameState {
 
     String postTrialInfo = "";
     switch (rectangleId) {
-      case "rectAIDefendant":
+      case "rectAiDefendant":
         postTrialInfo =
             "The AI Art System defended its decision as data-driven optimization for visitor"
                 + " experience.";
@@ -41,7 +41,7 @@ public class GameOver implements GameState {
             "The Museum Curator testified about the irreplaceable cultural value of the original"
                 + " Michelangelo sketches.";
         break;
-      case "rectAIWitness":
+      case "rectAiWitness":
         postTrialInfo =
             "AI Art Expert highlighted the missing ethical frameworks for cultural"
                 + " preservation decisions.";
@@ -53,8 +53,7 @@ public class GameOver implements GameState {
     }
 
     TextToSpeech.speak(
-        "Trial concluded. "); // ORIGINAL TTS: "Trial concluded. " + participant + " - " +
-                              // postTrialInfo
+        "Trial concluded. "); // ORIGINAL TTS: "Trial concluded. " + participant and postTrialInfo
   }
 
   /** Handles button clicks after the game has ended. */

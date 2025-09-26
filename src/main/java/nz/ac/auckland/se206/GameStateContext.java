@@ -18,7 +18,7 @@ public class GameStateContext {
 
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
-  private final Map<String, Boolean> MemoryinteractableUsed;
+  private final Map<String, Boolean> memoryInteractableUsed;
   private final Map<String, Boolean> participantChatted;
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
@@ -57,10 +57,10 @@ public class GameStateContext {
     participantFlashbackShown.put("rectAiWitness", false);
 
     // Track interactable element usage
-    MemoryinteractableUsed = new HashMap<>();
-    MemoryinteractableUsed.put("rectAiDefendant", false);
-    MemoryinteractableUsed.put("rectHumanWitness", false);
-    MemoryinteractableUsed.put("rectAiWitness", false);
+    memoryInteractableUsed = new HashMap<>();
+    memoryInteractableUsed.put("rectAiDefendant", false);
+    memoryInteractableUsed.put("rectHumanWitness", false);
+    memoryInteractableUsed.put("rectAiWitness", false);
 
     // Track chat states
     participantChatted = new HashMap<>();
@@ -138,12 +138,12 @@ public class GameStateContext {
 
   /** Checks if a participant's memory has been shown */
   public boolean hasMemoryBeenShown(String rectangleId) {
-    return MemoryinteractableUsed.getOrDefault(rectangleId, false);
+    return memoryInteractableUsed.getOrDefault(rectangleId, false);
   }
 
   /** Marks a participant's memory as shown. */
   public void markMemoryShown(String rectangleId) {
-    MemoryinteractableUsed.put(rectangleId, true);
+    memoryInteractableUsed.put(rectangleId, true);
   }
 
   /** Checks if a participant's flashback has been shown. */
@@ -157,11 +157,11 @@ public class GameStateContext {
   }
 
   public boolean isInteractableUsed(String rectangleId) {
-    return MemoryinteractableUsed.getOrDefault(rectangleId, false);
+    return memoryInteractableUsed.getOrDefault(rectangleId, false);
   }
 
   public void markInteractableUsed(String rectangleId) {
-    MemoryinteractableUsed.put(rectangleId, true);
+    memoryInteractableUsed.put(rectangleId, true);
   }
 
   /** Marks a participant as chatted with. */
@@ -178,9 +178,9 @@ public class GameStateContext {
 
   /** Checks if all three participants' interactable has been used. */
   public boolean hasInteractedWithAllParticipants() {
-    return MemoryinteractableUsed.get("rectAiDefendant")
-        && MemoryinteractableUsed.get("rectHumanWitness")
-        && MemoryinteractableUsed.get("rectAiWitness");
+    return memoryInteractableUsed.get("rectAiDefendant")
+        && memoryInteractableUsed.get("rectHumanWitness")
+        && memoryInteractableUsed.get("rectAiWitness");
   }
 
   /** Checks if all three participants' flashbacks have been shown. */
@@ -329,7 +329,7 @@ public class GameStateContext {
     interactableUsed = false;
     interactableShown = false;
     participantFlashbackShown.replaceAll((k, v) -> false);
-    MemoryinteractableUsed.replaceAll((k, v) -> false);
+    memoryInteractableUsed.replaceAll((k, v) -> false);
     participantChatted.replaceAll((k, v) -> false);
     setState(gameStartedState);
     GameTimer.getInstance().stopTimer();
