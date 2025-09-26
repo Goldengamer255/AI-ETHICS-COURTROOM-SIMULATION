@@ -51,9 +51,7 @@ public class RoomFirstController {
 
     context.markFlashbackShown(currentParticipantId);
     // print out participantFlashblackShown map for debugging
-    System.out.println(context.hasFlashbackBeenShown("rectAiDefendant"));
-    System.out.println(context.hasFlashbackBeenShown("rectHumanWitness"));
-    System.out.println(context.hasFlashbackBeenShown("rectAiWitness"));
+    System.out.println("Flashbacks: " + context.hasFlashbackedWithAllParticipants());
 
     // Pass participant info to second room
     RoomSecondController controller = loader.getController();
