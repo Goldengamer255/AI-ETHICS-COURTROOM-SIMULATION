@@ -15,6 +15,7 @@ public class GameStarted implements GameState {
 
   private final GameStateContext context;
   private final ChatController chatController = new ChatController();
+  public static boolean firstTimeInit = true;
 
   /** Constructs a new GameStarted state with the given game state context. */
   public GameStarted(GameStateContext context) {
@@ -29,6 +30,13 @@ public class GameStarted implements GameState {
           "investigation over make verdict"); // ORIGINAL TTS: "The investigation phase is over.
       // Make your verdict!"
       return;
+    }
+    // Initialize flashbacks as not shown for all participants on first interaction
+    if (firstTimeInit) {
+      context.getFlashbackStates().put("rectAiDefendant", false);
+      context.getFlashbackStates().put("rectHumanWitness", false);
+      context.getFlashbackStates().put("rectAiWitness", false);
+      firstTimeInit = false;
     }
 
     String participant = context.getParticipant(rectangleId);

@@ -135,6 +135,11 @@ public class GameStateContext {
     return gameOverState;
   }
 
+  /** Gets the flashback states for all participants. */
+  public Map<String, Boolean> getFlashbackStates() {
+    return participantFlashbackShown;
+  }
+
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
     return getInstance().getTimer().getTimeRemaining();
@@ -350,8 +355,12 @@ public class GameStateContext {
     interactableShown = false;
     // set all maps back to false
     RoomController.isFirstTimeInit = true;
+    GameStarted.firstTimeInit = true;
     setState(gameStartedState);
-    participantFlashbackShown.replaceAll((k, v) -> false);
+    participantFlashbackShown.put("rectAiDefendant", false);
+    participantFlashbackShown.put("rectHumanWitness", false);
+    participantFlashbackShown.put("rectAiWitness", false);
+    // participantFlashbackShown.replaceAll((k, v) -> false);
     memoryInteractableUsed.replaceAll((k, v) -> false);
     participantChatted.replaceAll((k, v) -> false);
     GameTimer.getInstance().stopTimer();
