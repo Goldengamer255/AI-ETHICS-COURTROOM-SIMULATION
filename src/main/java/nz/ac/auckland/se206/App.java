@@ -57,16 +57,18 @@ public class App extends Application {
    * @param rectangleId the ID of the participant rectangle
    * @throws IOException if the FXML file is not found
    */
-  public static void openFirstRoom(MouseEvent event, String rectangleId) throws IOException {
+  public static void openFirstRoom(MouseEvent event, String rectangleId)
+      throws IOException { // this opens the first room view for the flashback
     String fxmlFile = getFirstRoomFxml(rectangleId);
+    // loads the fxml for thee first room
     FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/" + fxmlFile));
     Parent root = loader.load();
 
     RoomFirstController controller = loader.getController();
-    controller.setParticipant(rectangleId);
+    controller.setParticipant(rectangleId); // sets the participant for the controller
 
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
-    scene = new Scene(root);
+    scene = new Scene(root); // creates a new scene for the first room
     stage.setScene(scene);
     stage.show();
   }
