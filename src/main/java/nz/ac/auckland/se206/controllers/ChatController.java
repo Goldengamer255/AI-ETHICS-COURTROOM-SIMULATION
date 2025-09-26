@@ -40,11 +40,10 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
  */
 public class ChatController {
 
-  // getting shared game state context
+  // Static fields first
   private static GameStateContext context = GameStateContext.getInstance();
-  // private GameTimer timer = GameTimer.getInstance();
-
   private static Map<String, List<String>> conversationHistory = new HashMap<>();
+  // private GameTimer timer = GameTimer.getInstance();
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;

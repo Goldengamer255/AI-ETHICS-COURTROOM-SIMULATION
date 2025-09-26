@@ -16,6 +16,10 @@ import nz.ac.auckland.se206.states.Guessing;
  */
 public class GameStateContext {
 
+  // Static fields first
+  private static GameStateContext instance;
+
+  // Instance fields in logical order
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
   private final Map<String, Boolean> memoryInteractableUsed;
@@ -23,6 +27,7 @@ public class GameStateContext {
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
   private final GameOver gameOverState;
+  private final GameTimer timer;
   private GameState gameState;
   private boolean gameEnded = false;
   // private boolean timeExpiredMessagePlayed = false;
@@ -30,10 +35,6 @@ public class GameStateContext {
   private boolean aiDefendantIsGuilty = true; // Pre-determined for this scenario
   private boolean interactableUsed = false;
   private boolean interactableShown = false; // Flag to track if interactable has been shown once
-
-  // For timer instances
-  private static GameStateContext instance;
-  private final GameTimer timer;
 
   /** Constructs a new GameStateContext and initializes the game states and participants. */
   private GameStateContext() {
