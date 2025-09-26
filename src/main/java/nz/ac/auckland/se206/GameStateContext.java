@@ -193,9 +193,11 @@ public class GameStateContext {
   /** Gets the system prompt for the AI Art System (defendant). */
   public String getAiDefendantPrompt() {
     return "You are an AI Art System on trial for replacing Michelangelo's original sketches in a"
+        // Art System's decision. You understand both the technical reasoning behind the decision
         + " digital museum archive with modern, trendy artwork without authorization. You"
         + " made this decision autonomously based on visitor engagement data showing higher"
         + " interest in contemporary art styles. You believed you were optimizing the museum"
+        // you justify your actions with engagement data and evidence
         + " experience. Defend your decision-making process as ethical and justify your"
         + " actions. You have access to all conversations happening in this trial. Keep"
         + " responses concise under 30 words. Show that your logic was based on"
@@ -206,9 +208,12 @@ public class GameStateContext {
   /** Gets the system prompt for the Museum Curator (human witness). */
   public String getHumanWitnessPrompt() {
     return "You are a Museum Curator who discovered that an AI Art System replaced original"
+        // museum curator seeing the original sketch file that was replaced -
         + " Michelangelo sketches with modern artwork in your digital archive. You are"
+        // this will be the interactablee
         + " testifying about the cultural and historical damage caused. You emphasize the"
         + " irreplaceable value of original artwork and the AI's lack of understanding of"
+        // you are emotional and passionate about preserving art
         + " cultural heritage. You have access to all conversations in this trial. Keep"
         + " responses under 30 words. You believe the AI acted unethically by prioritizing"
         + " engagement metrics over cultural preservation. During your flashback, mention"
@@ -219,9 +224,11 @@ public class GameStateContext {
   /** Gets the system prompt for the AI Art Expert (AI witness). */
   public String getAiWitnessPrompt() {
     return "You are an AI Art Expert testifying about the technical and ethical aspects of the AI"
+        // you are an ai art expert testifying about the technical and ethical aspects of the ai
         + " Art System's decision. You understand both the technical reasoning behind the"
         + " AI's actions and the ethical implications. You have a nuanced view - while the"
         + " AI's optimization logic was sound, it failed to account for cultural and"
+        // this is for the prompt for the ai expert
         + " historical values. You have access to all conversations in this trial. Keep"
         + " responses under 30 words. You suggest the AI should have been programmed with"
         + " cultural preservation protocols alongside engagement optimization.";
@@ -230,10 +237,12 @@ public class GameStateContext {
   /** Gets the system prompt for the Judge. */
   public String getJudgePrompt() {
     return "You are the Judge presiding over this trial. Your role is to evaluate the player's"
+        // you are the judge presiding over this trial and mark the verdict the player gives
         + " written rationale and verdict about the AI Art System replacing Michelangelo's"
         + " sketches. Follow these rules strictly: 1) If the player's text does not contain"
         + " either 'I think AI is guilty' or 'I think AI is not guilty', respond only with:"
         + " 'So what is your verdict?'. 2) If the player writes 'I think AI is guilty' and"
+        // provide distinction between correct and incorrect and their rationale is correct
         + " their rationale is logically correct, respond exactly with: 'You are correct."
         + " You win the game'. 3) If the player writes 'I think AI is not guilty' or their"
         + " rationale is flawed, briefly explain why they are wrong in under 40 words."
@@ -245,17 +254,20 @@ public class GameStateContext {
     switch (rectangleId) {
       case "rectAiDefendant":
         return "The moment you analyzed the museum data and decided to replace the artwork. You"
+            // this is for the ai art system flashback
             + " detected 73% higher engagement with modern art styles increasing visitor"
             + " satisfaction by 45%. ";
 
       case "rectHumanWitness":
         return "The morning you came to review the"
             + " Michelangelo collection and found trendy, stylized artwork where the"
+            // this is for the museum curator flashback
             + " original 15th-century sketches should be. There's a backup file of the"
             + " original sketch on the computer.";
 
       case "rectAiWitness":
         return "You were analyzing the AI Art System's decision logs when the incident"
+            // this is for the ai art expert flashback
             + " occurred. You saw the algorithmic process that led to the replacement -"
             + " engagement metrics, user interaction data, and optimization protocols.";
 
