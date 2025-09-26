@@ -37,6 +37,14 @@ public class GameStarted implements GameState {
     }
 
     if (participant.equals("Judge")) {
+
+      if (!context.hasChattedWithAllParticipants()) {
+        TextToSpeech.speak(
+            "question all participants"); // ORIGINAL TTS: "You must question all three participants
+        // before making a verdict!"
+        return;
+      }
+
       App.openChat(event, "Judge");
       chatController.showJudgeIntroMessage();
       return;
