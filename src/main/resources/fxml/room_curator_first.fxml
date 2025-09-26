@@ -8,14 +8,14 @@
 <?import javafx.scene.layout.Pane?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="roomCuratorFirst" prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: #8B4513;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomFirstController">
+<Pane fx:id="roomCuratorFirst" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #8B4513;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomFirstController">
    <children>
       <!-- Warm Museum Background -->
-      <Pane prefHeight="914.0" prefWidth="794.0" style="-fx-background-color: linear-gradient(to bottom, #D2691E, #8B4513);">
+      <Pane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: linear-gradient(to bottom, #D2691E, #8B4513);">
          <children>
             
             <!-- Museum Atmosphere -->
-            <ImageView fitHeight="928.0" fitWidth="929.0" layoutX="-62.0" layoutY="-7.0" pickOnBounds="true" preserveRatio="true">
+            <ImageView fitHeight="800.0" fitWidth="800.0" layoutX="2.0" pickOnBounds="true" preserveRatio="true">
                <image>
                   <Image url="@../images/Gemini_Generated_Image_w5yjspw5yjspw5yj.png" />
                </image>
@@ -25,14 +25,14 @@
             </ImageView>
             
             <!-- Navigation Buttons -->
-            <Button fx:id="btnEnterSecondRoom" layoutX="624.0" layoutY="850.0" mnemonicParsing="false" onAction="#onEnterSecondRoom" prefHeight="50.0" prefWidth="156.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #D2691E; -fx-border-width: 0;" text="NEXT">
+            <Button fx:id="btnEnterSecondRoom" layoutX="624.0" layoutY="850.0" mnemonicParsing="false" onAction="#onEnterSecondRoom" prefHeight="50.0" prefWidth="156.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #D2691E; -fx-border-width: 0;" text="NEXT" translateY="-150.0">
                <font>
                   <Font name="System Bold" size="47.0" />
                </font>
             </Button>
             
             <!-- Emotional Context -->
-            <Label layoutX="14.0" layoutY="850.0" text="A place filled with passion for preserving history" textAlignment="CENTER" textFill="#f8f8f8">
+            <Label layoutX="14.0" layoutY="850.0" text="A place filled with passion for preserving history" textAlignment="CENTER" textFill="#f8f8f8" translateY="-150.0">
                <font>
                   <Font name="Times New Roman Italic" size="18.0" />
                </font>
@@ -73,7 +73,7 @@
          </children></Pane>
       
       <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="597.0" layoutY="20.0" text="Time Remaining: 02:00" textFill="#fcfcfc">
+      <Label fx:id="lblTimer" layoutX="597.0" layoutY="20.0" text="Time Remaining: --:--" textFill="#fcfcfc">
          <font>
             <Font name="Times New Roman" size="18.0" />
          </font>
