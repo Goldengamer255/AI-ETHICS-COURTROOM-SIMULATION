@@ -32,7 +32,7 @@ public class GameStateContext {
   private final Map<String, String> rectanglesToParticipant;
   private final Map<String, Boolean> participantFlashbackShown;
   private final Map<String, Boolean> memoryInteractableUsed;
-  private final Map<String, Boolean> participantChatted;
+  public Map<String, Boolean> participantChatted;
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
   private final GameOver gameOverState;

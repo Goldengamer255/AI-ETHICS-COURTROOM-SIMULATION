@@ -46,16 +46,19 @@ public class GameStarted implements GameState {
 
     if (participant.equals("Judge")) {
 
-      if (!context.hasChattedWithAllParticipants()) {
+      if (context.participantChatted.get("AI Art System")
+          && context.participantChatted.get("Museum Curator")
+          && context.participantChatted.get("AI Art Expert")) {
+        // All participants have been questioned
+        App.openChat(event, "Judge");
+        chatController.showJudgeIntroMessage();
+        return;
+      } else {
         TextToSpeech.speak(
             "question all participants"); // ORIGINAL TTS: "You must question all three participants
         // before making a verdict!"
         return;
       }
-
-      App.openChat(event, "Judge");
-      chatController.showJudgeIntroMessage();
-      return;
     }
 
     // Check if this is the first interaction (flashback needed)
