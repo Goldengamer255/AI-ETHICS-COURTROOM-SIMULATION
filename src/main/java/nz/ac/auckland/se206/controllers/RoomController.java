@@ -5,7 +5,6 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
@@ -23,7 +22,7 @@ public class RoomController {
   // getting shared game state context
   private static GameStateContext context = GameStateContext.getInstance();
 
-  private static boolean isFirstTimeInit = true;
+  public static boolean isFirstTimeInit = true;
 
   /** Gets the shared game state context. */
   public static GameStateContext getContext() {
@@ -36,8 +35,6 @@ public class RoomController {
   @FXML private Rectangle rectInteractable;
   @FXML private Label lblTimer;
   @FXML private Label lblScenario;
-  @FXML private Button btnGuilty;
-  @FXML private Button btnNotGuilty;
 
   /** Initializes the courtroom view with the trial scenario and starts the timer. */
   @FXML
@@ -101,55 +98,6 @@ public class RoomController {
     String rectangleId = clickedRectangle.getId();
 
     context.handleRectangleClick(event, rectangleId);
-  }
-
-  /** Handles guilty verdict button click. */
-  @FXML
-  private void onGuiltyClick(ActionEvent event) {
-    System.out.println("DEBUG: Guilty button clicked!");
-    System.out.println("DEBUG: isGameEnded = " + context.isGameEnded());
-    System.out.println("DEBUG: isGameOver = " + context.isGameOver());
-
-    if (context.isGameEnded() && !context.isGameOver()) {
-      // Check if all participants have been chatted with
-      if (!context.hasChattedWithAllParticipants()) {
-        TextToSpeech.speak(
-            "question all participants"); // ORIGINAL TTS: "You must question all three participants
-        // before making a verdict!"
-        return;
-      }
-      System.out.println("DEBUG: Calling makeVerdict(true)");
-      context.makeVerdict(true);
-    } else if (context.isGameOver()) {
-      System.out.println("DEBUG: Game is already over - verdict already made");
-      TextToSpeech.speak("game has ended."); // ORIGINAL TTS: "The game has already ended"
-    } else {
-      System.out.println("DEBUG: Game not in verdict phase yet");
-      TextToSpeech.speak(
-          "investigation not complete"); // ORIGINAL TTS: "You must wait for the investigation phase
-      // to complete before making a verdict."
-    }
-  }
-
-  /** Handles not guilty verdict button click. */
-  @FXML
-  private void onNotGuiltyClick(ActionEvent event) {
-    if (context.isGameEnded() && !context.isGameOver()) {
-      // Check if all participants have been chatted with
-      if (!context.hasChattedWithAllParticipants()) {
-        TextToSpeech.speak(
-            "question all three participants"); // ORIGINAL TTS: "You must question all three
-        // participants before making a verdict!"
-        return;
-      }
-      context.makeVerdict(false);
-    } else if (context.isGameOver()) {
-      TextToSpeech.speak("game has ended."); // ORIGINAL TTS: "The game has already ended"
-    } else {
-      TextToSpeech.speak(
-          "investigation not complete"); // ORIGINAL TTS: "You must wait for the investigation phase
-      // to complete before making a verdict."
-    }
   }
 
   /** Handles the legacy guess button (redirects to verdict phase). */

@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import javafx.scene.input.MouseEvent;
+import nz.ac.auckland.se206.controllers.RoomController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
 import nz.ac.auckland.se206.states.GameStarted;
@@ -92,7 +93,6 @@ public class GameStateContext {
   /** Ends the game when timer runs out. */
   public void endGame() {
     timer.startVerdictTimer(60);
-    // TextToSpeech.speak("You have 60 seconds to make your verdict!");
     // checks if player has chatted with all participants
     if (participantChatted.get("AI Art System")
         && participantChatted.get("Museum Curator")
@@ -348,6 +348,8 @@ public class GameStateContext {
     verdictMade = false;
     interactableUsed = false;
     interactableShown = false;
+    // set all maps back to false
+    RoomController.isFirstTimeInit = true;
     participantFlashbackShown.replaceAll((k, v) -> false);
     memoryInteractableUsed.replaceAll((k, v) -> false);
     participantChatted.replaceAll((k, v) -> false);
