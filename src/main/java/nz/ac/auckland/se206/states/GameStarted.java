@@ -65,17 +65,17 @@ public class GameStarted implements GameState {
 
   /** Gets the role/profession for the chat system based on rectangle ID. */
   private String getParticipantRole(String rectangleId) {
-    switch (rectangleId) {
+    switch (rectangleId) { // Determine role based on rectangle ID to set chat context
       case "rectAiDefendant":
-        return "AI Art System";
+        return "AI Art System"; // defendant case for chat and flashback
       case "rectHumanWitness":
-        return "Museum Curator";
+        return "Museum Curator"; // witness case for chat and flashback
       case "rectAiWitness":
-        return "AI Art Expert";
+        return "AI Art Expert"; // expert witness case
       case "rectJudge":
-        return "Judge";
+        return "Judge"; // judge case
       default:
-        return "Unknown";
+        return "Unknown"; // fallback case
     }
   }
 
