@@ -180,7 +180,7 @@ public class ChatController {
     GameStateContext gameContext = RoomController.getContext();
 
     // Add AI Art System memories if revealed
-    if (gameContext.hasMemoryBeenShown("rectAiDefendant")) {
+    if (gameContext.isInteractableUsed("rectAiDefendant")) {
       memoryContext.append(
           "AI Art System Memory: Observed curator drinking expired milk, showing museum's financial"
               + " struggles. ");
@@ -189,13 +189,13 @@ public class ChatController {
     }
 
     // Add Museum Curator memories if revealed
-    if (gameContext.hasMemoryBeenShown("rectHumanWitness")) {
+    if (gameContext.isInteractableUsed("rectHumanWitness")) {
       memoryContext.append(
           "Museum Curator Memory: Original Michelangelo sketch backup file exists on computer. ");
     }
 
     // Add AI Art Expert memories if revealed
-    if (gameContext.hasMemoryBeenShown("rectAiWitness")) {
+    if (gameContext.isInteractableUsed("rectAiWitness")) {
       memoryContext.append(
           "AI Art Expert Memory: AI System optimized for engagement but ignored cultural"
               + " preservation ethics. ");
@@ -336,11 +336,6 @@ public class ChatController {
       // Set enabled/disabled state based on usage
       rectMilk.setDisable(context.isInteractableUsed("rectMilk"));
       rectComputer.setDisable(context.isInteractableUsed("rectComputer"));
-
-      // Mark memory as shown if not already
-      if (!context.hasMemoryBeenShown("rectAiDefendant")) {
-        context.markMemoryShown("rectAiDefendant");
-      }
     }
 
     if (participantRole.equals("AI Art Expert")) {
@@ -350,11 +345,6 @@ public class ChatController {
 
       // Set enabled/disabled state based on usage
       rectAnalyse.setDisable(context.isInteractableUsed("rectAnalyse"));
-
-      // Mark memory as shown if not already
-      if (!context.hasMemoryBeenShown("rectAiWitness")) {
-        context.markMemoryShown("rectAiWitness");
-      }
     }
   }
 
@@ -450,6 +440,10 @@ public class ChatController {
       return;
     }
 
+    context.markParticipantChatted(participantRole);
+    // Check if all participants have been chatted with
+    System.out.println("Chatted: " + context.hasChattedWithAllParticipants());
+
     // if judge, run gpt with judge prompt only
     if (participantRole.equals("Judge")) {
       txtInput.clear();
@@ -526,7 +520,8 @@ public class ChatController {
   private void onInteract(ActionEvent event) {
     GameStateContext context = RoomController.getContext();
     // Mark as used when button is clicked (for game logic)
-    context.markInteractableUsed("rectSketchFile");
+    context.markInteractableUsed("rectHumanWitness");
+    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
     context.handleInteractableElement();
     // Hide the elements
     btnInteract.setVisible(false);
@@ -549,8 +544,6 @@ public class ChatController {
       context.markInteractableUsed("rectAnalyse");
       showArtExpertAnalyseMessage();
     }
-    // Mark as used for game logic
-    context.markInteractableUsed("" + ((javafx.scene.shape.Rectangle) event.getSource()).getId());
   }
 
   public void showArtSystemMilkMessage() {
@@ -564,6 +557,9 @@ public class ChatController {
 
     // Keep element visible but disable further interactions
     rectMilk.setDisable(true);
+
+    context.markInteractableUsed("rectAiDefendant");
+    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
   }
 
   public void showArtSystemMessage() {
@@ -577,6 +573,9 @@ public class ChatController {
 
     // Keep element visible but disable further interactions
     rectComputer.setDisable(true);
+
+    context.markInteractableUsed("rectAiDefendant");
+    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
   }
 
   public void showArtExpertAnalyseMessage() {
@@ -592,6 +591,9 @@ public class ChatController {
 
     // Keep element visible but disable further interactions
     rectAnalyse.setDisable(true);
+
+    context.markInteractableUsed("rectAiWitness");
+    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
   }
 
   public void showJudgeIntroMessage() {
@@ -611,7 +613,7 @@ public class ChatController {
 
   /** Handles reset button click. */
   @FXML
-  private void onResetClick() throws IOException {
+  public void onResetClick() throws IOException {
     conversationHistory.clear();
     context.handleResetClick();
   }
