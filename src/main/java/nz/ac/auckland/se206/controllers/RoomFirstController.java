@@ -40,8 +40,6 @@ public class RoomFirstController {
     if (lblParticipantName != null) {
       lblParticipantName.setText(participantName + "'s Space");
     }
-    // Mark flashback as shown for game logic
-    context.markFlashbackShown(rectangleId);
   }
 
   /** Handles entering the second room. */
@@ -50,6 +48,10 @@ public class RoomFirstController {
     String fxmlFile = getSecondRoomFxml(currentParticipantId);
     FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/" + fxmlFile));
     Parent root = loader.load();
+
+    context.markFlashbackShown(currentParticipantId);
+    // print out participantFlashblackShown map for debugging
+    System.out.println("Flashbacks: " + context.hasFlashbackedWithAllParticipants());
 
     // Pass participant info to second room
     RoomSecondController controller = loader.getController();
