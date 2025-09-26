@@ -71,7 +71,7 @@ public class GameTimer {
                   if (timeRemaining <= 0) {
                     stopTimer();
                     context.setState(context.getGameOverState());
-                    context.endVerdict();
+                    context.endVerdict(false);
                   }
                 }));
     timer.setCycleCount(Timeline.INDEFINITE);

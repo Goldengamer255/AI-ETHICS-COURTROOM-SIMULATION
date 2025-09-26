@@ -278,6 +278,8 @@ public class ChatController {
         return "Museum Curator";
       case "rectAiWitness":
         return "AI Art Expert";
+      case "rectJudge":
+        return "Judge";
       default:
         return "Unknown";
     }
@@ -437,6 +439,16 @@ public class ChatController {
   private void onSendMessage(ActionEvent event) throws ApiProxyException, IOException {
     String message = txtInput.getText().trim();
     if (message.isEmpty()) {
+      return;
+    }
+
+    // if judge, run gpt with judge prompt only
+    if (participantRole.equals("Judge")) {
+      txtInput.clear();
+      ChatMessage msg = new ChatMessage("user", message);
+      appendChatMessage(msg);
+      runGpt(msg);
+      context.endVerdict(true);
       return;
     }
 
