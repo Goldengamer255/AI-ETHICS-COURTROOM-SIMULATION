@@ -265,20 +265,6 @@ public class ChatController {
         + " AI could have been programmed better with cultural ethics.";
   }
 
-  /** Gets personality prefix for conversation history tracking. */
-  // private String getPersonalityPrefix(String participantRole) {
-  //   switch (participantRole) {
-  //     case "AI Art System":
-  //       return "[TECHNICAL/DATA-DRIVEN] ";
-  //     case "Museum Curator":
-  //       return "[EMOTIONAL/PASSIONATE] ";
-  //     case "AI Art Expert":
-  //       return "[ANALYTICAL/BALANCED] ";
-  //     default:
-  //       return "";
-  //   }
-  // }
-
   /** Sets the participant based on rectangle ID. */
   public void setParticipant(String rectangleId) {
     String participantRole = getParticipantRole(rectangleId);
@@ -612,7 +598,8 @@ public class ChatController {
   }
 
   /** Handles reset button click. */
-  public void handleResetClick() throws IOException {
+  @FXML
+  private void onResetClick() throws IOException {
     conversationHistory.clear();
     context.handleResetClick();
   }
