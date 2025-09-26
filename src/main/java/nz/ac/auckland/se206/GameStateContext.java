@@ -350,10 +350,10 @@ public class GameStateContext {
     interactableShown = false;
     // set all maps back to false
     RoomController.isFirstTimeInit = true;
+    setState(gameStartedState);
     participantFlashbackShown.replaceAll((k, v) -> false);
     memoryInteractableUsed.replaceAll((k, v) -> false);
     participantChatted.replaceAll((k, v) -> false);
-    setState(gameStartedState);
     GameTimer.getInstance().stopTimer();
     GameTimer.getInstance().startTimer(300);
 
