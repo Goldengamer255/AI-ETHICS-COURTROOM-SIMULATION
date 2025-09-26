@@ -596,10 +596,14 @@ public class ChatController {
 
   public void showJudgeIntroMessage() {
     // disable buttons
-    btnReturn.setDisable(true);
-    btnReturn.setVisible(false);
-    btnReplay.setDisable(false);
-    btnReplay.setVisible(true);
+    if (btnReturn != null) {
+      btnReturn.setDisable(true);
+      btnReturn.setVisible(false);
+    }
+    if (btnReplay != null) {
+      btnReplay.setDisable(true);
+      btnReplay.setVisible(false);
+    }
 
     ChatMessage judgeMsg =
         new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
