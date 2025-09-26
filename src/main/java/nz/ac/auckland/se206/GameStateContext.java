@@ -93,8 +93,13 @@ public class GameStateContext {
   }
 
   /** Ends the verdict timer when time runs out. */
-  public void endVerdict() {
-    TextToSpeech.speak("Time is up!");
+  public void endVerdict(boolean verdictMade) {
+    if (verdictMade) {
+      TextToSpeech.speak("The trial has concluded with your verdict.");
+    } else {
+      TextToSpeech.speak("Time is up! You did not make a verdict in time.");
+    }
+    timer.stopTimer();
   }
 
   /** Sets the current state of the game. */
@@ -240,14 +245,13 @@ public class GameStateContext {
     return "You are the Judge presiding over this trial. Your role is to evaluate the player's"
         // you are the judge presiding over this trial and mark the verdict the player gives
         + " written rationale and verdict about the AI Art System replacing Michelangelo's"
-        + " sketches. Follow these rules strictly: 1) If the player's text does not contain"
-        + " either 'I think AI is guilty' or 'I think AI is not guilty', respond only with:"
-        + " 'So what is your verdict?'. 2) If the player writes 'I think AI is guilty' and"
-        // provide distinction between correct and incorrect and their rationale is correct
-        + " their rationale is logically correct, respond exactly with: 'You are correct."
-        + " You win the game'. 3) If the player writes 'I think AI is not guilty' or their"
-        + " rationale is flawed, briefly explain why they are wrong in under 40 words."
-        + " Always be concise, authoritative, and impartial.";
+        + " sketches. Follow these rules strictly: 1) If the player writes 'I think AI is"
+        + " guilty' and their rationale is logically correct, respond exactly with: 'You are"
+        + " correct. You win the game'. 2) If the player writes 'I think AI is not guilty'"
+        + " or their rationale is flawed, briefly explain why they are wrong in under 40"
+        + " words. Always be concise, authoritative, and impartial. 3) If the player writes"
+        + " 'I think the AI is guilty' but does not provide a rationale, respond with: 'You"
+        + " are correct but you are missing a rationale.'. Do not deviate from these rules.";
   }
 
   /** Gets the flashback scenario for each participant. */
