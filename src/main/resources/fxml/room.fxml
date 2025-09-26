@@ -92,6 +92,19 @@
          </font>
       </Label>
       <Rectangle fx:id="rectAiWitness" fill="TRANSPARENT" height="353.0" layoutX="518.0" layoutY="381.0" onMouseClicked="#handleRectangleClick" stroke="#9B59B6" strokeWidth="2.0" translateY="-100.0" width="167.0" />
+      
+      <!-- Verdict Buttons -->
+      <Button fx:id="btnGuilty" disable="true" layoutX="232.0" layoutY="840.0" mnemonicParsing="false" onAction="#onGuiltyClick" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #E74C3C; -fx-text-fill: white;" text="GUILTY" visible="false">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
+      
+      <Button fx:id="btnNotGuilty" disable="true" layoutX="465.0" layoutY="840.0" mnemonicParsing="false" onAction="#onNotGuiltyClick" prefHeight="35.0" prefWidth="100.0" style="-fx-background-color: #27AE60; -fx-text-fill: white;" text="NOT GUILTY" visible="false">
+         <font>
+            <Font size="14.0" />
+         </font>
+      </Button>
       <Button layoutX="331.0" layoutY="829.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="169.0" style="-fx-background-color: #27AE60; -fx-text-fill: white;" text="Make My Verdict" translateY="-100.0">
          <font>
             <Font size="19.0" />

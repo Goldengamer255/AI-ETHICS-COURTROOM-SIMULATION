@@ -4,7 +4,6 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import javafx.scene.input.MouseEvent;
-import nz.ac.auckland.se206.controllers.RoomController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
 import nz.ac.auckland.se206.states.GameStarted;
@@ -70,15 +69,12 @@ public class GameStateContext {
     memoryInteractableUsed.put("rectAiDefendant", false);
     memoryInteractableUsed.put("rectHumanWitness", false);
     memoryInteractableUsed.put("rectAiWitness", false);
-    memoryInteractableUsed.put("rectMilk", false);
-    memoryInteractableUsed.put("rectComputer", false);
-    memoryInteractableUsed.put("rectAnalyse", false);
 
     // Track chat states
     participantChatted = new HashMap<>();
-    participantChatted.put("AI Art System", false);
-    participantChatted.put("Museum Curator", false);
-    participantChatted.put("AI Art Expert", false);
+    participantChatted.put("rectAiDefendant", false);
+    participantChatted.put("rectHumanWitness", false);
+    participantChatted.put("rectAiWitness", false);
 
     // timer stuff
     timer = GameTimer.getInstance();
@@ -91,17 +87,8 @@ public class GameStateContext {
 
   /** Ends the game when timer runs out. */
   public void endGame() {
+    TextToSpeech.speak("You have 60 seconds to make your verdict!");
     timer.startVerdictTimer(60);
-    // checks if player has chatted with all participants
-    if (participantChatted.get("AI Art System")
-        && participantChatted.get("Museum Curator")
-        && participantChatted.get("AI Art Expert")) {
-      TextToSpeech.speak("You have 60 seconds to make your verdict!");
-    } else {
-      timer.stopTimer();
-      TextToSpeech.speak("You have not spoken with all participants. Game over.");
-      setState(gameOverState);
-    }
   }
 
   /** Ends the verdict timer when time runs out. */
@@ -134,11 +121,6 @@ public class GameStateContext {
     return gameOverState;
   }
 
-  /** Gets the flashback states for all participants. */
-  public Map<String, Boolean> getFlashbackStates() {
-    return participantFlashbackShown;
-  }
-
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
     return getInstance().getTimer().getTimeRemaining();
@@ -159,9 +141,19 @@ public class GameStateContext {
     return rectanglesToParticipant.get(rectangleId);
   }
 
+  /** Checks if a participant's memory has been shown */
+  public boolean hasMemoryBeenShown(String rectangleId) {
+    return memoryInteractableUsed.getOrDefault(rectangleId, false);
+  }
+
+  /** Marks a participant's memory as shown. */
+  public void markMemoryShown(String rectangleId) {
+    memoryInteractableUsed.put(rectangleId, true);
+  }
+
   /** Checks if a participant's flashback has been shown. */
   public boolean hasFlashbackBeenShown(String rectangleId) {
-    return participantFlashbackShown.get(rectangleId);
+    return participantFlashbackShown.getOrDefault(rectangleId, false);
   }
 
   /** Marks a participant's flashback as shown. */
@@ -170,7 +162,7 @@ public class GameStateContext {
   }
 
   public boolean isInteractableUsed(String rectangleId) {
-    return memoryInteractableUsed.get(rectangleId);
+    return memoryInteractableUsed.getOrDefault(rectangleId, false);
   }
 
   public void markInteractableUsed(String rectangleId) {
@@ -184,23 +176,23 @@ public class GameStateContext {
 
   /** Checks if all three participants have been chatted with. */
   public boolean hasChattedWithAllParticipants() {
-    return (participantChatted.get("AI Art System")
-        && participantChatted.get("Museum Curator")
-        && participantChatted.get("AI Art Expert"));
+    return participantChatted.get("rectAiDefendant")
+        && participantChatted.get("rectHumanWitness")
+        && participantChatted.get("rectAiWitness");
   }
 
   /** Checks if all three participants' interactable has been used. */
   public boolean hasInteractedWithAllParticipants() {
-    return (memoryInteractableUsed.get("rectAiDefendant")
+    return memoryInteractableUsed.get("rectAiDefendant")
         && memoryInteractableUsed.get("rectHumanWitness")
-        && memoryInteractableUsed.get("rectAiWitness"));
+        && memoryInteractableUsed.get("rectAiWitness");
   }
 
   /** Checks if all three participants' flashbacks have been shown. */
   public boolean hasFlashbackedWithAllParticipants() {
-    return (participantFlashbackShown.get("rectAiDefendant")
+    return participantFlashbackShown.get("rectAiDefendant")
         && participantFlashbackShown.get("rectHumanWitness")
-        && participantFlashbackShown.get("rectAiWitness"));
+        && participantFlashbackShown.get("rectAiWitness");
   }
 
   /** Gets the system prompt for the AI Art System (defendant). */
@@ -352,16 +344,10 @@ public class GameStateContext {
     verdictMade = false;
     interactableUsed = false;
     interactableShown = false;
-    // set all maps back to false
-    RoomController.isFirstTimeInit = true;
-    GameStarted.firstTimeInit = true;
-    setState(gameStartedState);
-    participantFlashbackShown.put("rectAiDefendant", false);
-    participantFlashbackShown.put("rectHumanWitness", false);
-    participantFlashbackShown.put("rectAiWitness", false);
-    // participantFlashbackShown.replaceAll((k, v) -> false);
+    participantFlashbackShown.replaceAll((k, v) -> false);
     memoryInteractableUsed.replaceAll((k, v) -> false);
     participantChatted.replaceAll((k, v) -> false);
+    setState(gameStartedState);
     GameTimer.getInstance().stopTimer();
     GameTimer.getInstance().startTimer(300);
 

@@ -24,11 +24,4 @@ public interface GameState {
    * @throws IOException if there is an I/O error
    */
   void handleGuessClick() throws IOException;
-
-  /**
-   * Handles the event when the restart button is clicked
-   *
-   * @throws IOException if there is an I/O error
-   */
-  void handleResetClick() throws IOException;
 }

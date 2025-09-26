@@ -2,7 +2,6 @@ package nz.ac.auckland.se206.states;
 
 import java.io.IOException;
 import javafx.scene.input.MouseEvent;
-import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -38,12 +37,5 @@ public class GameOver implements GameState {
   @Override
   public void handleGuessClick() throws IOException {
     TextToSpeech.speak("ended"); // ORIGINAL TTS: "The TrialAI simulation has concluded."
-  }
-
-  /** Handles reset button click after the game has ended. */
-  @Override
-  public void handleResetClick() throws IOException {
-    context.handleResetClick();
-    App.setRoot("room");
   }
 }

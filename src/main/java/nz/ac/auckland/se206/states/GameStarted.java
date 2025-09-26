@@ -15,7 +15,6 @@ public class GameStarted implements GameState {
 
   private final GameStateContext context;
   private final ChatController chatController = new ChatController();
-  public static boolean firstTimeInit = true;
 
   /** Constructs a new GameStarted state with the given game state context. */
   public GameStarted(GameStateContext context) {
@@ -30,13 +29,6 @@ public class GameStarted implements GameState {
           "investigation over make verdict"); // ORIGINAL TTS: "The investigation phase is over.
       // Make your verdict!"
       return;
-    }
-    // Initialize flashbacks as not shown for all participants on first interaction
-    if (firstTimeInit) {
-      context.getFlashbackStates().put("rectAiDefendant", false);
-      context.getFlashbackStates().put("rectHumanWitness", false);
-      context.getFlashbackStates().put("rectAiWitness", false);
-      firstTimeInit = false;
     }
 
     String participant = context.getParticipant(rectangleId);
@@ -62,11 +54,17 @@ public class GameStarted implements GameState {
     }
 
     // Check if this is the first interaction (flashback needed)
-    if (context.hasFlashbackBeenShown(rectangleId) == false) {
-
-      TextToSpeech.speak("Entering flashback for " + participant);
-      App.openFirstRoom(event, rectangleId);
-      context.markFlashbackShown(rectangleId);
+    if (!context.hasFlashbackBeenShown(rectangleId)) {
+      // Show flashback scenario
+      // String flashbackScenario = context.getFlashbackScenario(rectangleId);
+      if (!participant.equals("Judge")) {
+        TextToSpeech.speak(
+            "Entering flashback for "
+                + participant); // ORIGINAL TTS: "Entering flashback for " + participant + ". " +
+        // flashbackScenario
+        App.openFirstRoom(event, rectangleId);
+        context.markFlashbackShown(rectangleId);
+      }
 
     } else {
       // Already chatted before - go straight to chat
@@ -107,12 +105,5 @@ public class GameStarted implements GameState {
       TextToSpeech.speak(
           String.format("You have %d minutes and %d seconds remaining. ", minutes, seconds));
     }
-  }
-
-  /** Handles reset button click during the investigation phase. */
-  @Override
-  public void handleResetClick() throws IOException {
-    context.handleResetClick();
-    App.setRoot("room");
   }
 }

@@ -2,7 +2,6 @@ package nz.ac.auckland.se206.states;
 
 import java.io.IOException;
 import javafx.scene.input.MouseEvent;
-import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -50,12 +49,5 @@ public class Guessing implements GameState {
           "make verdict"); // ORIGINAL TTS: "Make your final verdict now! Click either the GUILTY or
       // NOT GUILTY button. "
     }
-  }
-
-  /** Handles reset button click during the guessing phase. */
-  @Override
-  public void handleResetClick() throws IOException {
-    context.handleResetClick();
-    App.setRoot("room");
   }
 }

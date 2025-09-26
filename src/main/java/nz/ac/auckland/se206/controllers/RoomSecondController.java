@@ -52,6 +52,9 @@ public class RoomSecondController {
   /** Handles starting the chat/interrogation. */
   @FXML
   private void onStartChat(ActionEvent event) throws IOException {
+    // Mark participant as chatted with
+    context.markParticipantChatted(currentParticipantId);
+
     // Load chat scene
     FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
     Parent root = loader.load();
