@@ -4,6 +4,7 @@ import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
 import javafx.scene.input.MouseEvent;
+import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.controllers.RoomController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
@@ -36,17 +37,19 @@ public class GameStateContext {
   private final GameStarted gameStartedState;
   private final Guessing guessingState;
   private final GameOver gameOverState;
-  private final GameTimer timer;
+  private GameTimer timer = null;
   private GameState gameState;
   private boolean gameEnded = false;
   private boolean verdictMade = false; // Flag to prevent duplicate verdict timer messages
   private boolean aiDefendantIsGuilty = true; // Pre-determined for this scenario
   private boolean interactableUsed = false;
   private boolean interactableShown = false; // Flag to track if interactable has been shown once
+  // GameStateContext context = GameStateContext.getInstance();
+  private ChatController chatController = new ChatController();
 
   /** Constructs a new GameStateContext and initializes the game states and participants. */
   private GameStateContext() {
-    gameStartedState = new GameStarted(this);
+    gameStartedState = new GameStarted(this, chatController);
     guessingState = new Guessing(this);
     gameOverState = new GameOver(this);
 
@@ -81,24 +84,27 @@ public class GameStateContext {
     participantChatted.put("AI Art Expert", false);
 
     // timer stuff
-    timer = GameTimer.getInstance();
+    // timer = GameTimer.getInstance();
   }
 
   /** Gets the game timer instance. */
   public GameTimer getTimer() {
+    if (timer == null) {
+      timer = GameTimer.getInstance();
+    }
     return timer;
   }
 
   /** Ends the game when timer runs out. */
   public void endGame() {
-    timer.startVerdictTimer(60);
+    getTimer().startVerdictTimer(60);
     // checks if player has chatted with all participants
     if (participantChatted.get("AI Art System")
         && participantChatted.get("Museum Curator")
         && participantChatted.get("AI Art Expert")) {
       TextToSpeech.speak("You have 60 seconds to make your verdict!");
     } else {
-      timer.stopTimer();
+      getTimer().stopTimer();
       TextToSpeech.speak("You have not spoken with all participants. Game over.");
       setState(gameOverState);
     }
@@ -111,7 +117,7 @@ public class GameStateContext {
     } else {
       TextToSpeech.speak("Time is up! You did not make a verdict in time.");
     }
-    timer.stopTimer();
+    getTimer().stopTimer();
   }
 
   /** Sets the current state of the game. */

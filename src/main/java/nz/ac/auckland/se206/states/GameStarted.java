@@ -14,12 +14,13 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class GameStarted implements GameState {
 
   private final GameStateContext context;
-  private final ChatController chatController = new ChatController();
+  private ChatController chatController; // = new ChatController();
   public static boolean firstTimeInit = true;
 
   /** Constructs a new GameStarted state with the given game state context. */
-  public GameStarted(GameStateContext context) {
+  public GameStarted(GameStateContext context, ChatController chatController) {
     this.context = context;
+    this.chatController = chatController;
   }
 
   /** Handles participant interactions, showing flashbacks and transitioning to chat. */
@@ -45,6 +46,13 @@ public class GameStarted implements GameState {
     }
 
     if (participant.equals("Judge")) {
+      if (!context.hasChattedWithAllParticipants()) {
+        System.out.println(
+            "Debug: Tried to talk to judge before all participants "
+                + context.hasChattedWithAllParticipants());
+        TextToSpeech.speak("Cannot talk to judge yet Please speak to all participants first");
+        return;
+      }
       App.openChat(event, "Judge");
       chatController.showJudgeIntroMessage();
       return;
