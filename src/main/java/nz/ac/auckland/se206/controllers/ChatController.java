@@ -41,7 +41,7 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class ChatController {
 
   // Static fields first
-  private static GameStateContext context = GameStateContext.getInstance();
+  private static GameStateContext context = null; // GameStateContext.getInstance();
   private static Map<String, List<String>> conversationHistory = new HashMap<>();
   // private GameTimer timer = GameTimer.getInstance();
   @FXML private TextArea txtaChat;
@@ -63,6 +63,13 @@ public class ChatController {
 
   private String participantRole;
 
+  private GameStateContext getContext() {
+    if (context == null) {
+      context = GameStateContext.getInstance();
+    }
+    return context;
+  }
+
   /** Initializes the chat view. */
   @FXML
   public void initialize() throws ApiProxyException {
@@ -82,7 +89,7 @@ public class ChatController {
 
   /** Updates the timer display continuously. */
   private void updateTimerDisplay() { // Start a new thread to update the timer
-    int timeRemaining = context.getTimeRemaining();
+    int timeRemaining = this.getContext().getTimeRemaining();
     int minutes = timeRemaining / 60;
     int seconds = timeRemaining % 60;
     lblTimer.setText(String.format("Time Remaining: %02d:%02d", minutes, seconds));
@@ -137,7 +144,7 @@ public class ChatController {
             + getConversationContext()
             + getMemoryContext();
       case "Judge":
-        return baseContext + context.getJudgePrompt() + getConversationContext();
+        return baseContext + this.getContext().getJudgePrompt() + getConversationContext();
       default:
         return baseContext
             + "You are a participant in this AI ethics trial. Respond with only one sentence (max"
@@ -440,9 +447,9 @@ public class ChatController {
       return;
     }
 
-    context.markParticipantChatted(participantRole);
+    this.getContext().markParticipantChatted(participantRole);
     // Check if all participants have been chatted with
-    System.out.println("Chatted: " + context.hasChattedWithAllParticipants());
+    System.out.println("Chatted: " + this.getContext().hasChattedWithAllParticipants());
 
     // if judge, run gpt with judge prompt only
     if (participantRole.equals("Judge")) {
@@ -450,7 +457,7 @@ public class ChatController {
       ChatMessage msg = new ChatMessage("user", message);
       appendChatMessage(msg);
       runGpt(msg);
-      context.endVerdict(true);
+      this.getContext().endVerdict(true);
       return;
     }
 
@@ -462,7 +469,7 @@ public class ChatController {
     GameStateContext context = RoomController.getContext();
     String rectangleId = getRectangleIdFromParticipantRole(participantRole);
     if (rectangleId != null) {
-      context.markParticipantChatted(rectangleId);
+      this.getContext().markParticipantChatted(rectangleId);
     }
 
     // Update conversation history with user message
@@ -520,9 +527,9 @@ public class ChatController {
   private void onInteract(ActionEvent event) {
     GameStateContext context = RoomController.getContext();
     // Mark as used when button is clicked (for game logic)
-    context.markInteractableUsed("rectHumanWitness");
-    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
-    context.handleInteractableElement();
+    this.getContext().markInteractableUsed("rectHumanWitness");
+    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
+    this.getContext().handleInteractableElement();
     // Hide the elements
     btnInteract.setVisible(false);
     imgSketchFile.setVisible(false);
@@ -534,14 +541,16 @@ public class ChatController {
 
   @FXML
   private void onInteractMemory(MouseEvent event) {
-    if (event.getSource() == rectMilk && !context.isInteractableUsed("rectMilk")) {
-      context.markInteractableUsed("rectMilk");
+    if (event.getSource() == rectMilk && !this.getContext().isInteractableUsed("rectMilk")) {
+      this.getContext().markInteractableUsed("rectMilk");
       showArtSystemMilkMessage();
-    } else if (event.getSource() == rectComputer && !context.isInteractableUsed("rectComputer")) {
-      context.markInteractableUsed("rectComputer");
+    } else if (event.getSource() == rectComputer
+        && !this.getContext().isInteractableUsed("rectComputer")) {
+      this.getContext().markInteractableUsed("rectComputer");
       showArtSystemMessage();
-    } else if (event.getSource() == rectAnalyse && !context.isInteractableUsed("rectAnalyse")) {
-      context.markInteractableUsed("rectAnalyse");
+    } else if (event.getSource() == rectAnalyse
+        && !this.getContext().isInteractableUsed("rectAnalyse")) {
+      this.getContext().markInteractableUsed("rectAnalyse");
       showArtExpertAnalyseMessage();
     }
   }
@@ -558,8 +567,8 @@ public class ChatController {
     // Keep element visible but disable further interactions
     rectMilk.setDisable(true);
 
-    context.markInteractableUsed("rectAiDefendant");
-    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
+    this.getContext().markInteractableUsed("rectAiDefendant");
+    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
   }
 
   public void showArtSystemMessage() {
@@ -574,8 +583,8 @@ public class ChatController {
     // Keep element visible but disable further interactions
     rectComputer.setDisable(true);
 
-    context.markInteractableUsed("rectAiDefendant");
-    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
+    this.getContext().markInteractableUsed("rectAiDefendant");
+    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
   }
 
   public void showArtExpertAnalyseMessage() {
@@ -592,8 +601,8 @@ public class ChatController {
     // Keep element visible but disable further interactions
     rectAnalyse.setDisable(true);
 
-    context.markInteractableUsed("rectAiWitness");
-    System.out.println("Interactables: " + context.hasInteractedWithAllParticipants());
+    this.getContext().markInteractableUsed("rectAiWitness");
+    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
   }
 
   public void showJudgeIntroMessage() {
@@ -608,13 +617,13 @@ public class ChatController {
     appendChatMessage(judgeMsg);
     imgCourtRoom.setVisible(true);
     txtInput.setPromptText("Type your verdict here...");
-    context.endGame();
+    this.getContext().endGame();
   }
 
   /** Handles reset button click. */
   @FXML
   public void onResetClick() throws IOException {
     conversationHistory.clear();
-    context.handleResetClick();
+    this.getContext().handleResetClick();
   }
 }
