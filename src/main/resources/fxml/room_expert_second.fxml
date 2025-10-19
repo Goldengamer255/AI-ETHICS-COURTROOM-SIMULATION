@@ -21,7 +21,7 @@
       <Button fx:id="btnStartChat" layoutX="629.0" layoutY="860.0" mnemonicParsing="false" onAction="#onStartChat" prefHeight="50.0" prefWidth="130.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #ECF0F1; -fx-border-width: 0;" text="NEXT" translateY="-150.0" />
       
       <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="578.0" layoutY="35.0" text="Time Remaining: --:--">
+      <Label fx:id="lblTimer" layoutX="546.0" layoutY="42.0" text="Time Remaining: --:--">
          <font>
             <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
@@ -31,7 +31,7 @@
             <Font name="Arial Italic" size="16.0" />
          </font>
       </Label>
-      <Label fx:id="lblParticipantName" layoutX="314.0" layoutY="92.0" text="AI Art Expert Library">
+      <Label fx:id="lblParticipantName" layoutX="285.0" layoutY="95.0" text="AI Art Expert Library">
          <font>
             <Font name="Arial Rounded MT Bold" size="23.0" />
          </font>

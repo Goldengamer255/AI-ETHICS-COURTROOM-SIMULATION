@@ -36,10 +36,10 @@ public class RoomFirstController {
   /** Sets the current participant and updates the display. */
   public void setParticipant(String rectangleId) {
     this.currentParticipantId = rectangleId;
-    String participantName = context.getParticipant(rectangleId);
-    if (lblParticipantName != null) {
-      lblParticipantName.setText(participantName + "'s Space");
-    }
+    // String participantName = context.getParticipant(rectangleId);
+    // if (lblParticipantName != null) {
+    //   lblParticipantName.setText(participantName + "'s Space");
+    // }
   }
 
   /** Handles entering the second room. */
