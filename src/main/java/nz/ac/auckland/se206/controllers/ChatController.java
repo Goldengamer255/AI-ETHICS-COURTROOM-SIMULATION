@@ -634,9 +634,9 @@ public class ChatController {
     btnReplay.setDisable(false);
     btnReplay.setVisible(true);
 
-    ChatMessage judgeMsg =
-        new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
-    appendChatMessage(judgeMsg);
+    // ChatMessage judgeMsg =
+    //     new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
+    // appendChatMessage(judgeMsg);
     imgCourtRoom.setVisible(true);
     txtInput.setPromptText("Type your verdict here...");
     this.getContext().endGame();
