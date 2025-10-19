@@ -58,6 +58,7 @@ public class ChatController {
   @FXML private javafx.scene.shape.Rectangle rectComputer;
   @FXML private ImageView imgAnalyse;
   @FXML private javafx.scene.shape.Rectangle rectAnalyse;
+  @FXML private Button btnOpenMemoryGame;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -346,12 +347,17 @@ public class ChatController {
     }
 
     if (participantRole.equals("AI Art Expert")) {
-      // Always show AI Art Expert elements on every visit
-      imgAnalyse.setVisible(true);
-      rectAnalyse.setVisible(true);
+      // Replace previous interactable with a button that opens the memory game
+      imgAnalyse.setVisible(false);
+      rectAnalyse.setVisible(false);
 
-      // Set enabled/disabled state based on usage
-      rectAnalyse.setDisable(context.isInteractableUsed("rectAnalyse"));
+      // Configure memory game button visibility and enabled state
+      // Always show and enable the memory game button for the AI Art Expert
+      btnOpenMemoryGame.setVisible(true);
+      btnOpenMemoryGame.setDisable(false);
+    } else {
+      // ensure memory game button is hidden for other participants
+      btnOpenMemoryGame.setVisible(false);
     }
   }
 
@@ -514,6 +520,22 @@ public class ChatController {
       System.err.println("ERROR: Failed to return to room - " + e.getMessage());
       e.printStackTrace();
     }
+  }
+
+  /** Opens the memory game view from the AI Art Expert chat. */
+  @FXML
+  private void onOpenMemoryGame(ActionEvent event) throws IOException {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/room_memory_game.fxml"));
+    Parent root = loader.load();
+
+    // Create a modal stage so the chat UI remains loaded underneath
+    Stage modal = new Stage();
+    modal.initOwner(((Node) event.getSource()).getScene().getWindow());
+    modal.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+    modal.setTitle("Memory Game");
+    Scene scene = new Scene(root);
+    modal.setScene(scene);
+    modal.show();
   }
 
   /** Handles Enter key press in text field. */
