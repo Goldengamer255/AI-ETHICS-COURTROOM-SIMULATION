@@ -1,7 +1,9 @@
 package nz.ac.auckland.se206;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
@@ -24,6 +26,9 @@ public class GameStateContext {
   // Static fields first
   private static GameStateContext instance;
   private Stage currentStage;
+
+  // chat history
+  private Map<String, List<String>> conversationHistory;
 
   /** Gets the singleton instance of GameStateContext. */
   public static GameStateContext getInstance() {
@@ -62,6 +67,12 @@ public class GameStateContext {
 
     gameState = gameStartedState; // Initial state
 
+    // Shared conversation history for all participants
+    conversationHistory = new HashMap<>();
+    conversationHistory.put("AI Art System", new ArrayList<>());
+    conversationHistory.put("Museum Curator", new ArrayList<>());
+    conversationHistory.put("AI Art Expert", new ArrayList<>());
+
     // Initialize participants for art replacement trial
     rectanglesToParticipant = new HashMap<>();
     rectanglesToParticipant.put("rectAiDefendant", "AI Art System");
@@ -80,9 +91,6 @@ public class GameStateContext {
     memoryInteractableUsed.put("rectAiDefendant", false);
     memoryInteractableUsed.put("rectHumanWitness", false);
     memoryInteractableUsed.put("rectAiWitness", false);
-    memoryInteractableUsed.put("rectMilk", false);
-    memoryInteractableUsed.put("rectComputer", false);
-    memoryInteractableUsed.put("rectAnalyse", false);
 
     // Track chat states
     participantChatted = new HashMap<>();
@@ -145,6 +153,10 @@ public class GameStateContext {
   /** Gets the game over state. */
   public GameState getGameOverState() {
     return gameOverState;
+  }
+
+  public Map<String, List<String>> getConversationHistory() {
+    return conversationHistory;
   }
 
   /** Gets the flashback states for all participants. */

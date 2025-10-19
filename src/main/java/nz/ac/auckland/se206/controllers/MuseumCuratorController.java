@@ -1,8 +1,6 @@
 package nz.ac.auckland.se206.controllers;
 
 import java.io.IOException;
-import java.util.ArrayList;
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import javafx.animation.KeyFrame;
@@ -33,7 +31,8 @@ import nz.ac.auckland.se206.GameStateContext;
 public class MuseumCuratorController {
   // Static fields first
   private static GameStateContext context = null; // GameStateContext.getInstance();
-  private static Map<String, List<String>> conversationHistory = new HashMap<>();
+  private static Map<String, List<String>> conversationHistory =
+      GameStateContext.getInstance().getConversationHistory();
   // private GameTimer timer = GameTimer.getInstance();
 
   // UI elements
@@ -47,7 +46,7 @@ public class MuseumCuratorController {
 
   private ChatCompletionRequest chatCompletionRequest;
 
-  private String participantRole;
+  private String participantRole = "Museum Curator";
 
   private GameStateContext getContext() {
     if (context == null) {
@@ -59,12 +58,8 @@ public class MuseumCuratorController {
   /** Initializes the chat view. */
   @FXML
   public void initialize() throws ApiProxyException {
-    // Initialize conversation history if empty
-    if (conversationHistory.isEmpty()) {
-      conversationHistory.put("AI Art System", new ArrayList<>());
-      conversationHistory.put("Museum Curator", new ArrayList<>());
-      conversationHistory.put("AI Art Expert", new ArrayList<>());
-    }
+
+    setProfession("Museum Curator");
 
     // Update timer display every second
     Timeline timerUpdater =
@@ -120,9 +115,7 @@ public class MuseumCuratorController {
             + getConversationContext()
             + getMemoryContext();
       default:
-        return baseContext
-            + "You are a participant in this AI ethics trial. Respond with only one sentence (max"
-            + " 20 words).";
+        return baseContext + "You are a participant in this AI ethics trial.";
     }
   }
 
