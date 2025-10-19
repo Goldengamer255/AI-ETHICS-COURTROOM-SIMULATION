@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.scene.canvas.Canvas?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.AnchorPane?>
+
+<AnchorPane fx:id="root"
+            xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="nz.ac.auckland.se206.controllers.SnakeController"
+            prefWidth="800" prefHeight="600"
+            style="-fx-background-color: linear-gradient(to bottom right,#e8ecf3,#ffffff);">
+
+    <!-- Snake game area -->
+    <Canvas fx:id="canvas" width="400" height="400"
+            layoutX="40" layoutY="60"/>
+
+    <!-- Timer -->
+    <Label fx:id="lblTimer" layoutX="620" layoutY="20"
+           text="Time Remaining: 00:00"
+           style="-fx-font-size: 16px; -fx-font-weight: bold;"/>
+
+    <!-- Game instruction -->
+    <Label fx:id="lblInstruction" layoutX="500" layoutY="200"
+           text="Catch the bug!"
+           style="-fx-font-size: 20px; -fx-text-fill: #333333;"/>
+
+    <!-- Feedback -->
+    <Label fx:id="lblStatus" layoutX="130" layoutY="470"
+           prefWidth="300" textFill="green"
+           style="-fx-font-size: 24px; -fx-font-weight: bold;"
+           visible="false"/>
+
+    <!-- Start button -->
+    <Button fx:id="btnStart" layoutX="330" layoutY="500" text="START"
+            onAction="#onStartClicked"
+            style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 16px;"/>
+
+    <!-- Return button -->
+    <Button fx:id="btnReturn" layoutX="700" layoutY="540" text="RETURN"
+            onAction="#onReturnClicked"
+            style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 14px;"/>
+</AnchorPane>
