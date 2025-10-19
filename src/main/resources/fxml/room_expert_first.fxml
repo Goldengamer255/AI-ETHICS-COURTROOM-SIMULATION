@@ -6,6 +6,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <Pane fx:id="roomExpertFirst" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #2C3E50;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomFirstController">
@@ -18,53 +19,54 @@
             <Cursor fx:constant="DEFAULT" />
          </cursor>
       </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="751.0" layoutX="31.0" layoutY="25.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="739.0" />
       
             <!-- Navigation Buttons -->
-      <Button fx:id="btnEnterSecondRoom" layoutX="618.0" layoutY="844.0" mnemonicParsing="false" onAction="#onEnterSecondRoom" prefHeight="56.0" prefWidth="165.0" style="-fx-background-color: #3498DB; -fx-text-fill: white; -fx-font-family: 'Arial'; -fx-font-size: 16px; -fx-border-color: #ECF0F1; -fx-border-width: 0;" text="NEXT" translateY="-150.0">
+      <Button fx:id="btnEnterSecondRoom" layoutX="642.0" layoutY="865.0" mnemonicParsing="false" onAction="#onEnterSecondRoom" prefHeight="50.0" prefWidth="116.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #ECF0F1; -fx-border-width: 0;" text="NEXT" translateY="-150.0">
          <font>
             <Font name="System Bold" size="17.0" />
          </font>
       </Button>
       
       <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="597.0" layoutY="20.0" text="Time Remaining: --:--" textFill="#ff3f3f">
+      <Label fx:id="lblTimer" layoutX="574.0" layoutY="39.0" text="Time Remaining: --:--">
          <font>
-            <Font name="Arial" size="18.0" />
+            <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
       </Label>
-      <Label layoutX="21.0" layoutY="870.0" prefHeight="20.0" prefWidth="365.0" text="An Intellectual AI designed to preserve art" textAlignment="CENTER" textFill="#ff3f3f" translateY="-150.0">
+      <Label layoutX="52.0" layoutY="890.0" prefHeight="20.0" prefWidth="365.0" text="An Intellectual AI designed to preserve art" textAlignment="CENTER" translateY="-150.0">
          <font>
-            <Font name="Times New Roman Italic" size="18.0" />
+            <Font name="Arial Italic" size="16.0" />
          </font>
       </Label>
-      <Label fx:id="lblParticipantName" layoutX="252.0" layoutY="70.0" text="AI Art Expert Library" textFill="#ff3f3f">
+      <Label fx:id="lblParticipantName" layoutX="302.0" layoutY="109.0" text="AI Art Expert Library">
          <font>
-            <Font name="Times New Roman Bold" size="32.0" />
+            <Font name="Arial Rounded MT Bold" size="23.0" />
          </font>
       </Label>
-      <Label layoutX="137.0" layoutY="121.0" prefHeight="50.0" prefWidth="551.0" text="You are a intellectual AI art expert who specialises in AI ethical cases you rountinely" textAlignment="CENTER" textFill="#ff3f3f">
+      <Label layoutX="73.0" layoutY="147.0" prefHeight="50.0" prefWidth="655.0" text="You are a intellectual AI art expert who specialises in AI ethical cases you rountinely" textAlignment="CENTER">
          <font>
-            <Font name="Times New Roman" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="132.0" layoutY="171.0" prefHeight="50.0" prefWidth="557.0" text="Find many cases of AI's breaking ethical codes and have now gotten a lot of work and" textFill="#ff3f3f">
+      <Label layoutX="68.0" layoutY="196.0" prefHeight="50.0" prefWidth="664.0" text="Find many cases of AI's breaking ethical codes and have now gotten a lot of work and">
          <font>
-            <Font name="Times New Roman" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="132.0" layoutY="228.0" prefHeight="50.0" prefWidth="551.0" text="experience making you an expert while containing a nuanced and analytical view" textFill="#ff3f3f">
+      <Label layoutX="86.0" layoutY="243.0" prefHeight="50.0" prefWidth="632.0" text="experience making you an expert while containing a nuanced and analytical view">
          <font>
-            <Font name="Times New Roman" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="132.0" layoutY="278.0" prefHeight="50.0" prefWidth="557.0" text="You consistently have been monotoring the museums Ai Algorithym for the past week" textFill="#ff3f3f">
+      <Label layoutX="68.0" layoutY="293.0" prefHeight="50.0" prefWidth="664.0" text="You consistently have been monotoring the museums Ai Algorithym for the past week">
          <font>
-            <Font name="Times New Roman" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="132.0" layoutY="328.0" prefHeight="50.0" prefWidth="570.0" text="You did see some minor concerns but the AI managing the museum was fine at the time" textFill="#ff3f3f">
+      <Label layoutX="60.0" layoutY="343.0" prefHeight="50.0" prefWidth="680.0" text="You did see some minor concerns but the AI managing the museum was fine at the time">
          <font>
-            <Font name="Times New Roman" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
    </children>
