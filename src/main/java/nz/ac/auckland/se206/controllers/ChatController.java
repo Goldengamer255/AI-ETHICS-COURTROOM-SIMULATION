@@ -306,8 +306,8 @@ public class ChatController {
               .setN(1)
               .setTemperature(0.3)
               .setTopP(0.8)
-              .setModel(Model.GPT_4o_MINI)
-              .setMaxTokens(1000); // Very short responses - single sentence only
+              .setModel(Model.GPT_4_1_MINI)
+              .setMaxTokens(2500); // Very short responses - single sentence only
 
       runGpt(new ChatMessage("system", getSystemPrompt()));
     } catch (ApiProxyException e) {

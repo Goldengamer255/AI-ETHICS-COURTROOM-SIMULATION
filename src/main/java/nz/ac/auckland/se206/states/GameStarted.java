@@ -61,13 +61,11 @@ public class GameStarted implements GameState {
     // Check if this is the first interaction (flashback needed)
     if (context.hasFlashbackBeenShown(rectangleId) == false) {
 
-      TextToSpeech.speak("Entering flashback for " + participant);
       App.openFirstRoom(event, rectangleId);
       context.markFlashbackShown(rectangleId);
 
     } else {
       // Already chatted before - go straight to chat
-      TextToSpeech.speak("Continuing conversation with " + participant);
       String profession = getParticipantRole(rectangleId);
       App.openChat(event, profession);
     }
