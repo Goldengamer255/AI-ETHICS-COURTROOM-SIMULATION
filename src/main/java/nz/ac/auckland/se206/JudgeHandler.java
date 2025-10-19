@@ -2,17 +2,14 @@ package nz.ac.auckland.se206;
 
 import java.io.IOException;
 import javafx.scene.input.MouseEvent;
-import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class JudgeHandler {
 
   private final GameStateContext context;
-  private final ChatController chatController;
 
-  public JudgeHandler(GameStateContext context, ChatController chatController) {
+  public JudgeHandler(GameStateContext context) {
     this.context = context;
-    this.chatController = chatController;
   }
 
   public void handleJudgeClick(MouseEvent event) throws IOException {
@@ -24,7 +21,6 @@ public class JudgeHandler {
       return;
     }
 
-    App.openChat(event, "Judge");
-    chatController.showJudgeIntroMessage();
+    App.openVerdictChat(event);
   }
 }

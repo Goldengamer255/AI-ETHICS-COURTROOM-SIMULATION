@@ -62,7 +62,7 @@ public class GameTimer {
                           Stage stage = context.getStage();
                           System.out.println("DEBUG: Stage fetched from context = " + stage);
                           try {
-                            ChatLoader.loadChatRoot(stage, "Judge");
+                            App.openVerdictChat(null);
                           } catch (IOException ex) {
                             ex.printStackTrace();
                           }

@@ -12,6 +12,7 @@ import nz.ac.auckland.se206.controllers.AiArtExpertController;
 import nz.ac.auckland.se206.controllers.AiArtSystemController;
 import nz.ac.auckland.se206.controllers.MuseumCuratorController;
 import nz.ac.auckland.se206.controllers.RoomFirstController;
+import nz.ac.auckland.se206.controllers.VerdictController;
 
 /**
  * This is the entry point of the TrialAI JavaFX application. TrialAI is an interactive AI
@@ -97,7 +98,7 @@ public class App extends Application {
    *     Expert)
    * @throws IOException if the FXML file is not found
    */
-  public static void openChat(MouseEvent event, String participantRole) throws IOException {
+  public static void openChat(String participantRole, Stage stage) throws IOException {
     String fileName = "";
     switch (participantRole) {
       case "rectAiDefendant":
@@ -108,6 +109,9 @@ public class App extends Application {
         break;
       case "rectAiWitness":
         fileName = "/fxml/ai_art_expert_chat.fxml";
+        break;
+      case "Judge":
+        fileName = "/fxml/judge_chat.fxml";
         break;
       default:
         break;
@@ -128,12 +132,14 @@ public class App extends Application {
         AiArtExpertController expertController = loader.getController();
         expertController.loadChatHistory();
         break;
+      case "Judge":
+        VerdictController verdictController = loader.getController();
+        break;
       default:
         break;
     }
 
     // open the chosen chat scene
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
@@ -154,6 +160,22 @@ public class App extends Application {
     stage.show();
     root.requestFocus();
     GameStateContext.getInstance().setStage(stage);
+  }
+
+  /**
+   * opens the verdict chat directly
+   *
+   * @param event the mouse event that triggered the method
+   */
+  public static void openVerdictChat(MouseEvent event) throws IOException {
+    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/verdict.fxml"));
+    Parent root = loader.load();
+
+    // open the verdict chat scene
+    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    scene = new Scene(root);
+    stage.setScene(scene);
+    stage.show();
   }
 
   /** Restarts the application by closing and reopening the main stage. */

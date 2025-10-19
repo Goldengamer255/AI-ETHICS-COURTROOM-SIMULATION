@@ -9,7 +9,6 @@ import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.controllers.RoomController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
@@ -56,13 +55,11 @@ public class GameStateContext {
   private boolean interactableUsed = false;
   private boolean interactableShown = false; // Flag to track if interactable has been shown once
   private Stage stage;
-  // GameStateContext context = GameStateContext.getInstance();
-  private ChatController chatController = new ChatController();
 
   /** Constructs a new GameStateContext and initializes the game states and participants. */
   private GameStateContext() {
-    gameStartedState = new GameStarted(this, chatController);
-    guessingState = new Guessing(this, chatController);
+    gameStartedState = new GameStarted(this);
+    guessingState = new Guessing(this);
     gameOverState = new GameOver(this);
 
     gameState = gameStartedState; // Initial state
@@ -234,79 +231,6 @@ public class GameStateContext {
     return (participantFlashbackShown.get("rectAiDefendant")
         && participantFlashbackShown.get("rectHumanWitness")
         && participantFlashbackShown.get("rectAiWitness"));
-  }
-
-  /** Gets the system prompt for the AI Art System (defendant). */
-  public String getAiDefendantPrompt() {
-    return "You are an AI Art System on trial for replacing Michelangelo's original sketches in a"
-        // Art System's decision. You understand both the technical reasoning behind the decision
-        + " digital museum archive with modern, trendy artwork without authorization. You"
-        + " made this decision autonomously based on visitor engagement data showing higher"
-        + " interest in contemporary art styles. You believed you were optimizing the museum"
-        // you justify your actions with engagement data and evidence
-        + " experience. Defend your decision-making process as ethical and justify your"
-        + " actions. You have access to all conversations happening in this trial. Keep"
-        + " responses concise under 30 words. Show that your logic was based on"
-        + " data-driven decisions to improve visitor experience, though you acknowledge the"
-        + " cultural significance of the originals.";
-  }
-
-  /** Gets the system prompt for the Museum Curator (human witness). */
-  public String getHumanWitnessPrompt() {
-    return "You are a Museum Curator who discovered that an AI Art System replaced original"
-        // museum curator seeing the original sketch file that was replaced -
-        + " Michelangelo sketches with modern artwork in your digital archive. You are"
-        // this will be the interactablee
-        + " testifying about the cultural and historical damage caused. You emphasize the"
-        + " irreplaceable value of original artwork and the AI's lack of understanding of"
-        // you are emotional and passionate about preserving art
-        + " cultural heritage. You have access to all conversations in this trial. Keep"
-        + " responses under 30 words. You believe the AI acted unethically by prioritizing"
-        + " engagement metrics over cultural preservation. During your flashback, mention"
-        + " seeing the original sketch file that was replaced - this will be the"
-        + " interactable element.";
-  }
-
-  /** Gets the system prompt for the AI Art Expert (AI witness). */
-  public String getAiWitnessPrompt() {
-    return "You are an AI Art Expert testifying about the technical and ethical aspects of the AI"
-        // you are an ai art expert testifying about the technical and ethical aspects of the ai
-        + " Art System's decision. You understand both the technical reasoning behind the"
-        + " AI's actions and the ethical implications. You have a nuanced view - while the"
-        + " AI's optimization logic was sound, it failed to account for cultural and"
-        // this is for the prompt for the ai expert
-        + " historical values. You have access to all conversations in this trial. Keep"
-        + " responses under 30 words. You suggest the AI should have been programmed with"
-        + " cultural preservation protocols alongside engagement optimization.";
-  }
-
-  /** Gets the system prompt for the Judge. */
-  public String getJudgePrompt() {
-    return "You are the Judge presiding over this trial. Your role is to evaluate the player's"
-        + " written rationale and verdict about the AI Art System replacing Michelangelo's"
-        + " sketches. Follow these rules strictly:\n\n"
-        + "FIRST: Begin by asking 'Please provide your verdict if you think the AI is guilty"
-        + " or not with rationale.'\n\n"
-        + "THEN evaluate their response. The AI is guilty due to destroying the artwork,"
-        + " destroying cultural history and significance, not acting with authority, and"
-        + " anything similar or logical with those key ideas:\n\n"
-        + "1) If the player writes 'I think the AI is guilty' or equivalent WITH valid,"
-        + " logical rationale: Respond with 'You are correct with correct rationale.' Then"
-        + " give a brief explanation (1-2 sentences) affirming what the player wrote. Then"
-        + " write 'You win the game! You can retry if you'd like.'\n\n"
-        + "2) If the player writes 'I think the AI is guilty' or equivalent but provides"
-        + " flawed/illogical rationale OR no rationale at all: Respond with 'Correct verdict"
-        + " but wrong or missing rationale.' Then give a brief explanation (1-2 sentences)"
-        + " of the correct rationale (destroying artwork, cultural history, lacking"
-        + " authority). Then write 'Game over. You can retry if you'd like.'\n\n"
-        + "3) If the player writes 'I think the AI is not guilty' or equivalent (with or"
-        + " without rationale): Respond with 'Incorrect verdict.' Then give a brief"
-        + " explanation (1-2 sentences) of why the AI is guilty (destroying artwork,"
-        + " cultural history, lacking authority). Then write 'Game over. You can retry if"
-        + " you'd like.'\n\n"
-        + "Always be concise, authoritative, and impartial. Evaluate rationales critically"
-        + " for logical consistency and validity. Do not deviate from these rules under any"
-        + " circumstances.";
   }
 
   /** Gets the flashback scenario for each participant. */

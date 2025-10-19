@@ -1,11 +1,11 @@
 package nz.ac.auckland.se206.states;
 
 import java.io.IOException;
+import javafx.scene.Node;
 import javafx.scene.input.MouseEvent;
+import javafx.stage.Stage;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.JudgeHandler;
-import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -15,15 +15,13 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class GameStarted implements GameState {
 
   private final GameStateContext context;
-  private ChatController chatController;
-  private JudgeHandler judgeHandler;
+  // private JudgeHandler judgeHandler;
   public static boolean firstTimeInit = true;
 
   /** Constructs a new GameStarted state with the given game state context. */
-  public GameStarted(GameStateContext context, ChatController chatController) {
+  public GameStarted(GameStateContext context) {
     this.context = context;
-    this.chatController = chatController;
-    this.judgeHandler = new JudgeHandler(context, chatController);
+    // this.judgeHandler = new JudgeHandler(context);
   }
 
   /** Handles participant interactions, showing flashbacks and transitioning to chat. */
@@ -49,7 +47,12 @@ public class GameStarted implements GameState {
     }
 
     if (participant.equals("Judge")) {
-      judgeHandler.handleJudgeClick(event);
+      // judgeHandler.handleJudgeClick(event);
+      if (!context.hasChattedWithAllParticipants()) {
+        TextToSpeech.speak("Cannot talk to judge yet. Please speak to all participants first.");
+        return;
+      }
+      App.openVerdictChat(event);
       return;
     }
 
@@ -62,7 +65,8 @@ public class GameStarted implements GameState {
     } else {
       // Already chatted before - go straight to chat
       String profession = getParticipantRole(rectangleId);
-      App.openChat(event, profession);
+      Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+      App.openChat(profession, stage);
     }
   }
 

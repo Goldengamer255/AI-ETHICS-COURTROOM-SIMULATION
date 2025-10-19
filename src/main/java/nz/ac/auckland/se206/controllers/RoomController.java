@@ -92,8 +92,21 @@ public class RoomController {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
     String rectangleId = clickedRectangle.getId();
 
-    App.openChat(event, rectangleId);
+    App.openFirstRoom(event, rectangleId);
 
     // context.handleRectangleClick(event, rectangleId);
+  }
+
+  @FXML
+  private void onVerdictClicked(MouseEvent event) throws IOException {
+    if (context.isGameEnded() && !context.isGameOver()) {
+      // During verdict phase, don't allow new interactions
+      return;
+    }
+    if (!context.hasChattedWithAllParticipants()) {
+      TextToSpeech.speak("Cannot talk to judge yet. Please speak to all participants first.");
+      return;
+    }
+    App.openVerdictChat(event);
   }
 }

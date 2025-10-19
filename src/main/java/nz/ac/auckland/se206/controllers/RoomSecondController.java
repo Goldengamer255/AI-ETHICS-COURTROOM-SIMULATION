@@ -52,18 +52,8 @@ public class RoomSecondController {
   /** Handles starting the chat/interrogation. */
   @FXML
   private void onStartChat(ActionEvent event) throws IOException {
-    // Load chat scene
-    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
-    Parent root = loader.load();
-
-    // Pass participant info to chat controller
-    ChatController controller = loader.getController();
-    controller.setParticipant(currentParticipantId);
-
-    Scene scene = new Scene(root);
     Stage stage = (Stage) btnStartChat.getScene().getWindow();
-    stage.setScene(scene);
-    stage.show();
+    App.openChat(currentParticipantId, stage);
   }
 
   /** Handles going back to first room. */

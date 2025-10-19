@@ -5,7 +5,6 @@ import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.JudgeHandler;
-import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -18,9 +17,9 @@ public class Guessing implements GameState {
   private JudgeHandler judgeHandler;
 
   /** Constructs a new Guessing state with the given game state context. */
-  public Guessing(GameStateContext context, ChatController chatController) {
+  public Guessing(GameStateContext context) {
     this.context = context;
-    this.judgeHandler = new JudgeHandler(context, chatController);
+    this.judgeHandler = new JudgeHandler(context);
   }
 
   /**
