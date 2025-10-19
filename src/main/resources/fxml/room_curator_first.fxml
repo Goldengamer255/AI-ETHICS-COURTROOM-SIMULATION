@@ -74,7 +74,7 @@
             </Label>
             
             <!-- Timer Display -->
-            <Label fx:id="lblTimer" layoutX="541.0" layoutY="29.0" prefHeight="22.0" prefWidth="188.0" text="Time Remaining: --:--">
+            <Label fx:id="lblTimer" layoutX="521.0" layoutY="29.0" prefHeight="22.0" prefWidth="208.0" text="Time Remaining: --:--">
                <font>
                   <Font name="Arial Rounded MT Bold" size="18.0" />
                </font>
