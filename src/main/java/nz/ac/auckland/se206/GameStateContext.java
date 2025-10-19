@@ -375,11 +375,6 @@ public class GameStateContext {
     gameState.handleRectangleClick(event, rectangleId);
   }
 
-  /** Handles guess/verdict button clicks. */
-  public void handleGuessClick() throws IOException {
-    gameState.handleGuessClick();
-  }
-
   /** Handles reset button clicks. */
   public void handleResetClick() throws IOException {
     // Reset all game states and data

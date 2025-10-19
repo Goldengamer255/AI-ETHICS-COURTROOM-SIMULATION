@@ -8,7 +8,9 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import nz.ac.auckland.se206.controllers.ChatController;
+import nz.ac.auckland.se206.controllers.AiArtExpertController;
+import nz.ac.auckland.se206.controllers.AiArtSystemController;
+import nz.ac.auckland.se206.controllers.MuseumCuratorController;
 import nz.ac.auckland.se206.controllers.RoomFirstController;
 
 /**
@@ -96,25 +98,45 @@ public class App extends Application {
    * @throws IOException if the FXML file is not found
    */
   public static void openChat(MouseEvent event, String participantRole) throws IOException {
-    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
+    String fileName = "";
+    switch (participantRole) {
+      case "rectAiDefendant":
+        fileName = "/fxml/ai_art_system_chat.fxml";
+        break;
+      case "rectHumanWitness":
+        fileName = "/fxml/museum_curator_chat.fxml";
+        break;
+      case "rectAiWitness":
+        fileName = "/fxml/ai_art_expert_chat.fxml";
+        break;
+      default:
+        break;
+    }
+    FXMLLoader loader = new FXMLLoader(App.class.getResource(fileName));
     Parent root = loader.load();
 
-    ChatController chatController = loader.getController();
-    chatController.setProfession(participantRole);
+    switch (participantRole) {
+      case "rectAiDefendant":
+        AiArtSystemController systemController = loader.getController();
+        // systemController.loadChatHistory();
+        break;
+      case "rectHumanWitness":
+        MuseumCuratorController curatorController = loader.getController();
+        curatorController.loadChatHistory();
+        break;
+      case "rectAiWitness":
+        AiArtExpertController expertController = loader.getController();
+        // expertController.loadChatHistory();
+        break;
+      default:
+        break;
+    }
 
+    // open the chosen chat scene
     Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
-
-    // show message from judge if role is judge
-    if (participantRole.equals("Judge")) {
-      System.out.println("DEBUG - Now make your verdict, and type your rationale");
-      chatController.showJudgeIntroMessage();
-    } else {
-      // load chat history
-      chatController.loadChatHistory(participantRole);
-    }
   }
 
   /**
