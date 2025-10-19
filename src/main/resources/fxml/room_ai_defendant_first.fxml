@@ -5,6 +5,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.Pane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <Pane fx:id="roomAiDefendantFirst" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #1A1A1A;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomFirstController">
@@ -16,54 +17,55 @@
             <Image url="@../images/Gemini_Generated_Image_leh58dleh58dleh5.png" />
          </image>
       </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="751.0" layoutX="31.0" layoutY="25.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="739.0" />
       
             <!-- Navigation Buttons -->
-      <Button fx:id="btnEnterSecondRoom" layoutX="624.0" layoutY="842.0" mnemonicParsing="false" onAction="#onEnterSecondRoom" prefHeight="58.0" prefWidth="156.0" style="-fx-background-color: #FF0000; -fx-text-fill: white; -fx-font-family: 'Courier New'; -fx-font-size: 16px; -fx-border-color: #00FF41; -fx-border-width: 0;" text="NEXT" translateY="-150.0">
+      <Button fx:id="btnEnterSecondRoom" layoutX="624.0" layoutY="859.0" mnemonicParsing="false" onAction="#onEnterSecondRoom" prefHeight="51.0" prefWidth="132.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #000000; -fx-border-width: 0;" text="NEXT" textFill="WHITE" translateY="-150.0">
          <font>
-            <Font name="System Bold" size="36.0" />
+            <Font name="System Bold" size="15.0" />
          </font>
       </Button>
       
       <!-- Title -->
-      <Label fx:id="lblParticipantName" layoutX="173.0" layoutY="68.0" text="AI Art System's Server Room" textFill="#00FF41">
+      <Label fx:id="lblParticipantName" layoutX="240.0" layoutY="99.0" text="AI Art System's Server Room">
          <font>
-            <Font name="Courier New Bold" size="28.0" />
+            <Font name="Arial Rounded MT Bold" size="23.0" />
          </font>
       </Label>
       
       <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="550.0" layoutY="14.0" text="Time Remaining: --:--" textFill="#00FF41">
+      <Label fx:id="lblTimer" layoutX="570.0" layoutY="40.0" prefHeight="22.0" prefWidth="200.0" text="Time Remaining: --:--">
          <font>
-            <Font name="Courier New" size="18.0" />
+            <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
       </Label>
       
       <!-- Digital Interface Elements -->
-      <Label layoutX="218.0" layoutY="160.0" text="&gt;&gt;&gt; ACCESSING AI ART SYSTEM WORKSPACE" textAlignment="CENTER" textFill="#00FF41">
+      <Label layoutX="217.0" layoutY="184.0" text="&gt;&gt;&gt; ACCESSING AI ART SYSTEM WORKSPACE" textAlignment="CENTER">
          <font>
-            <Font name="Courier New" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
       
-      <Label layoutX="186.0" layoutY="109.0" text="STATUS: ONLINE | PROCESS: ACTIVE | MODE: DEFENSIVE" textAlignment="CENTER" textFill="#FFFF00">
+      <Label layoutX="171.0" layoutY="141.0" text="STATUS: ONLINE | PROCESS: ACTIVE | MODE: DEFENSIVE" textAlignment="CENTER">
          <font>
-            <Font name="Courier New" size="14.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
       
-      <Label layoutX="165.0" layoutY="201.0" text="You have been introduced to maintain historic art" textAlignment="CENTER" textFill="#00FF41">
+      <Label layoutX="209.0" layoutY="226.0" text="You have been introduced to maintain historic art" textAlignment="CENTER">
          <font>
-            <Font name="Courier New" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="136.0" layoutY="230.0" text="You identify historical art does not provide engagement" textAlignment="CENTER" textFill="#00FF41">
+      <Label layoutX="185.0" layoutY="263.0" text="You identify historical art does not provide engagement" textAlignment="CENTER">
          <font>
-            <Font name="Courier New" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
-      <Label layoutX="223.0" layoutY="263.0" text="must replace art to boost engagement" textAlignment="CENTER" textFill="#00FF41">
+      <Label layoutX="251.0" layoutY="298.0" text="must replace art to boost engagement" textAlignment="CENTER">
          <font>
-            <Font name="Courier New" size="16.0" />
+            <Font name="Arial Rounded MT Bold" size="16.0" />
          </font>
       </Label>
    </children>
