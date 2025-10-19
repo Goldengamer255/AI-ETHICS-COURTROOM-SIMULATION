@@ -3,7 +3,10 @@ package nz.ac.auckland.se206;
 import java.io.IOException;
 import java.util.HashMap;
 import java.util.Map;
+import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.controllers.RoomController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
@@ -20,6 +23,7 @@ public class GameStateContext {
 
   // Static fields first
   private static GameStateContext instance;
+  private Stage currentStage;
 
   /** Gets the singleton instance of GameStateContext. */
   public static GameStateContext getInstance() {
@@ -28,6 +32,8 @@ public class GameStateContext {
     }
     return instance;
   }
+
+  @FXML private Pane room;
 
   // Instance fields after getInstance
   private final Map<String, String> rectanglesToParticipant;
@@ -44,6 +50,7 @@ public class GameStateContext {
   private boolean aiDefendantIsGuilty = true; // Pre-determined for this scenario
   private boolean interactableUsed = false;
   private boolean interactableShown = false; // Flag to track if interactable has been shown once
+  private Stage stage;
   // GameStateContext context = GameStateContext.getInstance();
   private ChatController chatController = new ChatController();
 
@@ -143,6 +150,14 @@ public class GameStateContext {
   /** Gets the flashback states for all participants. */
   public Map<String, Boolean> getFlashbackStates() {
     return participantFlashbackShown;
+  }
+
+  public void setStage(Stage stage) {
+    this.stage = stage;
+  }
+
+  public Stage getStage() {
+    return stage;
   }
 
   /** Gets the remaining time in seconds. */
@@ -384,7 +399,7 @@ public class GameStateContext {
     memoryInteractableUsed.replaceAll((k, v) -> false);
     participantChatted.replaceAll((k, v) -> false);
     GameTimer.getInstance().stopTimer();
-    GameTimer.getInstance().startTimer(300);
+    GameTimer.getInstance().startTimer(300); // Restart 5-minute timer
 
     instance = null; // Reset the singleton instance to start a new game
     App.restartApp();
