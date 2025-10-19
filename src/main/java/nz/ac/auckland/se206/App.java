@@ -98,9 +98,9 @@ public class App extends Application {
    *     Expert)
    * @throws IOException if the FXML file is not found
    */
-  public static void openChat(String participantRole, Stage stage) throws IOException {
+  public static void openChat(String rectangleId, Stage stage) throws IOException {
     String fileName = "";
-    switch (participantRole) {
+    switch (rectangleId) {
       case "rectAiDefendant":
         fileName = "/fxml/ai_art_system_chat.fxml";
         break;
@@ -119,7 +119,7 @@ public class App extends Application {
     FXMLLoader loader = new FXMLLoader(App.class.getResource(fileName));
     Parent root = loader.load();
 
-    switch (participantRole) {
+    switch (rectangleId) {
       case "rectAiDefendant":
         AiArtSystemController systemController = loader.getController();
         systemController.loadChatHistory();
@@ -131,9 +131,6 @@ public class App extends Application {
       case "rectAiWitness":
         AiArtExpertController expertController = loader.getController();
         expertController.loadChatHistory();
-        break;
-      case "Judge":
-        VerdictController verdictController = loader.getController();
         break;
       default:
         break;
@@ -167,12 +164,14 @@ public class App extends Application {
    *
    * @param event the mouse event that triggered the method
    */
-  public static void openVerdictChat(MouseEvent event) throws IOException {
+  public static void openVerdictChat() throws IOException {
     FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/verdict.fxml"));
     Parent root = loader.load();
 
+    VerdictController verdictController = loader.getController();
+
     // open the verdict chat scene
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    Stage stage = (Stage) GameStateContext.getInstance().getStage();
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();

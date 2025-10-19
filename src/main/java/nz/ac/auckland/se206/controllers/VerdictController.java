@@ -51,7 +51,6 @@ public class VerdictController {
 
     setProfession("Judge");
     showJudgeIntroMessage();
-    GameStateContext.getInstance().getTimer().startVerdictTimer(60);
 
     // Update timer display every second
     Timeline timerUpdater =
@@ -134,6 +133,7 @@ public class VerdictController {
 
   /** Sets the participant role for the chat context. */
   public void setProfession(String participantRole) {
+    this.participantRole = participantRole;
 
     // Initialize the chat completion request for ALL participants
     try {
@@ -143,9 +143,8 @@ public class VerdictController {
               .setN(1)
               .setTemperature(0.3)
               .setTopP(0.8)
-              .setModel(Model.GPT_4o_MINI)
-              .setMaxTokens(1000); // Very short responses - single sentence only
-
+              .setModel(Model.GPT_4_1_MINI)
+              .setMaxTokens(2500); // Very short responses - single sentence only
       runGpt(new ChatMessage("system", getSystemPrompt()));
     } catch (ApiProxyException e) {
       e.printStackTrace();
@@ -228,22 +227,12 @@ public class VerdictController {
     if (message.isEmpty()) {
       return;
     }
-
-    // if judge, run gpt with judge prompt only
-    if (participantRole.equals("Judge")) {
-      txtInput.clear();
-      ChatMessage msg = new ChatMessage("user", message);
-      appendChatMessage(msg);
-      runGpt(msg);
-      this.getContext().endVerdict(true);
-      return;
-    }
-
     txtInput.clear();
     ChatMessage msg = new ChatMessage("user", message);
     appendChatMessage(msg);
 
     runGpt(msg);
+    this.getContext().endVerdict(true);
   }
 
   /** Handles Enter key press in text field. */
@@ -256,7 +245,6 @@ public class VerdictController {
     ChatMessage judgeMsg =
         new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
     appendChatMessage(judgeMsg);
-    this.getContext().endGame();
   }
 
   /** Handles reset button click. */

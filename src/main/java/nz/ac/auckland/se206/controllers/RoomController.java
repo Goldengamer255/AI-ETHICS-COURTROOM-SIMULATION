@@ -3,7 +3,9 @@ package nz.ac.auckland.se206.controllers;
 import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
@@ -33,7 +35,7 @@ public class RoomController {
   @FXML private Rectangle rectAiDefendant;
   @FXML private Rectangle rectHumanWitness;
   @FXML private Rectangle rectAiWitness;
-  @FXML private Rectangle rectInteractable;
+  @FXML private Button btnVerdict;
   @FXML private Label lblTimer;
   @FXML private Label lblScenario;
   @FXML private Pane room;
@@ -51,7 +53,7 @@ public class RoomController {
                 if (newScene != null) {
                   Stage stage = (Stage) newScene.getWindow();
                   GameStateContext.getInstance().setStage(stage);
-                  GameStateContext.getInstance().getTimer().startTimer(300);
+                  GameStateContext.getInstance().getTimer().startTimer(60);
                 }
               });
     }
@@ -92,21 +94,32 @@ public class RoomController {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
     String rectangleId = clickedRectangle.getId();
 
-    App.openFirstRoom(event, rectangleId);
-
-    // context.handleRectangleClick(event, rectangleId);
+    if (context.hasFlashbackBeenShown(rectangleId) == false) {
+      App.openFirstRoom(event, rectangleId);
+    } else {
+      // Already chatted before - go straight to chat
+      Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+      App.openChat(rectangleId, stage);
+    }
   }
 
   @FXML
-  private void onVerdictClicked(MouseEvent event) throws IOException {
-    if (context.isGameEnded() && !context.isGameOver()) {
-      // During verdict phase, don't allow new interactions
-      return;
+  private void onVerdictClicked(ActionEvent event) throws IOException {
+    if (context.isGameEnded()) {
+      return; // Already in verdict phase
     }
+
     if (!context.hasChattedWithAllParticipants()) {
-      TextToSpeech.speak("Cannot talk to judge yet. Please speak to all participants first.");
+      TextToSpeech.speak("Cannot make verdict yet. Please speak to all participants first.");
       return;
+    } else {
+      context.setState(context.getGuessingState());
+      context.endInvestigation(); // Notify context that investigation has ended
+      try {
+        App.openVerdictChat();
+      } catch (IOException ex) {
+        ex.printStackTrace();
+      }
     }
-    App.openVerdictChat(event);
   }
 }

@@ -52,7 +52,6 @@ public class GameStarted implements GameState {
         TextToSpeech.speak("Cannot talk to judge yet. Please speak to all participants first.");
         return;
       }
-      App.openVerdictChat(event);
       return;
     }
 
@@ -83,23 +82,6 @@ public class GameStarted implements GameState {
         return "Judge"; // judge case
       default:
         return "Unknown"; // fallback case
-    }
-  }
-
-  /** Handles button clicks during the investigation phase. */
-  @Override
-  public void handleGuessClick() throws IOException {
-    if (context.isGameEnded()) {
-      TextToSpeech.speak(
-          "Time up Make verdict"); // ORIGINAL TTS: "Time is up! Make your final verdict: Guilty or
-      // Not Guilty?"
-      context.setState(context.getGuessingState());
-    } else {
-      int timeRemaining = context.getTimeRemaining();
-      int minutes = timeRemaining / 60;
-      int seconds = timeRemaining % 60;
-      TextToSpeech.speak(
-          String.format("You have %d minutes and %d seconds remaining. ", minutes, seconds));
     }
   }
 

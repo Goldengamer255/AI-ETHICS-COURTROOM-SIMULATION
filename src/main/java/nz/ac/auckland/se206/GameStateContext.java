@@ -107,29 +107,16 @@ public class GameStateContext {
     return timer;
   }
 
-  /** Ends the game when timer runs out. */
-  public void endGame() {
+  /** Ends the investigation when timer runs out. */
+  public void endInvestigation() {
     getTimer().startVerdictTimer(60);
-    // checks if player has chatted with all participants
-    if (participantChatted.get("AI Art System")
-        && participantChatted.get("Museum Curator")
-        && participantChatted.get("AI Art Expert")) {
-      TextToSpeech.speak("You have 60 seconds to make your verdict!");
-    } else {
-      getTimer().stopTimer();
-      TextToSpeech.speak("You have not spoken with all participants. Game over.");
-      setState(gameOverState);
-    }
+    TextToSpeech.speak("You have 60 seconds to make your verdict!");
   }
 
   /** Ends the verdict timer when time runs out. */
   public void endVerdict(boolean verdictMade) {
-    if (verdictMade) {
-      TextToSpeech.speak("The trial has concluded with your verdict.");
-    } else {
-      TextToSpeech.speak("Time is up! You did not make a verdict in time.");
-    }
     getTimer().stopTimer();
+    TextToSpeech.speak("The trial has concluded.");
   }
 
   /** Sets the current state of the game. */
