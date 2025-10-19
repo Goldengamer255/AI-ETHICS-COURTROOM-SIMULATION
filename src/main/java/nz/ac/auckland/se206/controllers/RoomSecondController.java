@@ -37,8 +37,8 @@ public class RoomSecondController {
   /** Sets the current participant and updates the display. */
   public void setParticipant(String rectangleId) {
     this.currentParticipantId = rectangleId;
-    String participantName = context.getParticipant(rectangleId);
-    lblParticipantName.setText(participantName + "'s Inner Room");
+    // String participantName = context.getParticipant(rectangleId);
+    // lblParticipantName.setText(participantName + "'s Inner Room");
 
     // Show interactable if available (for Museum Curator) and if button exists
     if (context.shouldShowInteractable()

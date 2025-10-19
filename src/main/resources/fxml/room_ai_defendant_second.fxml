@@ -18,14 +18,14 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="751.0" layoutX="34.0" layoutY="28.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="739.0" />
       
                         <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="579.0" layoutY="40.0" text="Time Remaining: --:--">
+      <Label fx:id="lblTimer" layoutX="554.0" layoutY="46.0" text="Time Remaining: --:--">
          <font>
             <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
       </Label>
       
                               <!-- Title -->
-      <Label fx:id="lblParticipantName" layoutX="223.0" layoutY="89.0" text="AI CORE PROCESSING CENTER">
+      <Label fx:id="lblParticipantName" layoutX="231.0" layoutY="97.0" text="AI CORE PROCESSING CENTER">
          <font>
             <Font name="Arial Rounded MT Bold" size="23.0" />
          </font>

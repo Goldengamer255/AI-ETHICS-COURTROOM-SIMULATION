@@ -27,14 +27,14 @@
       </Button>
       
       <!-- Title -->
-      <Label fx:id="lblParticipantName" layoutX="240.0" layoutY="99.0" text="AI Art System's Server Room">
+      <Label fx:id="lblParticipantName" layoutX="330.0" layoutY="99.0" text="AI Art System">
          <font>
             <Font name="Arial Rounded MT Bold" size="23.0" />
          </font>
       </Label>
       
       <!-- Timer Display -->
-      <Label fx:id="lblTimer" layoutX="570.0" layoutY="40.0" prefHeight="22.0" prefWidth="200.0" text="Time Remaining: --:--">
+      <Label fx:id="lblTimer" layoutX="530.0" layoutY="45.0" prefHeight="22.0" prefWidth="200.0" text="Time Remaining: --:--">
          <font>
             <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
