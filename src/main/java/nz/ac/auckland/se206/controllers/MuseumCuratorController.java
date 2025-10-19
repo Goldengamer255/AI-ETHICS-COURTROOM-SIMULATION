@@ -29,7 +29,6 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class MuseumCuratorController {
   // Static fields first
@@ -45,8 +44,6 @@ public class MuseumCuratorController {
   @FXML private Button btnReturn;
   @FXML private Label lblTimer;
   // Interactable elements
-  @FXML private Button btnInteract;
-  @FXML private ImageView imgSketchFile;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -106,6 +103,7 @@ public class MuseumCuratorController {
 
   /** Generates the system prompt based on the participant role. */
   private String getSystemPrompt() {
+    GameStateContext context = RoomController.getContext();
     String baseContext =
         "COURTROOM TRIAL SETTING: You are in a courtroom where everyone can hear all conversations."
             + " An AI Art System is on trial for autonomously replacing original Michelangelo"
@@ -162,12 +160,6 @@ public class MuseumCuratorController {
 
     GameStateContext gameContext = RoomController.getContext();
 
-    // Add Museum Curator memories if revealed
-    if (gameContext.isInteractableUsed("rectHumanWitness")) {
-      memoryContext.append(
-          "Museum Curator Memory: Original Michelangelo sketch backup file exists on computer. ");
-    }
-
     return memoryContext.toString();
   }
 
@@ -209,21 +201,6 @@ public class MuseumCuratorController {
       runGpt(new ChatMessage("system", getSystemPrompt()));
     } catch (ApiProxyException e) {
       e.printStackTrace();
-    }
-
-    // Show Museum Curator elements every time (unless used)
-    GameStateContext context = RoomController.getContext();
-    if (participantRole.equals("Museum Curator")) {
-      // Check if the interactable has been used (clicked)
-      if (context.canUseInteractable()) {
-        // Elements haven't been used yet - show them every visit
-        imgSketchFile.setVisible(true);
-        btnInteract.setVisible(true);
-      } else {
-        // Elements have been used - keep them hidden
-        imgSketchFile.setVisible(false);
-        btnInteract.setVisible(false);
-      }
     }
   }
 
@@ -355,22 +332,5 @@ public class MuseumCuratorController {
   @FXML
   private void onEnterPressed(ActionEvent event) throws ApiProxyException, IOException {
     onSendMessage(event);
-  }
-
-  /** Handles interaction with the original sketch file. */
-  @FXML
-  private void onInteract(ActionEvent event) {
-    GameStateContext context = RoomController.getContext();
-    // Mark as used when button is clicked (for game logic)
-    this.getContext().markInteractableUsed("rectHumanWitness");
-    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
-    this.getContext().handleInteractableElement();
-    // Hide the elements
-    btnInteract.setVisible(false);
-    imgSketchFile.setVisible(false);
-    // Play audio feedback only when button is clicked
-    TextToSpeech.speak(
-        "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
-    // showing historical art!"
   }
 }

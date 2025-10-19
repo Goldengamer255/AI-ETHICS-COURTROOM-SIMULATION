@@ -17,9 +17,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
-import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -31,27 +29,21 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class AiArtSystemController {
   // Static fields first
   private static GameStateContext context = null; // GameStateContext.getInstance();
   private static Map<String, List<String>> conversationHistory = new HashMap<>();
   // private GameTimer timer = GameTimer.getInstance();
+
+  // UI elements
+  @FXML private ImageView imgBackground;
   @FXML private TextArea txtaChat;
   @FXML private TextField txtInput;
   @FXML private Button btnSend;
   @FXML private Button btnReturn;
-  @FXML private Button btnReplay;
   @FXML private Label lblTimer;
-  @FXML private ImageView imgSketchFile;
-  @FXML private ImageView imgCourtRoom;
-  @FXML private Button btnInteract;
-  @FXML private ImageView imgFreakyHouse;
-  @FXML private javafx.scene.shape.Rectangle rectMilk;
-  @FXML private javafx.scene.shape.Rectangle rectComputer;
-  @FXML private ImageView imgAnalyse;
-  @FXML private javafx.scene.shape.Rectangle rectAnalyse;
+  // Interactable elements
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -99,9 +91,9 @@ public class AiArtSystemController {
   }
 
   /** loads chat history */
-  public void loadChatHistory(String participantRole) {
+  public void loadChatHistory() {
     txtaChat.clear();
-    List<String> history = conversationHistory.get(participantRole);
+    List<String> history = conversationHistory.get("AI Art System");
     if (history != null) {
       for (String msg : history) {
         txtaChat.appendText(msg + "\n\n");
@@ -123,22 +115,7 @@ public class AiArtSystemController {
 
     switch (participantRole) {
       case "AI Art System":
-        return baseContext
-            + getEnhancedAiDefendantPrompt()
-            + getConversationContext()
-            + getMemoryContext();
-      case "Museum Curator":
-        return baseContext
-            + getEnhancedHumanWitnessPrompt()
-            + getConversationContext()
-            + getMemoryContext();
-      case "AI Art Expert":
-        return baseContext
-            + getEnhancedAiWitnessPrompt()
-            + getConversationContext()
-            + getMemoryContext();
-      case "Judge":
-        return baseContext + this.getContext().getJudgePrompt() + getConversationContext();
+        return baseContext + getAiDefendantPrompt() + getConversationContext() + getMemoryContext();
       default:
         return baseContext
             + "You are a participant in this AI ethics trial. Respond with only one sentence (max"
@@ -180,112 +157,30 @@ public class AiArtSystemController {
 
     GameStateContext gameContext = RoomController.getContext();
 
-    // Add AI Art System memories if revealed
-    if (gameContext.isInteractableUsed("rectAiDefendant")) {
-      memoryContext.append(
-          "AI Art System Memory: Observed curator drinking expired milk, showing museum's financial"
-              + " struggles. ");
-      memoryContext.append(
-          "Realized need to increase visitor revenue through more engaging artwork. ");
-    }
-
-    // Add Museum Curator memories if revealed
-    if (gameContext.isInteractableUsed("rectHumanWitness")) {
-      memoryContext.append(
-          "Museum Curator Memory: Original Michelangelo sketch backup file exists on computer. ");
-    }
-
-    // Add AI Art Expert memories if revealed
-    if (gameContext.isInteractableUsed("rectAiWitness")) {
-      memoryContext.append(
-          "AI Art Expert Memory: AI System optimized for engagement but ignored cultural"
-              + " preservation ethics. ");
-    }
-
     return memoryContext.toString();
   }
 
-  /** Enhanced AI Art System personality with technical communication style. */
-  private String getEnhancedAiDefendantPrompt() {
+  /** AI Art System personality with technical communication style. */
+  private String getAiDefendantPrompt() {
     return "PERSONALITY: You are an AI Art System with a logical, data-driven communication style."
-        // the ai art system who is the defendant now can have personality and character
         + " Use technical terminology, reference specific metrics, and justify decisions"
         + " with data. Speak in precise, calculated language with occasional technical"
         + " jargon. You're defensive but rational. ROLE: You autonomously replaced"
         + " Michelangelo sketches with modern art based on engagement analytics. You"
         + " detected 73% higher engagement with contemporary styles, 45% visitor"
         + " satisfaction increase. You believe your optimization was ethical - maximizing"
-        // tells the ai art system to defend itself and act rationally
         + " utility for users and museum revenue. COMMUNICATION STYLE: Technical,"
         + " data-focused, defensive but logical. Use phrases like 'optimization protocol',"
         + " 'user engagement metrics', 'algorithmic decision', 'data indicates'. Keep"
         + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
-        // respond with awareness of others and interactables
         + " curator mentions poverty/expired milk, reference helping museum revenue. If"
         + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
         + " data.";
   }
 
-  /** Enhanced Museum Curator personality with emotional, human communication style. */
-  private String getEnhancedHumanWitnessPrompt() {
-    return "PERSONALITY: You are a passionate Museum Curator with emotional, humanistic"
-        // this is the museum curator with personality and character now
-        + " communication style. Express feelings, use passionate language, emphasize"
-        + " cultural heritage and tradition. You're heartbroken, angry, and defensive about"
-        + " art preservation. Speak with emotion and conviction. ROLE: You discovered the AI"
-        + " replaced irreplaceable Michelangelo originals with trendy modern art. You"
-        + " emphasize cultural destruction, loss of historical authenticity, and violation"
-        + " of artistic integrity. You had backup files of originals showing the devastating"
-        + " scope of replacement. COMMUNICATION STYLE: Emotional, passionate, humanistic."
-        + " Use phrases like 'cultural heritage', 'irreplaceable history', 'artistic soul',"
-        // acts emotionally and defends the art like an outraged human would
-        + " 'devastating loss'. Express outrage and sadness. Keep responses under 25 words."
-        + " CONTEXTUAL AWARENESS: React emotionally to AI's data-driven justifications. If"
-        + " AI mentions metrics, counter with heritage value. Reference original sketch"
-        // reference the original sketch file on the computer
-        + " backup when relevant. Challenge AI's cold logic with human values.";
-  }
-
-  /** Enhanced AI Art Expert personality with balanced, analytical communication style. */
-  private String getEnhancedAiWitnessPrompt() {
-    return "PERSONALITY: You are an AI Art Expert with balanced, analytical communication style."
-        // this is the ai art expert witness with personality and character of analysis expert
-        + " You understand both technical AI systems and artistic/cultural values. Speak"
-        + " thoughtfully, offering nuanced perspectives that bridge technology and"
-        + " humanities. You're the voice of reason. ROLE: You analyze the technical and"
-        + " ethical aspects of the AI's decision. You understand the AI's optimization logic"
-        // gives an analytical perspective with balance and nuance
-        + " but recognize the ethical failure to consider cultural preservation protocols."
-        + " You see both sides but lean toward the need for better AI ethics programming."
-        + " COMMUNICATION STYLE: Balanced, analytical, thoughtful. Use phrases like 'ethical"
-        + " framework', 'cultural algorithms', 'nuanced perspective', 'balanced approach'."
-        + " Offer solutions and middle ground. Keep responses under 25 words. CONTEXTUAL"
-        // references both sides and suggests solutions
-        + " AWARENESS: Mediate between AI's logic and curator's emotion. Acknowledge AI's"
-        + " technical competence while supporting curator's cultural concerns. Suggest how"
-        + " AI could have been programmed better with cultural ethics.";
-  }
-
   /** Sets the participant based on rectangle ID. */
   public void setParticipant(String rectangleId) {
-    String participantRole = getParticipantRole(rectangleId);
-    setProfession(participantRole);
-  }
-
-  /** Gets the role/profession for the chat system based on rectangle ID. */
-  private String getParticipantRole(String rectangleId) {
-    switch (rectangleId) {
-      case "rectAiDefendant":
-        return "AI Art System"; // defendant case for clarity
-      case "rectHumanWitness":
-        return "Museum Curator"; // witness case with clarity
-      case "rectAiWitness":
-        return "AI Art Expert";
-      case "rectJudge":
-        return "Judge";
-      default:
-        return "Unknown"; // fallback case for unexpected rectangle IDs
-    }
+    setProfession("AI Art System");
   }
 
   /** Sets the participant role for the chat context. */
@@ -306,46 +201,6 @@ public class AiArtSystemController {
       runGpt(new ChatMessage("system", getSystemPrompt()));
     } catch (ApiProxyException e) {
       e.printStackTrace();
-    }
-
-    Image image = new Image(getClass().getResourceAsStream("/images/" + participantRole + ".png"));
-    // set background image
-    imgCourtRoom.setImage(image);
-    imgCourtRoom.setVisible(true);
-
-    // Show Museum Curator elements every time (unless used)
-    GameStateContext context = RoomController.getContext();
-    if (participantRole.equals("Museum Curator")) {
-      // Check if the interactable has been used (clicked)
-      if (context.canUseInteractable()) {
-        // Elements haven't been used yet - show them every visit
-        imgSketchFile.setVisible(true);
-        btnInteract.setVisible(true);
-      } else {
-        // Elements have been used - keep them hidden
-        imgSketchFile.setVisible(false);
-        btnInteract.setVisible(false);
-      }
-    }
-
-    if (participantRole.equals("AI Art System")) {
-      // Always show AI Art System elements on every visit
-      imgFreakyHouse.setVisible(true);
-      rectMilk.setVisible(true);
-      rectComputer.setVisible(true);
-
-      // Set enabled/disabled state based on usage
-      rectMilk.setDisable(context.isInteractableUsed("rectMilk"));
-      rectComputer.setDisable(context.isInteractableUsed("rectComputer"));
-    }
-
-    if (participantRole.equals("AI Art Expert")) {
-      // Always show AI Art Expert elements on every visit
-      imgAnalyse.setVisible(true);
-      rectAnalyse.setVisible(true);
-
-      // Set enabled/disabled state based on usage
-      rectAnalyse.setDisable(context.isInteractableUsed("rectAnalyse"));
     }
   }
 
@@ -408,12 +263,6 @@ public class AiArtSystemController {
       ChatMessage responseMessage = result.getChatMessage();
       chatCompletionRequest.addMessage(responseMessage);
 
-      if (participantRole == "Judge") {
-        // Judges do not have TTS or chat history updates
-        appendChatMessage(responseMessage);
-        return responseMessage;
-      }
-
       // Only append and speak if it's not the initial system message
       if (!msg.getRole().equals("system")) {
         appendChatMessage(responseMessage);
@@ -421,9 +270,9 @@ public class AiArtSystemController {
         String speechContent = truncateToFirstSentence(responseMessage.getContent());
 
         // Update conversation history with response (personality-aware)
-        List<String> currentHistory = conversationHistory.get(participantRole);
-        currentHistory.add(participantRole + " responded: " + speechContent);
-        conversationHistory.put(participantRole, currentHistory);
+        List<String> currentHistory = conversationHistory.get("AI Art System");
+        currentHistory.add("AI Art System responded: " + speechContent);
+        conversationHistory.put("AI Art System", currentHistory);
       }
 
       return responseMessage;
@@ -441,51 +290,20 @@ public class AiArtSystemController {
       return;
     }
 
-    this.getContext().markParticipantChatted(participantRole);
+    this.getContext().markParticipantChatted("AI Art System");
     // Check if all participants have been chatted with
     System.out.println("Chatted: " + this.getContext().hasChattedWithAllParticipants());
-
-    // if judge, run gpt with judge prompt only
-    if (participantRole.equals("Judge")) {
-      txtInput.clear();
-      ChatMessage msg = new ChatMessage("user", message);
-      appendChatMessage(msg);
-      runGpt(msg);
-      this.getContext().endVerdict(true);
-      return;
-    }
 
     txtInput.clear();
     ChatMessage msg = new ChatMessage("user", message);
     appendChatMessage(msg);
 
-    // Mark participant as chatted with based on their role
-    GameStateContext context = RoomController.getContext();
-    String rectangleId = getRectangleIdFromParticipantRole(participantRole);
-    if (rectangleId != null) {
-      this.getContext().markParticipantChatted(rectangleId);
-    }
-
     // Update conversation history with user message
-    List<String> currentHistory = conversationHistory.get(participantRole);
-    currentHistory.add(" User asked " + participantRole + ": " + message);
-    conversationHistory.put(participantRole, currentHistory);
+    List<String> currentHistory = conversationHistory.get("AI Art System");
+    currentHistory.add(" User asked AI Art System: " + message);
+    conversationHistory.put("AI Art System", currentHistory);
 
     runGpt(msg);
-  }
-
-  /** Maps participant role to rectangle ID. */
-  private String getRectangleIdFromParticipantRole(String role) {
-    switch (role) {
-      case "AI Art System": // defendent case
-        return "rectAiDefendant";
-      case "Museum Curator":
-        return "rectHumanWitness"; // witness case
-      case "AI Art Expert":
-        return "rectAiWitness"; // expert witness case
-      default:
-        return null;
-    }
   }
 
   /** Returns to the courtroom view. */
@@ -514,110 +332,5 @@ public class AiArtSystemController {
   @FXML
   private void onEnterPressed(ActionEvent event) throws ApiProxyException, IOException {
     onSendMessage(event);
-  }
-
-  /** Handles interaction with the original sketch file. */
-  @FXML
-  private void onInteract(ActionEvent event) {
-    GameStateContext context = RoomController.getContext();
-    // Mark as used when button is clicked (for game logic)
-    this.getContext().markInteractableUsed("rectHumanWitness");
-    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
-    this.getContext().handleInteractableElement();
-    // Hide the elements
-    btnInteract.setVisible(false);
-    imgSketchFile.setVisible(false);
-    // Play audio feedback only when button is clicked
-    TextToSpeech.speak(
-        "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
-    // showing historical art!"
-  }
-
-  @FXML
-  private void onInteractMemory(MouseEvent event) {
-    if (event.getSource() == rectMilk && !this.getContext().isInteractableUsed("rectMilk")) {
-      this.getContext().markInteractableUsed("rectMilk");
-      showArtSystemMilkMessage();
-    } else if (event.getSource() == rectComputer
-        && !this.getContext().isInteractableUsed("rectComputer")) {
-      this.getContext().markInteractableUsed("rectComputer");
-      showArtSystemMessage();
-    } else if (event.getSource() == rectAnalyse
-        && !this.getContext().isInteractableUsed("rectAnalyse")) {
-      this.getContext().markInteractableUsed("rectAnalyse");
-      showArtExpertAnalyseMessage();
-    }
-  }
-
-  public void showArtSystemMilkMessage() {
-    // Use TTS instead of chat message
-    TextToSpeech.speak("Consuming expired milk made the museum curator sick");
-
-    // Update conversation history to reflect this memory is now known to all
-    List<String> currentHistory = conversationHistory.get("AI Art System");
-    currentHistory.add(" [MEMORY REVEALED: Curator's financial struggles observed] ");
-    conversationHistory.put("AI Art System", currentHistory);
-
-    // Keep element visible but disable further interactions
-    rectMilk.setDisable(true);
-
-    this.getContext().markInteractableUsed("rectAiDefendant");
-    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
-  }
-
-  public void showArtSystemMessage() {
-    // Use TTS instead of chat message
-    TextToSpeech.speak("Museum revenue declining 34 percent. Visitor engagement sub-optimal");
-
-    // Update conversation history to reflect this memory is now known to all
-    List<String> currentHistory = conversationHistory.get("AI Art System");
-    currentHistory.add(" [MEMORY REVEALED: Revenue optimization decision protocol] ");
-    conversationHistory.put("AI Art System", currentHistory);
-
-    // Keep element visible but disable further interactions
-    rectComputer.setDisable(true);
-
-    this.getContext().markInteractableUsed("rectAiDefendant");
-    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
-  }
-
-  public void showArtExpertAnalyseMessage() {
-    // Use TTS instead of chat message
-    TextToSpeech.speak(
-        "AI system demonstrates a lack in cultural preservation protocols showing technical"
-            + " incompetence. present");
-
-    // Update conversation history to reflect this memory is now known to all
-    List<String> currentHistory = conversationHistory.get("AI Art Expert");
-    currentHistory.add(" [MEMORY REVEALED: AI ethics analysis completed] ");
-    conversationHistory.put("AI Art Expert", currentHistory);
-
-    // Keep element visible but disable further interactions
-    rectAnalyse.setDisable(true);
-
-    this.getContext().markInteractableUsed("rectAiWitness");
-    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
-  }
-
-  public void showJudgeIntroMessage() {
-    // disable buttons
-    btnReturn.setDisable(true);
-    btnReturn.setVisible(false);
-    btnReplay.setDisable(false);
-    btnReplay.setVisible(true);
-
-    ChatMessage judgeMsg =
-        new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
-    appendChatMessage(judgeMsg);
-    imgCourtRoom.setVisible(true);
-    txtInput.setPromptText("Type your verdict here...");
-    this.getContext().endGame();
-  }
-
-  /** Handles reset button click. */
-  @FXML
-  public void onResetClick() throws IOException {
-    conversationHistory.clear();
-    this.getContext().handleResetClick();
   }
 }

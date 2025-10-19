@@ -118,7 +118,7 @@ public class App extends Application {
     switch (participantRole) {
       case "rectAiDefendant":
         AiArtSystemController systemController = loader.getController();
-        // systemController.loadChatHistory();
+        systemController.loadChatHistory();
         break;
       case "rectHumanWitness":
         MuseumCuratorController curatorController = loader.getController();
@@ -126,7 +126,7 @@ public class App extends Application {
         break;
       case "rectAiWitness":
         AiArtExpertController expertController = loader.getController();
-        // expertController.loadChatHistory();
+        expertController.loadChatHistory();
         break;
       default:
         break;
