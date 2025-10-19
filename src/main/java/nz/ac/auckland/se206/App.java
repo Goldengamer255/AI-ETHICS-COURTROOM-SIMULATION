@@ -131,6 +131,7 @@ public class App extends Application {
     stage.setScene(scene);
     stage.show();
     root.requestFocus();
+    GameStateContext.getInstance().setStage(stage);
   }
 
   /** Restarts the application by closing and reopening the main stage. */

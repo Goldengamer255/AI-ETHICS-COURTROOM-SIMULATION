@@ -1,7 +1,12 @@
 package nz.ac.auckland.se206;
 
+import java.io.IOException;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
+import javafx.fxml.FXML;
+import javafx.scene.layout.Pane;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
 public class GameTimer {
@@ -24,6 +29,8 @@ public class GameTimer {
   // Instance fields after getInstance
   private int timeRemaining; // Time remaining in seconds
   private Timeline timer;
+
+  @FXML private Pane room;
 
   // Constructor
   private GameTimer() {}
@@ -48,6 +55,18 @@ public class GameTimer {
                     stopTimer();
                     context.setState(context.getGuessingState());
                     context.endGame(); // Notify context that time expired
+
+                    // Switch to Judge chat after timer runs out
+                    Platform.runLater(
+                        () -> {
+                          Stage stage = context.getStage();
+                          System.out.println("DEBUG: Stage fetched from context = " + stage);
+                          try {
+                            ChatLoader.loadChatRoot(stage, "Judge");
+                          } catch (IOException ex) {
+                            ex.printStackTrace();
+                          }
+                        });
                   }
                 }));
     timer.setCycleCount(Timeline.INDEFINITE);
