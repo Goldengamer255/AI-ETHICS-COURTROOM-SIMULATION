@@ -382,7 +382,10 @@ public class ChatController {
     String content = msg.getContent();
 
     // Truncate to first sentence if response is too long
-    if (msg.getRole().equals("assistant")) {
+    // Normally truncate assistant responses to a single sentence to keep chat concise,
+    // but do NOT truncate when the current participant is the Judge because the
+    // Judge's assistant response should include a short explanation (1-2 sentences).
+    if (msg.getRole().equals("assistant") && !"Judge".equals(participantRole)) {
       content = truncateToFirstSentence(content);
     }
 
