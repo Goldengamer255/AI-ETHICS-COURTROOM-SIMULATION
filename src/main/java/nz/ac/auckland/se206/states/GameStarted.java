@@ -4,6 +4,7 @@ import java.io.IOException;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.JudgeHandler;
 import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -14,13 +15,15 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class GameStarted implements GameState {
 
   private final GameStateContext context;
-  private ChatController chatController; // = new ChatController();
+  private ChatController chatController;
+  private JudgeHandler judgeHandler;
   public static boolean firstTimeInit = true;
 
   /** Constructs a new GameStarted state with the given game state context. */
   public GameStarted(GameStateContext context, ChatController chatController) {
     this.context = context;
     this.chatController = chatController;
+    this.judgeHandler = new JudgeHandler(context, chatController);
   }
 
   /** Handles participant interactions, showing flashbacks and transitioning to chat. */
@@ -46,15 +49,7 @@ public class GameStarted implements GameState {
     }
 
     if (participant.equals("Judge")) {
-      if (!context.hasChattedWithAllParticipants()) {
-        System.out.println(
-            "Debug: Tried to talk to judge before all participants "
-                + context.hasChattedWithAllParticipants());
-        TextToSpeech.speak("Cannot talk to judge yet Please speak to all participants first");
-        return;
-      }
-      App.openChat(event, "Judge");
-      chatController.showJudgeIntroMessage();
+      judgeHandler.handleJudgeClick(event);
       return;
     }
 
