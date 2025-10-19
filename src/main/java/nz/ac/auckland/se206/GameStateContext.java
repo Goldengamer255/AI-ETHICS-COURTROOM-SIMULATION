@@ -50,7 +50,7 @@ public class GameStateContext {
   /** Constructs a new GameStateContext and initializes the game states and participants. */
   private GameStateContext() {
     gameStartedState = new GameStarted(this, chatController);
-    guessingState = new Guessing(this);
+    guessingState = new Guessing(this, chatController);
     gameOverState = new GameOver(this);
 
     gameState = gameStartedState; // Initial state

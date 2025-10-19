@@ -4,6 +4,8 @@ import java.io.IOException;
 import javafx.scene.input.MouseEvent;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.JudgeHandler;
+import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
 /**
@@ -13,10 +15,12 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class Guessing implements GameState {
 
   private final GameStateContext context;
+  private JudgeHandler judgeHandler;
 
   /** Constructs a new Guessing state with the given game state context. */
-  public Guessing(GameStateContext context) {
+  public Guessing(GameStateContext context, ChatController chatController) {
     this.context = context;
+    this.judgeHandler = new JudgeHandler(context, chatController);
   }
 
   /**
@@ -32,6 +36,9 @@ public class Guessing implements GameState {
       // must now decide: Is the " + participant + " acting
       // ethically? Click Guilty or Not Guilty to make your
       // verdict."
+      if (participant.equals("Judge")) {
+        judgeHandler.handleJudgeClick(event);
+      }
     } else {
       TextToSpeech.speak(
           "time up"); // ORIGINAL TTS: ""Time is up! Make your final verdict: Guilty or Not Guilty?"

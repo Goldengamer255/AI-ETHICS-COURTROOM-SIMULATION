@@ -15,7 +15,7 @@ import nz.ac.auckland.se206.speech.TextToSpeech;
 public class GameStarted implements GameState {
 
   private final GameStateContext context;
-  private ChatController chatController; // = new ChatController();
+  private ChatController chatController;
   private JudgeHandler judgeHandler;
   public static boolean firstTimeInit = true;
 
