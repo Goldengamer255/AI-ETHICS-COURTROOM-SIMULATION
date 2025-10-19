@@ -59,6 +59,7 @@ public class ChatController {
   @FXML private ImageView imgAnalyse;
   @FXML private javafx.scene.shape.Rectangle rectAnalyse;
   @FXML private Button btnOpenMemoryGame;
+  @FXML private Parent chatRoot;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -329,12 +330,9 @@ public class ChatController {
         imgSketchFile.setVisible(true);
         btnInteract.setVisible(true);
       } else {
-        // The interactable has been used: keep the image visible but hide the button
-        imgSketchFile.setVisible(true);
-        if (btnInteract != null) {
-          btnInteract.setVisible(false);
-          btnInteract.setDisable(true);
-        }
+        // Elements have been used - keep them hidden
+        imgSketchFile.setVisible(false);
+        btnInteract.setVisible(false);
       }
     }
 
@@ -382,10 +380,7 @@ public class ChatController {
     String content = msg.getContent();
 
     // Truncate to first sentence if response is too long
-    // Normally truncate assistant responses to a single sentence to keep chat concise,
-    // but do NOT truncate when the current participant is the Judge because the
-    // Judge's assistant response should include a short explanation (1-2 sentences).
-    if (msg.getRole().equals("assistant") && !"Judge".equals(participantRole)) {
+    if (msg.getRole().equals("assistant")) {
       content = truncateToFirstSentence(content);
     }
 
@@ -558,33 +553,13 @@ public class ChatController {
     this.getContext().markInteractableUsed("rectHumanWitness");
     System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
     this.getContext().handleInteractableElement();
-
-    // Hide only the button so it can't be clicked again, but keep the image visible
-    if (btnInteract != null) {
-      btnInteract.setVisible(false);
-      btnInteract.setDisable(true);
-    }
-    if (imgSketchFile != null) {
-      imgSketchFile.setVisible(true);
-    }
-
+    // Hide the elements
+    btnInteract.setVisible(false);
+    imgSketchFile.setVisible(false);
     // Play audio feedback only when button is clicked
     TextToSpeech.speak(
         "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
     // showing historical art!"
-
-    // Immediately append a memory message to chat and update conversation history
-    ChatMessage memMsg =
-        new ChatMessage(
-            "memory",
-            "Museum Curator Memory: Original Michelangelo sketch backup file exists on computer.");
-    appendChatMessage(memMsg);
-    List<String> currentHistory = conversationHistory.get("Museum Curator");
-    if (currentHistory == null) {
-      currentHistory = new ArrayList<>();
-    }
-    currentHistory.add(" [MEMORY REVEALED: Original sketch backup file found] ");
-    conversationHistory.put("Museum Curator", currentHistory);
   }
 
   @FXML
@@ -666,6 +641,14 @@ public class ChatController {
     imgCourtRoom.setVisible(true);
     txtInput.setPromptText("Type your verdict here...");
     this.getContext().endGame();
+  }
+
+  @FXML
+  private void onPlaySnakeClicked() throws IOException {
+    Stage stage = (Stage) chatRoot.getScene().getWindow(); // chatRoot = your FXML root node
+    Parent snakeRoot = FXMLLoader.load(getClass().getResource("/fxml/snake.fxml"));
+    stage.setScene(new Scene(snakeRoot));
+    stage.show();
   }
 
   /** Handles reset button click. */
