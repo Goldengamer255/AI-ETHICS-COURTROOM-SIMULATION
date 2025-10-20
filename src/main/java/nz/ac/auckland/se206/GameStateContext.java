@@ -10,6 +10,7 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
 import nz.ac.auckland.se206.controllers.RoomController;
+import nz.ac.auckland.se206.controllers.VerdictController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
 import nz.ac.auckland.se206.states.GameStarted;
@@ -24,6 +25,7 @@ public class GameStateContext {
 
   // Static fields first
   private static GameStateContext instance;
+  private VerdictController verdictController;
   private Stage currentStage;
 
   // chat history
@@ -105,6 +107,16 @@ public class GameStateContext {
       timer = GameTimer.getInstance();
     }
     return timer;
+  }
+
+  /** Sets the verdict controller for the game state context. */
+  public void setVerdictController(VerdictController controller) {
+    this.verdictController = controller;
+  }
+
+  /** Gets the verdict controller for the game state context. */
+  public VerdictController getVerdictController() {
+    return verdictController;
   }
 
   /** Ends the investigation when timer runs out. */

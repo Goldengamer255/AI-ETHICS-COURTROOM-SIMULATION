@@ -48,6 +48,8 @@ public class VerdictController {
   /** Initializes the chat view. */
   @FXML
   public void initialize() throws ApiProxyException {
+    // Register this controller with the GameStateContext
+    GameStateContext.getInstance().setVerdictController(this);
 
     setProfession("Judge");
     // showJudgeIntroMessage();
@@ -277,11 +279,23 @@ public class VerdictController {
     onSendMessage(event);
   }
 
-  // public void showJudgeIntroMessage() {
-  //   // ChatMessage judgeMsg =
-  //   //     new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
-  //   appendChatMessage(judgeMsg);
-  // }
+  /** Automatically sends message if present when timer ends. */
+  public void autoSendMessageIfPresent() {
+    String message = txtInput.getText().trim();
+    if (!message.isEmpty()) {
+      txtInput.clear();
+      ChatMessage msg = new ChatMessage("user", message);
+      appendChatMessage(msg);
+      try {
+        runGpt(msg);
+      } catch (Exception e) {
+        e.printStackTrace();
+      }
+      this.getContext().endVerdict(true);
+    } else {
+      this.getContext().endVerdict(false);
+    }
+  }
 
   /** Handles reset button click. */
   @FXML

@@ -6,6 +6,7 @@ import javafx.animation.Timeline;
 import javafx.fxml.FXML;
 import javafx.scene.layout.Pane;
 import javafx.util.Duration;
+import nz.ac.auckland.se206.controllers.VerdictController;
 
 public class GameTimer {
   // Static fields first
@@ -83,7 +84,13 @@ public class GameTimer {
                   if (timeRemaining <= 0) {
                     stopTimer();
                     context.setState(context.getGameOverState());
-                    context.endVerdict(false);
+
+                    VerdictController controller = context.getVerdictController();
+                    if (controller != null) {
+                      controller.autoSendMessageIfPresent();
+                    } else {
+                      context.endVerdict(false);
+                    }
                   }
                 }));
     timer.setCycleCount(Timeline.INDEFINITE);
