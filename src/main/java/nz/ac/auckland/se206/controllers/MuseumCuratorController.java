@@ -84,7 +84,25 @@ public class MuseumCuratorController {
     timerUpdater.play();
   }
 
-  /** Updates the timer display continuously. */
+  /**
+   * Continuously updates the on-screen countdown timer display.
+   *
+   * <p>This method retrieves the remaining time (in seconds) from the shared {@link
+   * GameStateContext}, converts it into minutes and seconds, and updates the {@code lblTimer} label
+   * accordingly. The label text follows the format "Time Remaining: mm:ss" and dynamically changes
+   * color based on how much time is left:
+   *
+   * <ul>
+   *   <li>🔴 Red when ≤ 30 seconds remain — critical warning.
+   *   <li>🟠 Orange when ≤ 60 seconds remain — approaching end.
+   *   <li>⚪ Default (inherited style) otherwise.
+   * </ul>
+   *
+   * <p>This function is typically called every second through a {@link Timeline} in {@code
+   * initialize()}, ensuring real-time synchronization between the game timer and the UI. It
+   * performs only lightweight operations (text and style updates) suitable for the JavaFX
+   * application thread.
+   */
   private void updateTimerDisplay() { // Start a new thread to update the timer
     int timeRemaining = this.getContext().getTimeRemaining();
     int minutes = timeRemaining / 60;

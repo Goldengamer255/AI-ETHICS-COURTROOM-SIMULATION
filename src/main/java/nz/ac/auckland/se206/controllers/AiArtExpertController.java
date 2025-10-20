@@ -108,7 +108,22 @@ public class AiArtExpertController {
     Platform.runLater(() -> txtaChat.setScrollTop(Double.MAX_VALUE));
   }
 
-  /** Generates the system prompt based on the participant role. */
+  /**
+   * Builds the system prompt that defines the narrative and contextual setup for the AI ethics
+   * trial.
+   *
+   * <p>This method establishes the shared courtroom context — including the trial background,
+   * participants' awareness of all ongoing conversations, and the incident involving the AI Art
+   * System replacing Michelangelo’s sketches. It then extends this base context depending on the
+   * participant’s role, ensuring each AI agent (e.g., AI Art Expert) receives the appropriate
+   * behavioural and conversational context.
+   *
+   * <p>The resulting prompt guides the LLM’s behaviour to maintain coherence, role awareness, and
+   * consistent references across all trial interactions.
+   *
+   * @return a fully constructed prompt string combining the base courtroom context with
+   *     role-specific and memory-based contextual information
+   */
   private String getSystemPrompt() {
     GameStateContext context = RoomController.getContext();
     String baseContext =
