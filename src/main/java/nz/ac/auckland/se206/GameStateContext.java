@@ -319,7 +319,12 @@ public class GameStateContext {
     GameTimer.getInstance().stopTimer();
     GameTimer.getInstance().startTimer(300); // Restart 5-minute timer
 
-    instance = null; // Reset the singleton instance to start a new game
+    // reset conversation history
+    conversationHistory.clear();
+    conversationHistory.put("AI Art System", new ArrayList<>());
+    conversationHistory.put("Museum Curator", new ArrayList<>());
+    conversationHistory.put("AI Art Expert", new ArrayList<>());
+
     App.restartApp();
   }
 }

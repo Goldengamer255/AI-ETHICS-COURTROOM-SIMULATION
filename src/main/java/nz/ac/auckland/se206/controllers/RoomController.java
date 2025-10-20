@@ -53,7 +53,7 @@ public class RoomController {
                 if (newScene != null) {
                   Stage stage = (Stage) newScene.getWindow();
                   GameStateContext.getInstance().setStage(stage);
-                  GameStateContext.getInstance().getTimer().startTimer(60);
+                  GameStateContext.getInstance().getTimer().startTimer(300);
                 }
               });
     }
