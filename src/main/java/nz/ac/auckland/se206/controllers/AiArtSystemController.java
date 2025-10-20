@@ -334,10 +334,18 @@ public class AiArtSystemController {
    * @throws IOException
    */
   @FXML
-  private void onPlaySnakeClicked() throws IOException {
-    Stage stage = (Stage) chatRoot.getScene().getWindow(); // chatRoot = your FXML root node
-    Parent snakeRoot = FXMLLoader.load(getClass().getResource("/fxml/snake.fxml"));
-    stage.setScene(new Scene(snakeRoot));
-    stage.show();
+  private void onPlaySnakeClicked(ActionEvent event) throws IOException {
+    // Load the Snake FXML
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/snake.fxml"));
+    Parent snakeRoot = loader.load();
+
+    // Create a new stage for the Snake mini-game
+    Stage snakeStage = new Stage();
+    snakeStage.setTitle("Catch the Bug in Ai Art System!");
+    snakeStage.initOwner(((Stage) chatRoot.getScene().getWindow())); // parent = chat window
+    snakeStage.initModality(
+        javafx.stage.Modality.WINDOW_MODAL); // modal: blocks chat interaction if you want
+    snakeStage.setScene(new Scene(snakeRoot));
+    snakeStage.show();
   }
 }

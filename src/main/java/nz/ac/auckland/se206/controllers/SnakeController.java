@@ -7,6 +7,7 @@ import java.util.Random;
 import javafx.animation.AnimationTimer;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -235,14 +236,8 @@ public class SnakeController {
   }
 
   @FXML
-  private void onReturnClicked() {
-    try {
-      Parent chatRoot = FXMLLoader.load(getClass().getResource("/fxml/chat.fxml"));
-      Stage stage = (Stage) root.getScene().getWindow();
-      stage.setScene(new Scene(chatRoot));
-      stage.show();
-    } catch (IOException e) {
-      e.printStackTrace();
-    }
+  private void onReturnClicked(ActionEvent event) {
+    Stage stage = (Stage) btnReturn.getScene().getWindow();
+    stage.close();
   }
 }
