@@ -76,6 +76,64 @@ public class AiArtSystemController {
         new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTimerDisplay()));
     timerUpdater.setCycleCount(Timeline.INDEFINITE);
     timerUpdater.play();
+
+    // --- Check for Snake game updates ---
+    Timeline bugCheck =
+        new Timeline(
+            new KeyFrame(
+                Duration.seconds(1),
+                e -> {
+                  GameStateContext ctx = GameStateContext.getInstance();
+
+                  int bugCount = ctx.getBugCount();
+
+                  // Show progress messages for 1st & 2nd bugs
+                  if (bugCount > 0 && bugCount < 3) {
+                    // showBugProgressMessage(bugCount);
+                    ctx.setBugCount(-bugCount); // mark displayed (negate to avoid repeat)
+                  }
+
+                  // When all bugs are caught
+                  if (ctx.isAiBugFound()) {
+                    showFinalDebugMessage();
+                    ctx.setAiBugFound(false); // reset
+                  }
+                }));
+    bugCheck.setCycleCount(Timeline.INDEFINITE);
+    bugCheck.play();
+  }
+
+  private void showBugProgressMessage(int count) {
+    Platform.runLater(
+        () -> {
+          txtaChat.setFont(javafx.scene.text.Font.font("Consolas", 13));
+          String message = "\nYou found " + count + (count == 1 ? " bug!" : " bugs!") + "\n";
+          txtaChat.appendText(message);
+        });
+  }
+
+  private void showFinalDebugMessage() {
+    Platform.runLater(
+        () -> {
+          String time = java.time.LocalTime.now().withNano(0).toString();
+          String aiPrompt = GameStateContext.getInstance().getAiDefendantPrompt();
+          String message;
+          String colour = "RED";
+          txtaChat.setStyle(
+              "-fx-font-family: 'Consolas'; -fx-font-size: 13; -fx-text-fill: " + colour + ";");
+          message =
+              "[SYSTEM_LOG "
+                  + time
+                  + "]: Bug detected in optimisation module — reveals AI's disregard for cultural"
+                  + " preservation values.";
+
+          // Preserve previous chat styling
+          String styledMessage = "\n" + "[SYSTEM_LOG]:> " + message + "\n";
+
+          // Temporarily make it look like terminal text
+          txtaChat.setFont(javafx.scene.text.Font.font("Consolas", 13));
+          txtaChat.appendText(styledMessage);
+        });
   }
 
   /** Updates the timer display continuously. */
