@@ -188,7 +188,10 @@ public class MuseumCuratorController {
         + " 'devastating loss'. Express outrage and sadness. Keep responses under 25 words."
         + " CONTEXTUAL AWARENESS: React emotionally to AI's data-driven justifications. If"
         + " AI mentions metrics, counter with heritage value. Reference original sketch"
-        + " backup when relevant. Challenge AI's cold logic with human values.";
+        + " backup when relevant. Challenge AI's cold logic with human values. If the player"
+        + " brings up the interactable element or original artwork or hidden artwork or"
+        + " similar, express your relief at finding a backup of the original artwork which"
+        + " has been saved.";
   }
 
   /** Sets the participant based on rectangle ID. */
