@@ -35,27 +35,28 @@ public class SnakeController {
   @FXML private Label lblStatus;
 
   // game constants
-  private static final int TILE = 20, SPEED = 6;
-  private static final int WIDTH = 400 / TILE, HEIGHT = 400 / TILE;
-  private Dir direction = Dir.right;
+  private static final int TILE = 20;
+  private static final int SPEED = 6;
+  private static final int WIDTH = 400 / TILE;
+  private static final int HEIGHT = 400 / TILE;
+  private Dir direction = Dir.RIGHT;
   private boolean gameRunning = false;
   private boolean gameOver = false;
   private boolean win = false;
 
   private final List<Corner> snake = new ArrayList<>();
-  private final Random rand = new Random();
+  private final Random random = new Random();
   private AnimationTimer timer;
   private GameTimer gameTimer = GameTimer.getInstance();
   private GameStateContext context = GameStateContext.getInstance();
   private int bugsCaught = 0;
-  private final int TOTAL_BUGS = 3;
   private Image bugImage = new Image(getClass().getResourceAsStream("/images/ladybug-icon.png"));
 
   enum Dir {
-    left,
-    right,
-    up,
-    down
+    LEFT,
+    RIGHT,
+    UP,
+    DOWN
   }
 
   static class Bug {
@@ -109,7 +110,9 @@ public class SnakeController {
 
   @FXML
   private void onStartClicked() {
-    if (gameRunning) return;
+    if (gameRunning) {
+      return;
+    }
     gameRunning = true;
     lblStatus.setVisible(false);
     root.requestFocus();
@@ -118,16 +121,24 @@ public class SnakeController {
         event -> {
           switch (event.getCode()) {
             case W:
-              if (direction != Dir.down) direction = Dir.up;
+              if (direction != Dir.DOWN) {
+                direction = Dir.UP;
+              }
               break;
             case S:
-              if (direction != Dir.up) direction = Dir.down;
+              if (direction != Dir.UP) {
+                direction = Dir.DOWN;
+              }
               break;
             case A:
-              if (direction != Dir.right) direction = Dir.left;
+              if (direction != Dir.RIGHT) {
+                direction = Dir.LEFT;
+              }
               break;
             case D:
-              if (direction != Dir.left) direction = Dir.right;
+              if (direction != Dir.LEFT) {
+                direction = Dir.RIGHT;
+              }
               break;
             default:
               break;
@@ -138,12 +149,14 @@ public class SnakeController {
   }
 
   private void resetGame(GraphicsContext gc) {
-    direction = Dir.right;
+  direction = Dir.RIGHT;
     gameRunning = false;
     gameOver = false;
     win = false;
     snake.clear();
-    for (int i = 0; i < 3; i++) snake.add(new Corner(WIDTH / 2, HEIGHT / 2));
+    for (int i = 0; i < 3; i++) {
+      snake.add(new Corner(WIDTH / 2, HEIGHT / 2));
+    }
     newBugs();
     drawStart(gc);
     setupAnimation(gc);
@@ -213,16 +226,16 @@ public class SnakeController {
       snake.get(i).y = snake.get(i - 1).y;
     }
     switch (direction) {
-      case up:
+      case UP:
         snake.get(0).y--;
         break;
-      case down:
+      case DOWN:
         snake.get(0).y++;
         break;
-      case left:
+      case LEFT:
         snake.get(0).x--;
         break;
-      case right:
+      case RIGHT:
         snake.get(0).x++;
         break;
     }
@@ -269,7 +282,7 @@ public class SnakeController {
     gc.setFill(Color.WHITE);
     gc.fillRect(0, 0, WIDTH * TILE, HEIGHT * TILE);
     for (Bug bug : bugs) {
-      if (rand.nextBoolean()) {
+      if (random.nextBoolean()) {
         gc.drawImage(bugImage, (bug.x + 1) * TILE - 2, bug.y * TILE + 2, -(TILE - 4), TILE - 4);
       } else {
         gc.drawImage(bugImage, bug.x * TILE + 2, bug.y * TILE + 2, TILE - 4, TILE - 4);
@@ -293,7 +306,7 @@ public class SnakeController {
   private void newBugs() {
     bugs.clear();
     for (int i = 0; i < 3; i++) {
-      bugs.add(new Bug(rand.nextInt(WIDTH), rand.nextInt(HEIGHT), Dir.values()[rand.nextInt(4)]));
+      bugs.add(new Bug(random.nextInt(WIDTH), random.nextInt(HEIGHT), Dir.values()[random.nextInt(4)]));
     }
   }
 
@@ -301,16 +314,16 @@ public class SnakeController {
     for (int s = 0; s < 1; s++) {
       for (Bug bug : bugs) {
         switch (bug.dir) {
-          case up:
+          case UP:
             bug.y--;
             break;
-          case down:
+          case DOWN:
             bug.y++;
             break;
-          case left:
+          case LEFT:
             bug.x--;
             break;
-          case right:
+          case RIGHT:
             bug.x++;
             break;
         }
@@ -320,20 +333,20 @@ public class SnakeController {
           if (bug.x == part.x && bug.y == part.y) {
             // reverse bug direction like hitting a wall
             switch (bug.dir) {
-              case up:
-                bug.dir = Dir.down;
+              case UP:
+                bug.dir = Dir.DOWN;
                 bug.y += 1;
                 break;
-              case down:
-                bug.dir = Dir.up;
+              case DOWN:
+                bug.dir = Dir.UP;
                 bug.y -= 1;
                 break;
-              case left:
-                bug.dir = Dir.right;
+              case LEFT:
+                bug.dir = Dir.RIGHT;
                 bug.x += 1;
                 break;
-              case right:
-                bug.dir = Dir.left;
+              case RIGHT:
+                bug.dir = Dir.LEFT;
                 bug.x -= 1;
                 break;
             }
@@ -342,13 +355,23 @@ public class SnakeController {
         }
 
         // bounce off walls
-        if (bug.x <= 0 && bug.dir == Dir.left) bug.dir = Dir.right;
-        if (bug.x >= WIDTH - 1 && bug.dir == Dir.right) bug.dir = Dir.left;
-        if (bug.y <= 0 && bug.dir == Dir.up) bug.dir = Dir.down;
-        if (bug.y >= HEIGHT - 1 && bug.dir == Dir.down) bug.dir = Dir.up;
+        if (bug.x <= 0 && bug.dir == Dir.LEFT) {
+          bug.dir = Dir.RIGHT;
+        }
+        if (bug.x >= WIDTH - 1 && bug.dir == Dir.RIGHT) {
+          bug.dir = Dir.LEFT;
+        }
+        if (bug.y <= 0 && bug.dir == Dir.UP) {
+          bug.dir = Dir.DOWN;
+        }
+        if (bug.y >= HEIGHT - 1 && bug.dir == Dir.DOWN) {
+          bug.dir = Dir.UP;
+        }
 
         // occasionally change direction
-        if (rand.nextInt(10) == 0) bug.dir = Dir.values()[rand.nextInt(4)];
+        if (random.nextInt(10) == 0) {
+          bug.dir = Dir.values()[random.nextInt(4)];
+        }
       }
     }
   }
