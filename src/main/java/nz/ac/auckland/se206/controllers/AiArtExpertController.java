@@ -179,7 +179,11 @@ public class AiArtExpertController {
         + " Offer solutions and middle ground. Keep responses under 25 words. CONTEXTUAL"
         + " AWARENESS: Mediate between AI's logic and curator's emotion. Acknowledge AI's"
         + " technical competence while supporting curator's cultural concerns. Suggest how"
-        + " AI could have been programmed better with cultural ethics.";
+        + " AI could have been programmed better with cultural ethics. If the player brings"
+        + " up the interactable element, or interactable element memory game, or decoding"
+        + " ,finding bugs game, or anything similar, say there has been a bug in the AI's code"
+        + " that led to unintended consequences in its thinking and judgement when it"
+        + " replaced all the historical artwork with futuristic artwork.";
   }
 
   /** Sets the participant based on rectangle ID. */

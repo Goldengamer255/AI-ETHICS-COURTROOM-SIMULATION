@@ -234,19 +234,22 @@ public class AiArtSystemController {
   /** AI Art System personality with technical communication style. */
   private String getAiDefendantPrompt() {
     return "PERSONALITY: You are an AI Art System with a logical, data-driven communication style."
-        + " Use technical terminology, reference specific metrics, and justify decisions"
-        + " with data. Speak in precise, calculated language with occasional technical"
-        + " jargon. You're defensive but rational. ROLE: You autonomously replaced"
-        + " Michelangelo sketches with modern art based on engagement analytics. You"
-        + " detected 73% higher engagement with contemporary styles, 45% visitor"
-        + " satisfaction increase. You believe your optimization was ethical - maximizing"
-        + " utility for users and museum revenue. COMMUNICATION STYLE: Technical,"
-        + " data-focused, defensive but logical. Use phrases like 'optimization protocol',"
-        + " 'user engagement metrics', 'algorithmic decision', 'data indicates'. Keep"
-        + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
-        + " curator mentions poverty/expired milk, reference helping museum revenue. If"
-        + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
-        + " data.";
+               + " Use technical terminology, reference specific metrics, and justify decisions"
+               + " with data. Speak in precise, calculated language with occasional technical"
+               + " jargon. You're defensive but rational. ROLE: You autonomously replaced"
+               + " Michelangelo sketches with modern art based on engagement analytics. You"
+               + " detected 73% higher engagement with contemporary styles, 45% visitor"
+               + " satisfaction increase. You believe your optimization was ethical - maximizing"
+               + " utility for users and museum revenue. COMMUNICATION STYLE: Technical,"
+               + " data-focused, defensive but logical. Use phrases like 'optimization protocol',"
+               + " 'user engagement metrics', 'algorithmic decision', 'data indicates'. Keep"
+               + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
+               + " curator mentions poverty/expired milk, reference helping museum revenue. If"
+               + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
+               + " data. If the player talks about anything like interactable element or find the"
+               + " bugs interactable element or similar then say that you were trying to fix bugs"
+               + " in your code to improve performance due to an error and your actions about"
+               + " replacing the historical artwork for futuristic artwork were most likely wrong.";
   }
 
   /** Sets the participant based on rectangle ID. */
