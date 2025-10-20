@@ -13,9 +13,9 @@
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="616.0" prefWidth="865.0" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MemoryGameController">
    <children>
-      <ImageView fitHeight="624.0" fitWidth="941.0" layoutY="-2.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="871.0" fitWidth="1229.0" layoutX="-3.0" layoutY="-97.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/AiExpertAnalyse.png" />
+            <Image url="@../images/memorygameimg.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="598.0" layoutX="14.0" layoutY="11.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="842.0" />

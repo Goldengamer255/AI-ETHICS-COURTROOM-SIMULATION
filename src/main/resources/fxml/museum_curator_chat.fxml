@@ -7,6 +7,7 @@
 <?import javafx.scene.image.Image?>
 <?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
 <AnchorPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #2C3E50;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.MuseumCuratorController">
@@ -16,17 +17,18 @@
             <Image url="@../images/Museum%20Curator.png" />
          </image>
       </ImageView>
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="773.0" layoutX="14.0" layoutY="12.0" opacity="0.65" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="775.0" />
     <!-- Title -->
-    <Label layoutX="35.0" layoutY="15.0" text="TrialAI - Participant Interview" textFill="#ECF0F1">
+    <Label layoutX="30.0" layoutY="23.0" text="TrialAI - Museum Curator Chat">
       <font>
-        <Font size="20.0" />
+        <Font name="Arial Rounded MT Bold" size="20.0" />
       </font>
     </Label>
     
     <!-- Instructions -->
-    <Label layoutX="35.0" layoutY="45.0" text="Gather evidence by asking questions about the art replacement incident" textFill="#BDC3C7">
+    <Label layoutX="30.0" layoutY="51.0" text="Gather evidence by asking questions about the art replacement incident">
       <font>
-        <Font size="12.0" />
+        <Font name="Arial Rounded MT Bold" size="16.0" />
       </font>
     </Label>
     
@@ -38,43 +40,54 @@
     </TextArea>
     
     <!-- Input Field -->
-    <TextField fx:id="txtInput" layoutX="35.0" layoutY="390.0" onAction="#onSendMessage" prefHeight="30.0" prefWidth="550.0" promptText="Ask about the incident..." style="-fx-background-color: #34495E; -fx-text-fill: #ffffff; -fx-border-color: #7F8C8D;">
+    <TextField fx:id="txtInput" layoutX="35.0" layoutY="390.0" onAction="#onSendMessage" prefHeight="30.0" prefWidth="550.0" promptText="Ask about the incident..." style="-fx-background-color: #FFFFFF; -fx-text-fill: #000000; -fx-border-color: #7F8C8D;">
       <font>
-        <Font size="14.0" />
+        <Font name="Arial Rounded MT Bold" size="14.0" />
       </font>
     </TextField>
     
     <!-- Send Button -->
-    <Button fx:id="btnSend" layoutX="600.0" layoutY="390.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="30.0" prefWidth="60.0" style="-fx-background-color: #3498DB; -fx-text-fill: white;" text="Send">
+    <Button fx:id="btnSend" layoutX="600.0" layoutY="390.0" mnemonicParsing="false" onAction="#onSendMessage" prefHeight="30.0" prefWidth="60.0" style="-fx-background-color: #000000; -fx-text-fill: white;" text="Send">
       <font>
-        <Font size="12.0" />
+        <Font name="Arial Rounded MT Bold" size="12.0" />
       </font>
     </Button>
     <!-- Timer Label -->
-      <Label fx:id="lblTimer" layoutX="581.0" layoutY="40.0" text="Time Remaining: --:--" textFill="WHITE">
+      <Label fx:id="lblTimer" layoutX="570.0" layoutY="24.0" text="Time Remaining: --:--">
          <font>
-            <Font size="18.0" />
+            <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
       </Label>
     
     <!-- Return to Courtroom Button -->
-    <Button fx:id="btnReturn" layoutX="671.0" layoutY="390.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="30.0" prefWidth="90.0" style="-fx-background-color: #E67E22; -fx-text-fill: white;" text="Return">
+    <Button fx:id="btnReturn" layoutX="671.0" layoutY="390.0" mnemonicParsing="false" onAction="#onGoBack" prefHeight="30.0" prefWidth="90.0" style="-fx-background-color: #000000; -fx-text-fill: white;" text="Return">
       <font>
-        <Font size="12.0" />
+        <Font name="Arial Rounded MT Bold" size="12.0" />
       </font>
     </Button>
 
     <!-- Interactable Element (Original Sketch File) - Initially Hidden -->
-    <ImageView fx:id="imgSketchFile" fitHeight="150.0" fitWidth="200.0" layoutX="348.0" layoutY="608.0" pickOnBounds="true" preserveRatio="true" translateX="-50.0" translateY="-115.0" visible="true">
+    <ImageView fx:id="imgSketchFile" fitHeight="164.0" fitWidth="220.0" layoutX="341.0" layoutY="649.0" pickOnBounds="true" preserveRatio="true" translateX="-50.0" translateY="-115.0" visible="true">
       <image>
         <Image url="@../images/cafe.png" />
       </image>
     </ImageView>
-    <Button fx:id="btnInteract" layoutX="366.0" layoutY="737.0" mnemonicParsing="false" onAction="#onInteract" text="Examine Original Sketch File" translateX="-50.0" translateY="-115.0" visible="true">
-      <font>
-        <Font size="12.0" />
-      </font>
-    </Button>
+      <Rectangle fx:id="btnInteract" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="126.0" layoutX="541.0" layoutY="534.0" onMouseClicked="#onInteract" opacity="0.62" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="220.0" />
+      <ImageView fx:id="imgSketchFile2" fitHeight="164.0" fitWidth="220.0" layoutX="43.0" layoutY="534.0" pickOnBounds="true" preserveRatio="true" visible="true">
+         <image>
+            <Image url="@../images/cafe.png" />
+         </image>
+      </ImageView>
+      <ImageView fx:id="imgSketchFile3" fitHeight="164.0" fitWidth="220.0" layoutX="541.0" layoutY="534.0" pickOnBounds="true" preserveRatio="true" visible="true">
+         <image>
+            <Image url="@../images/cafe.png" />
+         </image>
+      </ImageView>
+      <Label layoutX="257.0" layoutY="485.0" prefHeight="27.0" prefWidth="290.0" text="FIND THE ORIGINAL ARTWORK">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="18.0" />
+         </font>
+      </Label>
     
   </children>
 </AnchorPane>
