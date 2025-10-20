@@ -63,6 +63,18 @@
         <Font size="12.0" />
       </font>
     </Button>
+
+    <!-- Interactable Element (Original Sketch File) - Initially Hidden -->
+    <ImageView fx:id="imgSketchFile" fitHeight="150.0" fitWidth="200.0" layoutX="348.0" layoutY="608.0" pickOnBounds="true" preserveRatio="true" translateX="-50.0" translateY="-115.0" visible="true">
+      <image>
+        <Image url="@../images/cafe.png" />
+      </image>
+    </ImageView>
+    <Button fx:id="btnInteract" layoutX="366.0" layoutY="737.0" mnemonicParsing="false" onAction="#onInteract" text="Examine Original Sketch File" translateX="-50.0" translateY="-115.0" visible="true">
+      <font>
+        <Font size="12.0" />
+      </font>
+    </Button>
     
   </children>
 </AnchorPane>

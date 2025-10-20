@@ -325,4 +325,20 @@ public class AiArtExpertController {
   private void onEnterPressed(ActionEvent event) throws ApiProxyException, IOException {
     onSendMessage(event);
   }
+
+  /** Opens the memory game view from the AI Art Expert chat. */
+  @FXML
+  private void onOpenMemoryGame(ActionEvent event) throws IOException {
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/room_memory_game.fxml"));
+    Parent root = loader.load();
+
+    // Create a modal stage so the chat UI remains loaded underneath
+    Stage modal = new Stage();
+    modal.initOwner(((Node) event.getSource()).getScene().getWindow());
+    modal.initModality(javafx.stage.Modality.APPLICATION_MODAL);
+    modal.setTitle("Memory Game");
+    Scene scene = new Scene(root);
+    modal.setScene(scene);
+    modal.show();
+  }
 }

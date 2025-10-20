@@ -43,6 +43,7 @@ public class AiArtSystemController {
   @FXML private Button btnReturn;
   @FXML private Label lblTimer;
   // Interactable elements
+  @FXML private Parent chatRoot;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -325,5 +326,18 @@ public class AiArtSystemController {
   @FXML
   private void onEnterPressed(ActionEvent event) throws ApiProxyException, IOException {
     onSendMessage(event);
+  }
+
+  /**
+   * Handles Play Snake button click to navigate to snake game.
+   *
+   * @throws IOException
+   */
+  @FXML
+  private void onPlaySnakeClicked() throws IOException {
+    Stage stage = (Stage) chatRoot.getScene().getWindow(); // chatRoot = your FXML root node
+    Parent snakeRoot = FXMLLoader.load(getClass().getResource("/fxml/snake.fxml"));
+    stage.setScene(new Scene(snakeRoot));
+    stage.show();
   }
 }

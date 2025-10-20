@@ -27,6 +27,7 @@ import nz.ac.auckland.apiproxy.config.ApiProxyConfig;
 import nz.ac.auckland.apiproxy.exceptions.ApiProxyException;
 import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
+import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class MuseumCuratorController {
   // Static fields first
@@ -43,6 +44,8 @@ public class MuseumCuratorController {
   @FXML private Button btnReturn;
   @FXML private Label lblTimer;
   // Interactable elements
+  @FXML private ImageView imgSketchFile;
+  @FXML private Button btnInteract;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -325,5 +328,22 @@ public class MuseumCuratorController {
   @FXML
   private void onEnterPressed(ActionEvent event) throws ApiProxyException, IOException {
     onSendMessage(event);
+  }
+
+  /** Handles interaction with the original sketch file. */
+  @FXML
+  private void onInteract(ActionEvent event) {
+    GameStateContext context = RoomController.getContext();
+    // Mark as used when button is clicked (for game logic)
+    this.getContext().markInteractableUsed("rectHumanWitness");
+    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
+    this.getContext().handleInteractableElement();
+    // Hide the elements
+    btnInteract.setVisible(false);
+    imgSketchFile.setVisible(false);
+    // Play audio feedback only when button is clicked
+    TextToSpeech.speak(
+        "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
+    // showing historical art!"
   }
 }
