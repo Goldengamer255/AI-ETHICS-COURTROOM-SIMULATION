@@ -8,11 +8,11 @@
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
 
-<Pane fx:id="room" focusTraversable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" onKeyPressed="#onKeyPressed" onKeyReleased="#onKeyReleased" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
+<Pane fx:id="room" focusTraversable="true" maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="800.0" prefWidth="800.0" style="-fx-background-color: #ffffff;" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.RoomController">
    <children>
-      <ImageView fitHeight="914.0" fitWidth="800.0" layoutX="-1.0" pickOnBounds="true" preserveRatio="true">
+      <ImageView fitHeight="800.0" fitWidth="808.0" layoutX="-1.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../images/Gemini_Generated_Image_wna2y1wna2y1wna2.png" />
+            <Image url="@../images/Courtroom.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="122.0" stroke="BLACK" strokeType="INSIDE" width="800.0" />
@@ -92,12 +92,11 @@
          </font>
       </Label>
       <Rectangle fx:id="rectAiWitness" fill="TRANSPARENT" height="353.0" layoutX="518.0" layoutY="381.0" onMouseClicked="#handleRectangleClick" stroke="#9B59B6" strokeWidth="2.0" translateY="-100.0" width="167.0" />
-      <Button layoutX="331.0" layoutY="829.0" mnemonicParsing="false" prefHeight="50.0" prefWidth="169.0" style="-fx-background-color: #27AE60; -fx-text-fill: white;" text="Make My Verdict" translateY="-100.0">
+      <Button fx:id="btnVerdict" layoutX="331.0" layoutY="829.0" mnemonicParsing="false" onAction="#onVerdictClicked" prefHeight="50.0" prefWidth="169.0" style="-fx-background-color: #27AE60; -fx-text-fill: white;" text="Make My Verdict" translateY="-100.0">
          <font>
             <Font size="19.0" />
          </font>
       </Button>
-      <Rectangle fx:id="rectJudge" arcHeight="5.0" arcWidth="5.0" fill="TRANSPARENT" height="50.0" layoutX="332.0" layoutY="828.0" onMouseClicked="#handleRectangleClick" stroke="#00ff6f" strokeType="INSIDE" translateY="-100.0" width="169.0" />
       
    </children>
 </Pane>

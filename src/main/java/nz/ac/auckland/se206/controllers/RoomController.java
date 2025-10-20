@@ -5,13 +5,14 @@ import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.control.Button;
 import javafx.scene.control.Label;
-import javafx.scene.input.KeyEvent;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import nz.ac.auckland.se206.App;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 
@@ -34,7 +35,7 @@ public class RoomController {
   @FXML private Rectangle rectAiDefendant;
   @FXML private Rectangle rectHumanWitness;
   @FXML private Rectangle rectAiWitness;
-  @FXML private Rectangle rectInteractable;
+  @FXML private Button btnVerdict;
   @FXML private Label lblTimer;
   @FXML private Label lblScenario;
   @FXML private Pane room;
@@ -43,10 +44,7 @@ public class RoomController {
   @FXML
   public void initialize() {
     if (isFirstTimeInit) {
-      TextToSpeech.speak(
-          "Welcome to TrialAI"); // ORIGINAL TTS: "Welcome to TrialAI. You have 5 minutes to
-      // question all three participants and determine if the AI Art
-      // System acted ethically"
+      TextToSpeech.speak("Welcome to TrialAI");
       isFirstTimeInit = false;
 
       room.sceneProperty()
@@ -85,18 +83,6 @@ public class RoomController {
     }
   }
 
-  /** Handles key pressed events. */
-  @FXML
-  public void onKeyPressed(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " pressed");
-  }
-
-  /** Handles key released events. */
-  @FXML
-  public void onKeyReleased(KeyEvent event) {
-    System.out.println("Key " + event.getCode() + " released");
-  }
-
   /** Handles mouse clicks on participant rectangles. */
   @FXML
   private void handleRectangleClick(MouseEvent event) throws IOException {
@@ -108,20 +94,32 @@ public class RoomController {
     Rectangle clickedRectangle = (Rectangle) event.getSource();
     String rectangleId = clickedRectangle.getId();
 
-    context.handleRectangleClick(event, rectangleId);
+    if (context.hasFlashbackBeenShown(rectangleId) == false) {
+      App.openFirstRoom(event, rectangleId);
+    } else {
+      // Already chatted before - go straight to chat
+      Stage stage = (Stage) ((javafx.scene.Node) event.getSource()).getScene().getWindow();
+      App.openChat(rectangleId, stage);
+    }
   }
 
-  /** Handles the legacy guess button (redirects to verdict phase). */
   @FXML
-  private void handleGuessClick(ActionEvent event) throws IOException {
-    if (!context.isGameEnded()) {
-      TextToSpeech.speak(
-          "Continue investigating"); // ORIGINAL TTS: "Continue investigating! Click on participants
-      // to learn more about the incident."
+  private void onVerdictClicked(ActionEvent event) throws IOException {
+    if (context.isGameEnded()) {
+      return; // Already in verdict phase
+    }
+
+    if (!context.hasChattedWithAllParticipants()) {
+      TextToSpeech.speak("Cannot make verdict yet. Please speak to all participants first.");
+      return;
     } else {
-      TextToSpeech.speak(
-          "Make your verdict"); // ORIGINAL TTS: "Make your verdict: Is the AI guilty or not guilty
-      // of acting unethically?"
+      context.setState(context.getGuessingState());
+      context.endInvestigation(); // Notify context that investigation has ended
+      try {
+        App.openVerdictChat();
+      } catch (IOException ex) {
+        ex.printStackTrace();
+      }
     }
   }
 }
