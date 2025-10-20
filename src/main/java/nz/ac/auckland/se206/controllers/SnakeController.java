@@ -154,7 +154,7 @@ public class SnakeController {
     gc.fillRect(0, 0, WIDTH * TILE, HEIGHT * TILE);
     gc.setFill(Color.BLACK);
     gc.setFont(new Font(20));
-    gc.fillText("Press START to begin", 80, HEIGHT * TILE / 2);
+    gc.fillText("Press START to begin \n Use WASD to move", 80, HEIGHT * TILE / 2);
   }
 
   private void onGameWon() {
