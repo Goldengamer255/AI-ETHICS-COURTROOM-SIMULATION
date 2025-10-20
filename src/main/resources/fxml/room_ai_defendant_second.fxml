@@ -12,7 +12,7 @@
    <children>
       <ImageView fitHeight="874.0" fitWidth="806.0" pickOnBounds="true" preserveRatio="true">
          <image>
-            <Image url="@../../../../../../206%20Final/trial-ai-beta-and-final-team-23/src/main/resources/images/AI%20Art%20System.png" />
+            <Image url="@../images/Gemini_Generated_Image_ohvrrzohvrrzohvr.png" />
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="751.0" layoutX="34.0" layoutY="28.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="739.0" />
