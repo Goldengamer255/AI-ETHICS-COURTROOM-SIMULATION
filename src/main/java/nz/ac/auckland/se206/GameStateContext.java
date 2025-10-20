@@ -1,13 +1,14 @@
 package nz.ac.auckland.se206;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import javafx.fxml.FXML;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.Pane;
 import javafx.stage.Stage;
-import nz.ac.auckland.se206.controllers.ChatController;
 import nz.ac.auckland.se206.controllers.RoomController;
 import nz.ac.auckland.se206.speech.TextToSpeech;
 import nz.ac.auckland.se206.states.GameOver;
@@ -24,6 +25,9 @@ public class GameStateContext {
   // Static fields first
   private static GameStateContext instance;
   private Stage currentStage;
+
+  // chat history
+  private Map<String, List<String>> conversationHistory;
 
   /** Gets the singleton instance of GameStateContext. */
   public static GameStateContext getInstance() {
@@ -51,16 +55,20 @@ public class GameStateContext {
   private boolean interactableUsed = false;
   private boolean interactableShown = false; // Flag to track if interactable has been shown once
   private Stage stage;
-  // GameStateContext context = GameStateContext.getInstance();
-  private ChatController chatController = new ChatController();
 
   /** Constructs a new GameStateContext and initializes the game states and participants. */
   private GameStateContext() {
-    gameStartedState = new GameStarted(this, chatController);
-    guessingState = new Guessing(this, chatController);
+    gameStartedState = new GameStarted(this);
+    guessingState = new Guessing(this);
     gameOverState = new GameOver(this);
 
     gameState = gameStartedState; // Initial state
+
+    // Shared conversation history for all participants
+    conversationHistory = new HashMap<>();
+    conversationHistory.put("AI Art System", new ArrayList<>());
+    conversationHistory.put("Museum Curator", new ArrayList<>());
+    conversationHistory.put("AI Art Expert", new ArrayList<>());
 
     // Initialize participants for art replacement trial
     rectanglesToParticipant = new HashMap<>();
@@ -80,9 +88,6 @@ public class GameStateContext {
     memoryInteractableUsed.put("rectAiDefendant", false);
     memoryInteractableUsed.put("rectHumanWitness", false);
     memoryInteractableUsed.put("rectAiWitness", false);
-    memoryInteractableUsed.put("rectMilk", false);
-    memoryInteractableUsed.put("rectComputer", false);
-    memoryInteractableUsed.put("rectAnalyse", false);
 
     // Track chat states
     participantChatted = new HashMap<>();
@@ -102,29 +107,16 @@ public class GameStateContext {
     return timer;
   }
 
-  /** Ends the game when timer runs out. */
-  public void endGame() {
+  /** Ends the investigation when timer runs out. */
+  public void endInvestigation() {
     getTimer().startVerdictTimer(60);
-    // checks if player has chatted with all participants
-    if (participantChatted.get("AI Art System")
-        && participantChatted.get("Museum Curator")
-        && participantChatted.get("AI Art Expert")) {
-      TextToSpeech.speak("You have 60 seconds to make your verdict!");
-    } else {
-      getTimer().stopTimer();
-      TextToSpeech.speak("You have not spoken with all participants. Game over.");
-      setState(gameOverState);
-    }
+    TextToSpeech.speak("You have 60 seconds to make your verdict!");
   }
 
   /** Ends the verdict timer when time runs out. */
   public void endVerdict(boolean verdictMade) {
-    if (verdictMade) {
-      TextToSpeech.speak("The trial has concluded with your verdict.");
-    } else {
-      TextToSpeech.speak("Time is up! You did not make a verdict in time.");
-    }
     getTimer().stopTimer();
+    TextToSpeech.speak("The trial has concluded.");
   }
 
   /** Sets the current state of the game. */
@@ -145,6 +137,10 @@ public class GameStateContext {
   /** Gets the game over state. */
   public GameState getGameOverState() {
     return gameOverState;
+  }
+
+  public Map<String, List<String>> getConversationHistory() {
+    return conversationHistory;
   }
 
   /** Gets the flashback states for all participants. */
@@ -376,11 +372,6 @@ public class GameStateContext {
     gameState.handleRectangleClick(event, rectangleId);
   }
 
-  /** Handles guess/verdict button clicks. */
-  public void handleGuessClick() throws IOException {
-    gameState.handleGuessClick();
-  }
-
   /** Handles reset button clicks. */
   public void handleResetClick() throws IOException {
     // Reset all game states and data
@@ -402,7 +393,12 @@ public class GameStateContext {
     GameTimer.getInstance().stopTimer();
     GameTimer.getInstance().startTimer(300); // Restart 5-minute timer
 
-    instance = null; // Reset the singleton instance to start a new game
+    // reset conversation history
+    conversationHistory.clear();
+    conversationHistory.put("AI Art System", new ArrayList<>());
+    conversationHistory.put("Museum Curator", new ArrayList<>());
+    conversationHistory.put("AI Art Expert", new ArrayList<>());
+
     App.restartApp();
   }
 }

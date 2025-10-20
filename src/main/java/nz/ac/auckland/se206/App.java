@@ -8,8 +8,11 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
-import nz.ac.auckland.se206.controllers.ChatController;
+import nz.ac.auckland.se206.controllers.AiArtExpertController;
+import nz.ac.auckland.se206.controllers.AiArtSystemController;
+import nz.ac.auckland.se206.controllers.MuseumCuratorController;
 import nz.ac.auckland.se206.controllers.RoomFirstController;
+import nz.ac.auckland.se206.controllers.VerdictController;
 
 /**
  * This is the entry point of the TrialAI JavaFX application. TrialAI is an interactive AI
@@ -95,26 +98,48 @@ public class App extends Application {
    *     Expert)
    * @throws IOException if the FXML file is not found
    */
-  public static void openChat(MouseEvent event, String participantRole) throws IOException {
-    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/chat.fxml"));
+  public static void openChat(String rectangleId, Stage stage) throws IOException {
+    String fileName = "";
+    switch (rectangleId) {
+      case "rectAiDefendant":
+        fileName = "/fxml/ai_art_system_chat.fxml";
+        break;
+      case "rectHumanWitness":
+        fileName = "/fxml/museum_curator_chat.fxml";
+        break;
+      case "rectAiWitness":
+        fileName = "/fxml/ai_art_expert_chat.fxml";
+        break;
+      case "Judge":
+        fileName = "/fxml/judge_chat.fxml";
+        break;
+      default:
+        break;
+    }
+    FXMLLoader loader = new FXMLLoader(App.class.getResource(fileName));
     Parent root = loader.load();
 
-    ChatController chatController = loader.getController();
-    chatController.setProfession(participantRole);
+    switch (rectangleId) {
+      case "rectAiDefendant":
+        AiArtSystemController systemController = loader.getController();
+        systemController.loadChatHistory();
+        break;
+      case "rectHumanWitness":
+        MuseumCuratorController curatorController = loader.getController();
+        curatorController.loadChatHistory();
+        break;
+      case "rectAiWitness":
+        AiArtExpertController expertController = loader.getController();
+        expertController.loadChatHistory();
+        break;
+      default:
+        break;
+    }
 
-    Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+    // open the chosen chat scene
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
-
-    // show message from judge if role is judge
-    if (participantRole.equals("Judge")) {
-      System.out.println("DEBUG - Now make your verdict, and type your rationale");
-      chatController.showJudgeIntroMessage();
-    } else {
-      // load chat history
-      chatController.loadChatHistory(participantRole);
-    }
   }
 
   /**
@@ -132,6 +157,24 @@ public class App extends Application {
     stage.show();
     root.requestFocus();
     GameStateContext.getInstance().setStage(stage);
+  }
+
+  /**
+   * opens the verdict chat directly
+   *
+   * @param event the mouse event that triggered the method
+   */
+  public static void openVerdictChat() throws IOException {
+    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/verdict.fxml"));
+    Parent root = loader.load();
+
+    VerdictController verdictController = loader.getController();
+
+    // open the verdict chat scene
+    Stage stage = (Stage) GameStateContext.getInstance().getStage();
+    scene = new Scene(root);
+    stage.setScene(scene);
+    stage.show();
   }
 
   /** Restarts the application by closing and reopening the main stage. */
