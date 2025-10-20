@@ -156,14 +156,26 @@ public class GameStateContext {
     return stage;
   }
 
+  // ==== Snake game / AI Art System integration ====
+  private int bugCount = 0;
   private boolean aiBugFound = false;
 
+  // Tracks how many bugs have been caught in Snake
+  public int getBugCount() {
+    return bugCount;
+  }
+
+  public void setBugCount(int bugCount) {
+    this.bugCount = bugCount;
+  }
+
+  // Used to signal that all bugs have been caught (trigger AI response)
   public boolean isAiBugFound() {
     return aiBugFound;
   }
 
-  public void setAiBugFound(boolean value) {
-    aiBugFound = value;
+  public void setAiBugFound(boolean aiBugFound) {
+    this.aiBugFound = aiBugFound;
   }
 
   /** Gets the remaining time in seconds. */

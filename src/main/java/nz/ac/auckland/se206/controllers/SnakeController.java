@@ -48,6 +48,8 @@ public class SnakeController {
   private AnimationTimer timer;
   private GameTimer gameTimer = GameTimer.getInstance();
   private GameStateContext context = GameStateContext.getInstance();
+  private int bugsCaught = 0;
+  private final int TOTAL_BUGS = 3;
   private Image bugImage = new Image(getClass().getResourceAsStream("/images/ladybug-icon.png"));
 
   enum Dir {
@@ -242,7 +244,10 @@ public class SnakeController {
       double dy = (snake.get(0).y - bug.y);
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
         bugs.remove(bug);
+        bugsCaught++;
+        context.setBugCount(bugsCaught);
         if (bugs.isEmpty()) {
+          context.setAiBugFound(true);
           gameOver = true;
           win = true;
           lblStatus.setTextFill(Color.GREEN);

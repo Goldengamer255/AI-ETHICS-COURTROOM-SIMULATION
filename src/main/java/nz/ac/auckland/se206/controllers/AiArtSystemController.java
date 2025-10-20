@@ -77,56 +77,55 @@ public class AiArtSystemController {
     timerUpdater.setCycleCount(Timeline.INDEFINITE);
     timerUpdater.play();
 
-    // periodically check if player found bug in Snake game
-    Timeline checkBugFound =
+    // --- Check for Snake game updates ---
+    Timeline bugCheck =
         new Timeline(
             new KeyFrame(
                 Duration.seconds(1),
                 e -> {
-                  if (GameStateContext.getInstance().isAiBugFound()) {
-                    showDebugMessage();
-                    GameStateContext.getInstance().setAiBugFound(false); // reset
+                  GameStateContext ctx = GameStateContext.getInstance();
+
+                  int bugCount = ctx.getBugCount();
+
+                  // Show progress messages for 1st & 2nd bugs
+                  if (bugCount > 0 && bugCount < 3) {
+                    // showBugProgressMessage(bugCount);
+                    ctx.setBugCount(-bugCount); // mark displayed (negate to avoid repeat)
+                  }
+
+                  // When all bugs are caught
+                  if (ctx.isAiBugFound()) {
+                    showFinalDebugMessage();
+                    ctx.setAiBugFound(false); // reset
                   }
                 }));
-    checkBugFound.setCycleCount(Timeline.INDEFINITE);
-    checkBugFound.play();
+    bugCheck.setCycleCount(Timeline.INDEFINITE);
+    bugCheck.play();
   }
 
-  private void typeText(String text) {
-    new Thread(
-            () -> {
-              for (char c : text.toCharArray()) {
-                Platform.runLater(() -> txtaChat.appendText(String.valueOf(c)));
-                try {
-                  Thread.sleep(25);
-                } catch (InterruptedException ignored) {
-                }
-              }
-              Platform.runLater(() -> txtaChat.appendText("\n"));
-            })
-        .start();
-  }
-
-  private void showDebugMessage() {
+  private void showBugProgressMessage(int count) {
     Platform.runLater(
         () -> {
+          txtaChat.setFont(javafx.scene.text.Font.font("Consolas", 13));
+          String message = "\nYou found " + count + (count == 1 ? " bug!" : " bugs!") + "\n";
+          txtaChat.appendText(message);
+        });
+  }
+
+  private void showFinalDebugMessage() {
+    Platform.runLater(
+        () -> {
+          String time = java.time.LocalTime.now().withNano(0).toString();
           String aiPrompt = GameStateContext.getInstance().getAiDefendantPrompt();
           String message;
-          String color =
-              aiPrompt != null && aiPrompt.toLowerCase().contains("ethics")
-                  ? "#FFD700" // golden for ethics logs
-                  : "#00FF6F"; // green for system logs
-
+          String colour = "RED";
           txtaChat.setStyle(
-              "-fx-font-family: 'Consolas'; -fx-font-size: 13; -fx-text-fill: " + color + ";");
-
-          if (aiPrompt != null && aiPrompt.toLowerCase().contains("optimization")) {
-            message = "[SYSTEM_LOG]: Bug detected in optimization protocol — patch successful.";
-          } else if (aiPrompt != null && aiPrompt.toLowerCase().contains("ethics")) {
-            message = "[DEBUG]: Ethical constraint routine repaired — anomaly resolved.";
-          } else {
-            message = "[LOG]: Bug successfully found and neutralised.";
-          }
+              "-fx-font-family: 'Consolas'; -fx-font-size: 13; -fx-text-fill: " + colour + ";");
+          message =
+              "[SYSTEM_LOG "
+                  + time
+                  + "]: Bug detected in optimisation module — reveals AI's disregard for cultural"
+                  + " preservation values.";
 
           // Preserve previous chat styling
           String styledMessage = "\n" + "[SYSTEM_LOG]:> " + message + "\n";
