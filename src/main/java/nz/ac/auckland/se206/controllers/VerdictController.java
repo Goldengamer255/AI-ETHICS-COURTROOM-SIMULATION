@@ -150,7 +150,7 @@ public class VerdictController {
               .setTopP(0.8)
               .setModel(Model.GPT_4_1_MINI)
               .setMaxTokens(2500); // Very short responses - single sentence only
-      runGpt(new ChatMessage("system", getSystemPrompt()));
+      runChatCompletion(new ChatMessage("system", getSystemPrompt()));
     } catch (ApiProxyException e) {
       e.printStackTrace();
     }
@@ -210,9 +210,15 @@ public class VerdictController {
       int nextQ = text.indexOf('?', idx);
 
       int nextEnd = -1;
-      if (nextPeriod != -1) nextEnd = nextPeriod;
-      if (nextExcl != -1 && (nextEnd == -1 || nextExcl < nextEnd)) nextEnd = nextExcl;
-      if (nextQ != -1 && (nextEnd == -1 || nextQ < nextEnd)) nextEnd = nextQ;
+      if (nextPeriod != -1) {
+        nextEnd = nextPeriod;
+      }
+      if (nextExcl != -1 && (nextEnd == -1 || nextExcl < nextEnd)) {
+        nextEnd = nextExcl;
+      }
+      if (nextQ != -1 && (nextEnd == -1 || nextQ < nextEnd)) {
+        nextEnd = nextQ;
+      }
 
       if (nextEnd == -1) {
         // No more sentence terminators; take the rest
@@ -240,7 +246,7 @@ public class VerdictController {
   }
 
   /** Runs the GPT model with a given chat message. */
-  private ChatMessage runGpt(ChatMessage msg) throws ApiProxyException {
+  private ChatMessage runChatCompletion(ChatMessage msg) throws ApiProxyException {
     chatCompletionRequest.addMessage(msg);
     try {
       ChatCompletionResult chatCompletionResult = chatCompletionRequest.execute();
@@ -269,7 +275,7 @@ public class VerdictController {
     ChatMessage msg = new ChatMessage("user", message);
     appendChatMessage(msg);
 
-    runGpt(msg);
+    runChatCompletion(msg);
     this.getContext().endVerdict(true);
   }
 
@@ -287,7 +293,7 @@ public class VerdictController {
       ChatMessage msg = new ChatMessage("user", message);
       appendChatMessage(msg);
       try {
-        runGpt(msg);
+        runChatCompletion(msg);
       } catch (Exception e) {
         e.printStackTrace();
       }
