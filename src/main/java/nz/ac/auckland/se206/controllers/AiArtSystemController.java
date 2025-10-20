@@ -43,6 +43,7 @@ public class AiArtSystemController {
   @FXML private Button btnSend;
   @FXML private Button btnReturn;
   @FXML private Label lblTimer;
+  @FXML private Button btnSnake;
   // Interactable elements
   @FXML private Parent chatRoot;
 
@@ -101,15 +102,22 @@ public class AiArtSystemController {
                 }));
     bugCheck.setCycleCount(Timeline.INDEFINITE);
     bugCheck.play();
-  }
 
-  private void showBugProgressMessage(int count) {
-    Platform.runLater(
-        () -> {
-          txtaChat.setFont(javafx.scene.text.Font.font("Consolas", 13));
-          String message = "\nYou found " + count + (count == 1 ? " bug!" : " bugs!") + "\n";
-          txtaChat.appendText(message);
-        });
+    // --- Restore Snake game state when returning to chat ---
+    GameStateContext ctx = GameStateContext.getInstance();
+
+    // Restore previous system log if available
+    String savedMessage = ctx.getAiSystemLogMessage();
+
+    // Disable the game button if needed
+    if (ctx.isSnakeGameButtonDisabled()) {
+      btnSnake.setDisable(true);
+      btnSnake.setText("Game Completed");
+      // Update conversation history to record this event
+      List<String> currentHistory = conversationHistory.get("AI Art System");
+      currentHistory.add(savedMessage);
+      conversationHistory.put("AI Art System", currentHistory);
+    }
   }
 
   private void showFinalDebugMessage() {
