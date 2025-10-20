@@ -16,6 +16,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -34,8 +35,8 @@ public class SnakeController {
   @FXML private Label lblStatus;
 
   // game constants
-  private static final int WIDTH = 20, HEIGHT = 20, TILE = 20, SPEED = 6;
-  private int foodX, foodY;
+  private static final int TILE = 30, SPEED = 6;
+  private static final int WIDTH = 400 / TILE, HEIGHT = 400 / TILE;
   private Dir direction = Dir.right;
   private boolean gameRunning = false;
   private boolean gameOver = false;
@@ -45,6 +46,7 @@ public class SnakeController {
   private final Random rand = new Random();
   private AnimationTimer timer;
   private GameTimer gameTimer = GameTimer.getInstance();
+  private Image bugImage = new Image(getClass().getResourceAsStream("/images/ladybug-icon.png"));
 
   enum Dir {
     left,
@@ -52,6 +54,19 @@ public class SnakeController {
     up,
     down
   }
+
+  static class Bug {
+    int x, y;
+    Dir dir;
+
+    Bug(int x, int y, Dir dir) {
+      this.x = x;
+      this.y = y;
+      this.dir = dir;
+    }
+  }
+
+  private final List<Bug> bugs = new ArrayList<>();
 
   static class Corner {
     int x, y;
@@ -126,7 +141,7 @@ public class SnakeController {
     win = false;
     snake.clear();
     for (int i = 0; i < 3; i++) snake.add(new Corner(WIDTH / 2, HEIGHT / 2));
-    newFood();
+    newBugs();
     drawStart(gc);
     setupAnimation(gc);
   }
@@ -213,26 +228,107 @@ public class SnakeController {
       win = false;
     }
 
-    // check food
-    if (snake.get(0).x == foodX && snake.get(0).y == foodY) {
-      gameOver = true;
-      win = true;
+    // check bug collisions
+    for (Bug bug : bugs) {
+      double dx = (snake.get(0).x - bug.x);
+      double dy = (snake.get(0).y - bug.y);
+      if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
+        bugs.remove(bug);
+        if (bugs.isEmpty()) {
+          gameOver = true;
+          win = true;
+        }
+        break;
+      }
     }
 
+    moveBugs();
     // draw
     gc.setFill(Color.WHITE);
     gc.fillRect(0, 0, WIDTH * TILE, HEIGHT * TILE);
-    gc.setFill(Color.ORANGE);
-    gc.fillOval(foodX * TILE, foodY * TILE, TILE, TILE);
-    for (Corner c : snake) {
+    for (Bug bug : bugs) {
+      if (rand.nextBoolean()) {
+        gc.drawImage(bugImage, (bug.x + 1) * TILE - 2, bug.y * TILE + 2, -(TILE - 4), TILE - 4);
+      } else {
+        gc.drawImage(bugImage, bug.x * TILE + 2, bug.y * TILE + 2, TILE - 4, TILE - 4);
+      }
+    }
+
+    String[] letters = {"Y", "O", "U"};
+    for (int i = 0; i < snake.size(); i++) {
+      Corner c = snake.get(i);
       gc.setFill(Color.LIGHTGREEN);
-      gc.fillRect(c.x * TILE, c.y * TILE, TILE - 1, TILE - 1);
+      gc.fillRect(c.x * TILE, c.y * TILE, TILE, TILE);
+
+      if (i < letters.length) {
+        gc.setFill(Color.BLACK);
+        gc.setFont(new Font(14));
+        gc.fillText(letters[i], c.x * TILE + TILE / 3.0, c.y * TILE + TILE * 0.7);
+      }
     }
   }
 
-  private void newFood() {
-    foodX = rand.nextInt(WIDTH);
-    foodY = rand.nextInt(HEIGHT);
+  private void newBugs() {
+    bugs.clear();
+    for (int i = 0; i < 3; i++) {
+      bugs.add(new Bug(rand.nextInt(WIDTH), rand.nextInt(HEIGHT), Dir.values()[rand.nextInt(4)]));
+    }
+  }
+
+  private void moveBugs() {
+    for (int s = 0; s < 1; s++) {
+      for (Bug bug : bugs) {
+        switch (bug.dir) {
+          case up:
+            bug.y--;
+            break;
+          case down:
+            bug.y++;
+            break;
+          case left:
+            bug.x--;
+            break;
+          case right:
+            bug.x++;
+            break;
+        }
+
+        // bounce if bug hits snake body
+        for (Corner part : snake) {
+          if (bug.x == part.x && bug.y == part.y) {
+            // reverse bug direction like hitting a wall
+            switch (bug.dir) {
+              case up:
+                bug.dir = Dir.down;
+                bug.y += 1;
+                break;
+              case down:
+                bug.dir = Dir.up;
+                bug.y -= 1;
+                break;
+              case left:
+                bug.dir = Dir.right;
+                bug.x += 1;
+                break;
+              case right:
+                bug.dir = Dir.left;
+                bug.x -= 1;
+                break;
+            }
+            break;
+          }
+        }
+
+        // bounce off walls
+        if (bug.x <= 0 && bug.dir == Dir.left) bug.dir = Dir.right;
+        if (bug.x >= WIDTH - 1 && bug.dir == Dir.right) bug.dir = Dir.left;
+        if (bug.y <= 0 && bug.dir == Dir.up) bug.dir = Dir.down;
+        if (bug.y >= HEIGHT - 1 && bug.dir == Dir.down) bug.dir = Dir.up;
+
+        // occasionally change direction
+        if (rand.nextInt(10) == 0) bug.dir = Dir.values()[rand.nextInt(4)];
+      }
+    }
   }
 
   @FXML
