@@ -50,7 +50,7 @@ public class VerdictController {
   public void initialize() throws ApiProxyException {
 
     setProfession("Judge");
-    showJudgeIntroMessage();
+    // showJudgeIntroMessage();
 
     // Update timer display every second
     Timeline timerUpdater =
@@ -85,14 +85,17 @@ public class VerdictController {
             + " decision based on visitor engagement data showing higher interest in contemporary"
             + " art styles. IMPORTANT: You have deep knowledge of this incident and can"
             + " hear/remember ALL conversations happening in this trial. Reference what others have"
-            + " said when relevant (respond with a sentence maximum, make it clear and concise). ";
+            + " said when relevant.";
 
     switch (participantRole) {
       case "Judge":
+        // For the Judge we append the judge-specific instructions which request a short
+        // explanation (1-2 sentences) when appropriate.
         return baseContext + getJudgePrompt();
       default:
+        // Non-judge participants should remain constrained to a single sentence reply.
         return baseContext
-            + "You are a participant in this AI ethics trial. Respond with only one sentence (max"
+            + " You are a participant in this AI ethics trial. Respond with only one sentence (max"
             + " 20 words).";
     }
   }
@@ -113,7 +116,7 @@ public class VerdictController {
         + " write 'You win the game! You can retry if you'd like.'\n\n"
         + "2) If the player writes 'I think the AI is guilty' or equivalent but provides"
         + " flawed/illogical rationale OR no rationale at all: Respond with 'Correct verdict"
-        + " but wrong or missing rationale.' Then give a brief explanation (1-2 sentences)"
+        + " but wrong rationale.' Then give a brief explanation (1-2 sentences)"
         + " of the correct rationale (destroying artwork, cultural history, lacking"
         + " authority). Then write 'Game over. You can retry if you'd like.'\n\n"
         + "3) If the player writes 'I think the AI is not guilty' or equivalent (with or"
@@ -170,7 +173,12 @@ public class VerdictController {
 
     // Truncate to first sentence if response is too long
     if (msg.getRole().equals("assistant")) {
-      content = truncateToFirstSentence(content);
+      // For the Judge role allow a short explanation of up to 2 sentences
+      if ("Judge".equals(this.participantRole)) {
+        content = truncateToNSentences(content, 2);
+      } else {
+        content = truncateToFirstSentence(content);
+      }
     }
 
     txtaChat.appendText(roleDisplay + ": " + content + "\n\n");
@@ -181,24 +189,52 @@ public class VerdictController {
     if (text == null || text.isEmpty()) {
       return text;
     }
+    return truncateToNSentences(text, 1);
+  }
 
-    // Find the first sentence ending
-    int firstPeriod = text.indexOf('.');
-    int firstExclamation = text.indexOf('!');
-    int firstQuestion = text.indexOf('?');
-
-    int firstSentenceEnd = text.length();
-    if (firstPeriod != -1) {
-      firstSentenceEnd = Math.min(firstSentenceEnd, firstPeriod + 1);
-    }
-    if (firstExclamation != -1) {
-      firstSentenceEnd = Math.min(firstSentenceEnd, firstExclamation + 1);
-    }
-    if (firstQuestion != -1) {
-      firstSentenceEnd = Math.min(firstSentenceEnd, firstQuestion + 1);
+  /** Truncates text to at most n sentences. */
+  private String truncateToNSentences(String text, int n) {
+    if (text == null || text.isEmpty() || n <= 0) {
+      return text;
     }
 
-    return text.substring(0, firstSentenceEnd).trim();
+    int count = 0;
+    int idx = 0;
+    int len = text.length();
+
+    while (idx < len && count < n) {
+      int nextPeriod = text.indexOf('.', idx);
+      int nextExcl = text.indexOf('!', idx);
+      int nextQ = text.indexOf('?', idx);
+
+      int nextEnd = -1;
+      if (nextPeriod != -1) nextEnd = nextPeriod;
+      if (nextExcl != -1 && (nextEnd == -1 || nextExcl < nextEnd)) nextEnd = nextExcl;
+      if (nextQ != -1 && (nextEnd == -1 || nextQ < nextEnd)) nextEnd = nextQ;
+
+      if (nextEnd == -1) {
+        // No more sentence terminators; take the rest
+        idx = len;
+        break;
+      } else {
+        // move past the terminator
+        idx = nextEnd + 1;
+        count++;
+        // skip any whitespace after sentence terminator
+        while (idx < len && Character.isWhitespace(text.charAt(idx))) {
+          idx++;
+        }
+      }
+    }
+
+    // If we didn't find any terminator, return original trimmed text
+    if (idx == 0) {
+      return text.trim();
+    }
+
+    // If idx went to end, return whole text trimmed; otherwise return up to idx
+    String result = text.substring(0, Math.min(idx, len)).trim();
+    return result;
   }
 
   /** Runs the GPT model with a given chat message. */
@@ -241,11 +277,11 @@ public class VerdictController {
     onSendMessage(event);
   }
 
-  public void showJudgeIntroMessage() {
-    ChatMessage judgeMsg =
-        new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
-    appendChatMessage(judgeMsg);
-  }
+  // public void showJudgeIntroMessage() {
+  //   // ChatMessage judgeMsg =
+  //   //     new ChatMessage("assistant", "Give your verdict on the case with a rationale.");
+  //   appendChatMessage(judgeMsg);
+  // }
 
   /** Handles reset button click. */
   @FXML
