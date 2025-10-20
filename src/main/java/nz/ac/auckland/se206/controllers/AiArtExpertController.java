@@ -43,6 +43,7 @@ public class AiArtExpertController {
   @FXML private Button btnReturn;
   @FXML private Label lblTimer;
   // Interactable elements
+  @FXML private Button btnOpenMemoryGame;
 
   private ChatCompletionRequest chatCompletionRequest;
 
