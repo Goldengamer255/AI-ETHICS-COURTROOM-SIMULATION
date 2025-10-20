@@ -67,18 +67,18 @@
     </Button>
 
     <!-- Interactable Element (Original Sketch File) - Initially Hidden -->
-    <ImageView fx:id="imgSketchFile" fitHeight="164.0" fitWidth="220.0" layoutX="341.0" layoutY="649.0" pickOnBounds="true" preserveRatio="true" translateX="-50.0" translateY="-115.0" visible="true">
+  <ImageView fx:id="imgSketchFile" fitHeight="164.0" fitWidth="220.0" layoutX="341.0" layoutY="649.0" pickOnBounds="true" preserveRatio="true" translateX="-50.0" translateY="-115.0" visible="true" onMouseClicked="#onInteract">
       <image>
         <Image url="@../images/cafe.png" />
       </image>
     </ImageView>
-      <Rectangle fx:id="btnInteract" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="126.0" layoutX="541.0" layoutY="534.0" onMouseClicked="#onInteract" opacity="0.62" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="220.0" />
-      <ImageView fx:id="imgSketchFile2" fitHeight="164.0" fitWidth="220.0" layoutX="43.0" layoutY="534.0" pickOnBounds="true" preserveRatio="true" visible="true">
+  <Rectangle fx:id="btnInteract" arcHeight="5.0" arcWidth="5.0" fill="DODGERBLUE" height="126.0" layoutX="541.0" layoutY="534.0" onMouseClicked="#onInteract" opacity="0.62" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="220.0" />
+  <ImageView fx:id="imgSketchFile2" fitHeight="164.0" fitWidth="220.0" layoutX="43.0" layoutY="534.0" pickOnBounds="true" preserveRatio="true" visible="true" onMouseClicked="#onInteract">
          <image>
             <Image url="@../images/cafe.png" />
          </image>
       </ImageView>
-      <ImageView fx:id="imgSketchFile3" fitHeight="164.0" fitWidth="220.0" layoutX="541.0" layoutY="534.0" pickOnBounds="true" preserveRatio="true" visible="true">
+  <ImageView fx:id="imgSketchFile3" fitHeight="164.0" fitWidth="220.0" layoutX="541.0" layoutY="534.0" pickOnBounds="true" preserveRatio="true" visible="true" onMouseClicked="#onInteract">
          <image>
             <Image url="@../images/cafe.png" />
          </image>

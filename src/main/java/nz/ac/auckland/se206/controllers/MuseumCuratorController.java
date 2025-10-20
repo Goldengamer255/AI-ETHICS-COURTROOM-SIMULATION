@@ -16,6 +16,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.ImageView;
+import javafx.scene.input.MouseEvent;
+import javafx.scene.shape.Rectangle;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -45,7 +47,9 @@ public class MuseumCuratorController {
   @FXML private Label lblTimer;
   // Interactable elements
   @FXML private ImageView imgSketchFile;
-  @FXML private Button btnInteract;
+  @FXML private ImageView imgSketchFile2;
+  @FXML private ImageView imgSketchFile3;
+  @FXML private Rectangle btnInteract;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -332,18 +336,111 @@ public class MuseumCuratorController {
 
   /** Handles interaction with the original sketch file. */
   @FXML
-  private void onInteract(ActionEvent event) {
+  private void onInteract(MouseEvent event) {
     GameStateContext context = RoomController.getContext();
-    // Mark as used when button is clicked (for game logic)
+
+    // Determine which ImageView was clicked. The rectangle overlaps one image so clicks
+    // may report the rectangle as source; use scene coordinates to detect the underlying
+    // image when needed.
+    Object src = event.getSource();
+    ImageView clickedImage = null;
+
+    if (src instanceof ImageView) {
+      clickedImage = (ImageView) src;
+    } else {
+      // Use scene coordinates and bounds to figure out which image (if any) was clicked.
+      double sceneX = event.getSceneX();
+      double sceneY = event.getSceneY();
+      try {
+        if (imgSketchFile != null
+            && imgSketchFile
+                .localToScene(imgSketchFile.getBoundsInLocal())
+                .contains(sceneX, sceneY)) {
+          clickedImage = imgSketchFile;
+        } else if (imgSketchFile2 != null
+            && imgSketchFile2
+                .localToScene(imgSketchFile2.getBoundsInLocal())
+                .contains(sceneX, sceneY)) {
+          clickedImage = imgSketchFile2;
+        } else if (imgSketchFile3 != null
+            && imgSketchFile3
+                .localToScene(imgSketchFile3.getBoundsInLocal())
+                .contains(sceneX, sceneY)) {
+          clickedImage = imgSketchFile3;
+        }
+      } catch (Exception e) {
+        // In case layout not yet ready, fallback to no image
+        clickedImage = null;
+      }
+    }
+
+    // If the clicked image is already disabled, ignore the click
+    if (clickedImage != null && clickedImage.isDisabled()) {
+      return;
+    }
+
+    // Default: not the original
+    boolean foundOriginal = false;
+    if (clickedImage != null && clickedImage == imgSketchFile) {
+      foundOriginal = true;
+    }
+
+    // Mark as used when interaction happens (for game logic)
     this.getContext().markInteractableUsed("rectHumanWitness");
     System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
     this.getContext().handleInteractableElement();
-    // Hide the elements
-    btnInteract.setVisible(false);
-    imgSketchFile.setVisible(false);
-    // Play audio feedback only when button is clicked
-    TextToSpeech.speak(
-        "original art found"); // ORIGINAL TTS: "You found the original Michelangelo sketch file
-    // showing historical art!"
+    // If an image was clicked, immediately disable the interact rectangle so it cannot
+    // be clicked afterwards (requirement: once an image is clicked its rectangle cannot
+    // be clicked again).
+    if (clickedImage != null && btnInteract != null) {
+      btnInteract.setDisable(true);
+      btnInteract.setMouseTransparent(true);
+      btnInteract.setOpacity(0.6);
+    }
+
+    if (foundOriginal) {
+      // Disable all sketch images now that original is found so none are clickable
+      if (imgSketchFile != null) {
+        imgSketchFile.setDisable(true);
+        imgSketchFile.setMouseTransparent(true);
+      }
+      if (imgSketchFile2 != null) {
+        imgSketchFile2.setDisable(true);
+        imgSketchFile2.setMouseTransparent(true);
+      }
+      if (imgSketchFile3 != null) {
+        imgSketchFile3.setDisable(true);
+        imgSketchFile3.setMouseTransparent(true);
+      }
+
+      // interact rectangle already disabled above when image clicked; ensure it's disabled
+      if (btnInteract != null) {
+        btnInteract.setDisable(true);
+        btnInteract.setMouseTransparent(true);
+      }
+
+      // Display chat message that the original artwork was found (as Museum Curator)
+      ChatMessage systemMsg =
+          new ChatMessage("assistant", "Original historical artwork was found.");
+      appendChatMessage(systemMsg);
+
+      // Update conversation history to record this event
+      List<String> currentHistory = conversationHistory.get("Museum Curator");
+      currentHistory.add("Museum Curator responded: Original historical artwork was found.");
+      conversationHistory.put("Museum Curator", currentHistory);
+
+      // Play audio feedback for the correct choice only
+      TextToSpeech.speak("Original artwork found");
+    } else {
+      // If wrong selection provide brief feedback in chat only (no TTS)
+      txtaChat.appendText("System: That is not the original artwork. Try another file.\n\n");
+
+      // Disable the clicked image so it can't be clicked again
+      if (clickedImage != null) {
+        clickedImage.setDisable(true);
+        clickedImage.setMouseTransparent(true);
+        clickedImage.setOpacity(0.6);
+      }
+    }
   }
 }
