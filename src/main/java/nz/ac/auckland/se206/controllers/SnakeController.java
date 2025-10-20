@@ -149,7 +149,7 @@ public class SnakeController {
   }
 
   private void resetGame(GraphicsContext gc) {
-  direction = Dir.RIGHT;
+    direction = Dir.RIGHT;
     gameRunning = false;
     gameOver = false;
     win = false;
@@ -268,7 +268,7 @@ public class SnakeController {
           win = true;
           lblStatus.setTextFill(Color.GREEN);
           lblStatus.setText("You found all 3 bugs!");
-          btnStart.setDisable(true);
+          btnStart.setDisable(false);
 
           // 🔧 Trigger AI Art System message after winning
           onGameWon();
@@ -306,7 +306,8 @@ public class SnakeController {
   private void newBugs() {
     bugs.clear();
     for (int i = 0; i < 3; i++) {
-      bugs.add(new Bug(random.nextInt(WIDTH), random.nextInt(HEIGHT), Dir.values()[random.nextInt(4)]));
+      bugs.add(
+          new Bug(random.nextInt(WIDTH), random.nextInt(HEIGHT), Dir.values()[random.nextInt(4)]));
     }
   }
 
