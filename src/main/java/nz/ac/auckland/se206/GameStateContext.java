@@ -80,8 +80,6 @@ public class GameStateContext {
     memoryInteractableUsed.put("rectAiDefendant", false);
     memoryInteractableUsed.put("rectHumanWitness", false);
     memoryInteractableUsed.put("rectAiWitness", false);
-    memoryInteractableUsed.put("rectMilk", false);
-    memoryInteractableUsed.put("rectComputer", false);
     memoryInteractableUsed.put("rectAnalyse", false);
 
     // Track chat states

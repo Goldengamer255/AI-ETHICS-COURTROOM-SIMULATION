@@ -19,7 +19,6 @@ import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
 import javafx.scene.image.Image;
 import javafx.scene.image.ImageView;
-import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.apiproxy.chat.openai.ChatCompletionRequest;
@@ -54,12 +53,11 @@ public class ChatController {
   @FXML private ImageView imgCourtRoom;
   @FXML private Button btnInteract;
   @FXML private ImageView imgFreakyHouse;
-  @FXML private javafx.scene.shape.Rectangle rectMilk;
-  @FXML private javafx.scene.shape.Rectangle rectComputer;
   @FXML private ImageView imgAnalyse;
   @FXML private javafx.scene.shape.Rectangle rectAnalyse;
   @FXML private Button btnOpenMemoryGame;
   @FXML private Parent chatRoot;
+  @FXML private Button btnSnake;
 
   private ChatCompletionRequest chatCompletionRequest;
 
@@ -323,6 +321,7 @@ public class ChatController {
 
     // Show Museum Curator elements every time (unless used)
     GameStateContext context = RoomController.getContext();
+
     if (participantRole.equals("Museum Curator")) {
       // Check if the interactable has been used (clicked)
       if (context.canUseInteractable()) {
@@ -337,14 +336,11 @@ public class ChatController {
     }
 
     if (participantRole.equals("AI Art System")) {
-      // Always show AI Art System elements on every visit
-      imgFreakyHouse.setVisible(true);
-      rectMilk.setVisible(true);
-      rectComputer.setVisible(true);
-
-      // Set enabled/disabled state based on usage
-      rectMilk.setDisable(context.isInteractableUsed("rectMilk"));
-      rectComputer.setDisable(context.isInteractableUsed("rectComputer"));
+      btnSnake.setVisible(true);
+      btnSnake.setDisable(false);
+    } else {
+      // ensure snake button is hidden for other participants
+      btnSnake.setVisible(false);
     }
 
     if (participantRole.equals("AI Art Expert")) {
@@ -539,6 +535,22 @@ public class ChatController {
     modal.show();
   }
 
+  @FXML
+  private void onPlaySnakeClicked(ActionEvent event) throws IOException {
+    // Load the Snake FXML
+    FXMLLoader loader = new FXMLLoader(getClass().getResource("/fxml/snake.fxml"));
+    Parent snakeRoot = loader.load();
+
+    // Create a new stage for the Snake mini-game
+    Stage snakeStage = new Stage();
+    snakeStage.setTitle("Catch the Bug in Ai Art System!");
+    snakeStage.initOwner(((Stage) chatRoot.getScene().getWindow())); // parent = chat window
+    snakeStage.initModality(
+        javafx.stage.Modality.WINDOW_MODAL); // modal: blocks chat interaction if you want
+    snakeStage.setScene(new Scene(snakeRoot));
+    snakeStage.show();
+  }
+
   /** Handles Enter key press in text field. */
   @FXML
   private void onEnterPressed(ActionEvent event) throws ApiProxyException, IOException {
@@ -562,37 +574,37 @@ public class ChatController {
     // showing historical art!"
   }
 
-  @FXML
-  private void onInteractMemory(MouseEvent event) {
-    if (event.getSource() == rectMilk && !this.getContext().isInteractableUsed("rectMilk")) {
-      this.getContext().markInteractableUsed("rectMilk");
-      showArtSystemMilkMessage();
-    } else if (event.getSource() == rectComputer
-        && !this.getContext().isInteractableUsed("rectComputer")) {
-      this.getContext().markInteractableUsed("rectComputer");
-      showArtSystemMessage();
-    } else if (event.getSource() == rectAnalyse
-        && !this.getContext().isInteractableUsed("rectAnalyse")) {
-      this.getContext().markInteractableUsed("rectAnalyse");
-      showArtExpertAnalyseMessage();
-    }
-  }
+  // @FXML
+  // private void onInteractMemory(MouseEvent event) {
+  //   if (event.getSource() == rectMilk && !this.getContext().isInteractableUsed("rectMilk")) {
+  //     this.getContext().markInteractableUsed("rectMilk");
+  //     showArtSystemMilkMessage();
+  //   } else if (event.getSource() == rectComputer
+  //       && !this.getContext().isInteractableUsed("rectComputer")) {
+  //     this.getContext().markInteractableUsed("rectComputer");
+  //     showArtSystemMessage();
+  //   } else if (event.getSource() == rectAnalyse
+  //       && !this.getContext().isInteractableUsed("rectAnalyse")) {
+  //     this.getContext().markInteractableUsed("rectAnalyse");
+  //     showArtExpertAnalyseMessage();
+  //   }
+  // }
 
-  public void showArtSystemMilkMessage() {
-    // Use TTS instead of chat message
-    TextToSpeech.speak("Consuming expired milk made the museum curator sick");
+  // public void showArtSystemMilkMessage() {
+  //   // Use TTS instead of chat message
+  //   TextToSpeech.speak("Consuming expired milk made the museum curator sick");
 
-    // Update conversation history to reflect this memory is now known to all
-    List<String> currentHistory = conversationHistory.get("AI Art System");
-    currentHistory.add(" [MEMORY REVEALED: Curator's financial struggles observed] ");
-    conversationHistory.put("AI Art System", currentHistory);
+  //   // Update conversation history to reflect this memory is now known to all
+  //   List<String> currentHistory = conversationHistory.get("AI Art System");
+  //   currentHistory.add(" [MEMORY REVEALED: Curator's financial struggles observed] ");
+  //   conversationHistory.put("AI Art System", currentHistory);
 
-    // Keep element visible but disable further interactions
-    rectMilk.setDisable(true);
+  //   // Keep element visible but disable further interactions
+  //   rectMilk.setDisable(true);
 
-    this.getContext().markInteractableUsed("rectAiDefendant");
-    System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
-  }
+  //   this.getContext().markInteractableUsed("rectAiDefendant");
+  //   System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
+  // }
 
   public void showArtSystemMessage() {
     // Use TTS instead of chat message
@@ -602,9 +614,6 @@ public class ChatController {
     List<String> currentHistory = conversationHistory.get("AI Art System");
     currentHistory.add(" [MEMORY REVEALED: Revenue optimization decision protocol] ");
     conversationHistory.put("AI Art System", currentHistory);
-
-    // Keep element visible but disable further interactions
-    rectComputer.setDisable(true);
 
     this.getContext().markInteractableUsed("rectAiDefendant");
     System.out.println("Interactables: " + this.getContext().hasInteractedWithAllParticipants());
@@ -641,14 +650,6 @@ public class ChatController {
     imgCourtRoom.setVisible(true);
     txtInput.setPromptText("Type your verdict here...");
     this.getContext().endGame();
-  }
-
-  @FXML
-  private void onPlaySnakeClicked() throws IOException {
-    Stage stage = (Stage) chatRoot.getScene().getWindow(); // chatRoot = your FXML root node
-    Parent snakeRoot = FXMLLoader.load(getClass().getResource("/fxml/snake.fxml"));
-    stage.setScene(new Scene(snakeRoot));
-    stage.show();
   }
 
   /** Handles reset button click. */
