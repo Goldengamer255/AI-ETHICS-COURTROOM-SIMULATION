@@ -15,6 +15,7 @@ import javafx.scene.canvas.Canvas;
 import javafx.scene.canvas.GraphicsContext;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
+import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
@@ -44,6 +45,7 @@ public class SnakeController {
   private final Random rand = new Random();
   private AnimationTimer timer;
   private GameTimer gameTimer = GameTimer.getInstance();
+  private Image bugImage = new Image(getClass().getResourceAsStream("/images/ladybug-icon.png"));
 
   enum Dir {
     left,
@@ -244,9 +246,11 @@ public class SnakeController {
     gc.setFill(Color.WHITE);
     gc.fillRect(0, 0, WIDTH * TILE, HEIGHT * TILE);
     for (Bug bug : bugs) {
-      gc.setFill(Color.web("#FFA500")); // orange bug
-      // Make the bug slightly smaller and centred for smoother look
-      gc.fillOval(bug.x * TILE + 3, bug.y * TILE + 3, TILE - 6, TILE - 6);
+      if (rand.nextBoolean()) {
+        gc.drawImage(bugImage, (bug.x + 1) * TILE - 2, bug.y * TILE + 2, -(TILE - 4), TILE - 4);
+      } else {
+        gc.drawImage(bugImage, bug.x * TILE + 2, bug.y * TILE + 2, TILE - 4, TILE - 4);
+      }
     }
 
     String[] letters = {"Y", "O", "U"};
