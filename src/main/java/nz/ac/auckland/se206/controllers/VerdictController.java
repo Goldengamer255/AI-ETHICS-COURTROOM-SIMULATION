@@ -102,7 +102,25 @@ public class VerdictController {
     }
   }
 
-  /** Enhanced AI Art Expert personality with balanced, analytical communication style. */
+  /**
+   * Constructs the system prompt for the Judge persona used in the AI ethics trial scenario.
+   *
+   * <p>This prompt defines the Judge's role, tone, and decision-making logic for evaluating the
+   * player's verdict and written rationale. It outlines explicit behavioural rules for how the
+   * Judge should respond depending on the player's input — distinguishing between:
+   *
+   * <ul>
+   *   <li>Correct verdict with correct rationale
+   *   <li>Correct verdict with incorrect or missing rationale
+   *   <li>Incorrect verdict
+   * </ul>
+   *
+   * The Judge is designed to communicate in a concise, authoritative, and impartial manner,
+   * ensuring consistent evaluation of player responses in line with the narrative theme (AI Art
+   * System replacing Michelangelo’s sketches).
+   *
+   * @return a detailed prompt string that defines the Judge's personality and response logic
+   */
   private String getJudgePrompt() {
     return "You are the Judge presiding over this trial. Your role is to evaluate the player's"
         + " written rationale and verdict about the AI Art System replacing Michelangelo's"
@@ -245,7 +263,27 @@ public class VerdictController {
     return result;
   }
 
-  /** Runs the GPT model with a given chat message. */
+  /**
+   * Sends a chat message to the GPT model and returns the model’s generated response.
+   *
+   * <p>This method appends the user’s message to the ongoing chat history, executes the {@link
+   * ChatCompletionRequest}, retrieves the model’s reply, and appends it back to the conversation
+   * context for continuity. It also handles potential API exceptions gracefully.
+   *
+   * <p>Key behaviours:
+   *
+   * <ul>
+   *   <li>Adds the user’s input message to the chat history.
+   *   <li>Executes the chat completion request and retrieves the top {@link Choice} result.
+   *   <li>Appends the model’s response to maintain conversational context.
+   *   <li>Returns the generated {@link ChatMessage} for further processing or display.
+   *   <li>Prints the stack trace and returns {@code null} if an {@link ApiProxyException} occurs.
+   * </ul>
+   *
+   * @param msg the input {@link ChatMessage} representing the user or system message
+   * @return the model’s {@link ChatMessage} response, or {@code null} if the API call fails
+   * @throws ApiProxyException if there is an issue executing the API proxy request
+   */
   private ChatMessage runChatCompletion(ChatMessage msg) throws ApiProxyException {
     chatCompletionRequest.addMessage(msg);
     try {

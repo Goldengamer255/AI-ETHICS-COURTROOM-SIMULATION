@@ -108,6 +108,22 @@ public class SnakeController {
     timerDisplay.play();
   }
 
+  /**
+   * Handles the "Start" button click event to begin the game loop.
+   *
+   * <p>If the game is not already running, this method:
+   *
+   * <ul>
+   *   <li>Sets the game state to active.
+   *   <li>Hides the status label from the screen.
+   *   <li>Registers keyboard input handlers for player movement using the WASD keys.
+   *   <li>Prevents illegal direction reversals (e.g., moving directly from UP to DOWN).
+   *   <li>Starts the game timer to trigger regular updates of the game state.
+   * </ul>
+   *
+   * This method ensures that the game begins only once per session and properly configures input
+   * handling for real-time gameplay.
+   */
   @FXML
   private void onStartClicked() {
     if (gameRunning) {
@@ -148,6 +164,23 @@ public class SnakeController {
     timer.start();
   }
 
+  /**
+   * Resets the game state and prepares a new session.
+   *
+   * <p>This method reinitialises all key gameplay variables to their default states:
+   *
+   * <ul>
+   *   <li>Sets the initial snake direction to {@code RIGHT}.
+   *   <li>Clears previous game flags ({@code gameRunning}, {@code gameOver}, {@code win}).
+   *   <li>Resets the snake to its starting length and centred position.
+   *   <li>Generates a new set of bugs (food items).
+   *   <li>Redraws the start screen and reinitialises the animation timer.
+   * </ul>
+   *
+   * It effectively restarts the game so the player can begin a new round after a win or loss.
+   *
+   * @param gc the {@link GraphicsContext} used for drawing the initial game state
+   */
   private void resetGame(GraphicsContext gc) {
     direction = Dir.RIGHT;
     gameRunning = false;
@@ -162,6 +195,15 @@ public class SnakeController {
     setupAnimation(gc);
   }
 
+  /**
+   * Draws the initial start screen for the game.
+   *
+   * <p>This method clears the canvas and displays a simple message prompting the player to start
+   * the game and showing the movement controls. It fills the background with a light gray colour,
+   * sets the text style, and renders the text at the centre area of the screen.
+   *
+   * @param gc the GraphicsContext used for drawing onto the canvas
+   */
   private void drawStart(GraphicsContext gc) {
     gc.setFill(Color.LIGHTGRAY);
     gc.fillRect(0, 0, WIDTH * TILE, HEIGHT * TILE);
@@ -175,6 +217,24 @@ public class SnakeController {
     context.setAiBugFound(true);
   }
 
+  /**
+   * Sets up the main game animation loop using an {@link AnimationTimer}.
+   *
+   * <p>This method creates a timer that repeatedly calls the {@code tick(GraphicsContext)} method
+   * at a fixed rate defined by {@code SPEED}, ensuring smooth and consistent game updates. The
+   * timer only runs when the game is active ({@code gameRunning == true}) and controls the pacing
+   * of gameplay by comparing the current system time with the last tick time.
+   *
+   * <p>Key behaviours:
+   *
+   * <ul>
+   *   <li>Initialises {@code lastTick} on the first frame to synchronise timing.
+   *   <li>Invokes {@code tick(gc)} once every {@code 1_000_000_000 / SPEED} nanoseconds.
+   *   <li>Pauses automatically when the game is not running.
+   * </ul>
+   *
+   * @param gc the {@link GraphicsContext} used for rendering the game frame
+   */
   private void setupAnimation(GraphicsContext gc) {
     timer =
         new AnimationTimer() {
@@ -196,6 +256,30 @@ public class SnakeController {
         };
   }
 
+  /**
+   * Executes a single frame update (or "tick") of the Snake mini-game.
+   *
+   * <p>This method is repeatedly called by the {@link AnimationTimer} to update game logic and
+   * redraw the scene. It manages the snake’s movement, boundary and collision checks, win/lose
+   * conditions, and triggers UI and narrative responses accordingly.
+   *
+   * <p>Key behaviours:
+   *
+   * <ul>
+   *   <li><b>Game Over Handling:</b> Displays a status message, changes the button to “PLAY AGAIN”,
+   *       and reloads the FXML scene to reset the game.
+   *   <li><b>Movement:</b> Updates the snake’s position based on the current direction.
+   *   <li><b>Boundary Check:</b> Ends the game if the snake moves outside the grid.
+   *   <li><b>Bug Collision:</b> Detects when the snake eats a bug, updates the count, and triggers
+   *       win conditions when all bugs are collected.
+   *   <li><b>Integration:</b> Communicates with {@code GameStateContext} to unlock subsequent AI
+   *       narrative actions (e.g., AI Art System message on win).
+   *   <li><b>Rendering:</b> Clears the canvas, redraws bugs and snake segments, and adds letter
+   *       overlays for the snake body (“Y”, “O”, “U”).
+   * </ul>
+   *
+   * @param gc the {@link GraphicsContext} used to render the current game frame
+   */
   private void tick(GraphicsContext gc) {
     if (gameOver) {
       lblStatus.setVisible(true);
