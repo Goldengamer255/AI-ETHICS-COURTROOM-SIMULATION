@@ -33,7 +33,7 @@
     <!-- Chat Area with dark theme -->
     <TextArea fx:id="txtaChat" editable="false" layoutX="35.0" layoutY="80.0" opacity="0.8" prefHeight="300.0" prefWidth="726.0" style="-fx-background-color: #34495E; -fx-text-fill: #000000; -fx-border-color: #7F8C8D;" wrapText="true">
       <font>
-        <Font size="14.0" />
+        <Font size="16.0" />
       </font>
     </TextArea>
     
