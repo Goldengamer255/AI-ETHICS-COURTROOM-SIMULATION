@@ -76,6 +76,65 @@ public class AiArtSystemController {
         new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTimerDisplay()));
     timerUpdater.setCycleCount(Timeline.INDEFINITE);
     timerUpdater.play();
+
+    // periodically check if player found bug in Snake game
+    Timeline checkBugFound =
+        new Timeline(
+            new KeyFrame(
+                Duration.seconds(1),
+                e -> {
+                  if (GameStateContext.getInstance().isAiBugFound()) {
+                    showDebugMessage();
+                    GameStateContext.getInstance().setAiBugFound(false); // reset
+                  }
+                }));
+    checkBugFound.setCycleCount(Timeline.INDEFINITE);
+    checkBugFound.play();
+  }
+
+  private void typeText(String text) {
+    new Thread(
+            () -> {
+              for (char c : text.toCharArray()) {
+                Platform.runLater(() -> txtaChat.appendText(String.valueOf(c)));
+                try {
+                  Thread.sleep(25);
+                } catch (InterruptedException ignored) {
+                }
+              }
+              Platform.runLater(() -> txtaChat.appendText("\n"));
+            })
+        .start();
+  }
+
+  private void showDebugMessage() {
+    Platform.runLater(
+        () -> {
+          String aiPrompt = GameStateContext.getInstance().getAiDefendantPrompt();
+          String message;
+          String color =
+              aiPrompt != null && aiPrompt.toLowerCase().contains("ethics")
+                  ? "#FFD700" // golden for ethics logs
+                  : "#00FF6F"; // green for system logs
+
+          txtaChat.setStyle(
+              "-fx-font-family: 'Consolas'; -fx-font-size: 13; -fx-text-fill: " + color + ";");
+
+          if (aiPrompt != null && aiPrompt.toLowerCase().contains("optimization")) {
+            message = "[SYSTEM_LOG]: Bug detected in optimization protocol — patch successful.";
+          } else if (aiPrompt != null && aiPrompt.toLowerCase().contains("ethics")) {
+            message = "[DEBUG]: Ethical constraint routine repaired — anomaly resolved.";
+          } else {
+            message = "[LOG]: Bug successfully found and neutralised.";
+          }
+
+          // Preserve previous chat styling
+          String styledMessage = "\n" + "[SYSTEM_LOG]:> " + message + "\n";
+
+          // Temporarily make it look like terminal text
+          txtaChat.setFont(javafx.scene.text.Font.font("Consolas", 13));
+          txtaChat.appendText(styledMessage);
+        });
   }
 
   /** Updates the timer display continuously. */

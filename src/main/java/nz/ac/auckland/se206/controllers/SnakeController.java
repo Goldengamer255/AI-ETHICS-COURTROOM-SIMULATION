@@ -20,10 +20,11 @@ import javafx.scene.image.Image;
 import javafx.scene.layout.AnchorPane;
 import javafx.scene.paint.Color;
 import javafx.scene.text.Font;
-import javafx.scene.text.Text;
 import javafx.stage.Stage;
 import javafx.util.Duration;
+import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.GameTimer;
+import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class SnakeController {
 
@@ -32,14 +33,11 @@ public class SnakeController {
   @FXML private Button btnStart;
   @FXML private Button btnReturn;
   @FXML private Label lblTimer;
-  @FXML private Text lblInstruction;
   @FXML private Label lblStatus;
 
   // game constants
-  private static final int TILE = 20, SPEED = 6;
+  private static final int TILE = 30, SPEED = 6;
   private static final int WIDTH = 400 / TILE, HEIGHT = 400 / TILE;
-  private int bugsCaught = 0;
-  private final int TOTAL_BUGS = 3;
   private Dir direction = Dir.right;
   private boolean gameRunning = false;
   private boolean gameOver = false;
@@ -49,6 +47,7 @@ public class SnakeController {
   private final Random rand = new Random();
   private AnimationTimer timer;
   private GameTimer gameTimer = GameTimer.getInstance();
+  private GameStateContext context = GameStateContext.getInstance();
   private Image bugImage = new Image(getClass().getResourceAsStream("/images/ladybug-icon.png"));
 
   enum Dir {
@@ -111,7 +110,7 @@ public class SnakeController {
   private void onStartClicked() {
     if (gameRunning) return;
     gameRunning = true;
-    lblStatus.setVisible(true);
+    lblStatus.setVisible(false);
     root.requestFocus();
 
     root.setOnKeyPressed(
@@ -144,12 +143,6 @@ public class SnakeController {
     win = false;
     snake.clear();
     for (int i = 0; i < 3; i++) snake.add(new Corner(WIDTH / 2, HEIGHT / 2));
-
-    bugsCaught = 0;
-    lblStatus.setVisible(false);
-    lblStatus.setTextFill(Color.BLACK);
-    lblStatus.setText("You found 0 bug");
-
     newBugs();
     drawStart(gc);
     setupAnimation(gc);
@@ -161,6 +154,12 @@ public class SnakeController {
     gc.setFill(Color.BLACK);
     gc.setFont(new Font(20));
     gc.fillText("Press START to begin", 80, HEIGHT * TILE / 2);
+  }
+
+  private void onGameWon() {
+    // Store a flag or directly trigger AI message
+    context.setAiBugFound(true);
+    TextToSpeech.speak("System debug completed"); // optional sound feedback
   }
 
   private void setupAnimation(GraphicsContext gc) {
@@ -243,17 +242,15 @@ public class SnakeController {
       double dy = (snake.get(0).y - bug.y);
       if (Math.abs(dx) < 1 && Math.abs(dy) < 1) {
         bugs.remove(bug);
-        bugsCaught++;
-
-        if (bugsCaught < TOTAL_BUGS) {
-          lblStatus.setTextFill(Color.BLACK);
-          lblStatus.setText("You found " + bugsCaught + (bugsCaught == 1 ? " bug" : " bugs"));
-        } else {
+        if (bugs.isEmpty()) {
           gameOver = true;
           win = true;
           lblStatus.setTextFill(Color.GREEN);
-          lblStatus.setText("You found all " + TOTAL_BUGS + " bugs!");
+          lblStatus.setText("You found all 3 bugs!");
           btnStart.setDisable(true);
+
+          // 🔧 Trigger AI Art System message after winning
+          onGameWon();
         }
         break;
       }

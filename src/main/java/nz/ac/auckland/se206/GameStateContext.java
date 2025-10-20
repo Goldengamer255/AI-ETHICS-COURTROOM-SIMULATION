@@ -156,6 +156,16 @@ public class GameStateContext {
     return stage;
   }
 
+  private boolean aiBugFound = false;
+
+  public boolean isAiBugFound() {
+    return aiBugFound;
+  }
+
+  public void setAiBugFound(boolean value) {
+    aiBugFound = value;
+  }
+
   /** Gets the remaining time in seconds. */
   public int getTimeRemaining() {
     return getInstance().getTimer().getTimeRemaining();
