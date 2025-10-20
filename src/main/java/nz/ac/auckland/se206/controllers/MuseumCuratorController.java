@@ -5,6 +5,7 @@ import java.util.List;
 import java.util.Map;
 import javafx.animation.KeyFrame;
 import javafx.animation.Timeline;
+import javafx.application.Platform;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -64,6 +65,14 @@ public class MuseumCuratorController {
 
     setProfession("Museum Curator");
 
+    // Auto-scroll chat area to bottom whenever text changes
+    txtaChat
+        .textProperty()
+        .addListener(
+            (obs, oldText, newText) -> {
+              txtaChat.setScrollTop(Double.MAX_VALUE);
+            });
+
     // Update timer display every second
     Timeline timerUpdater =
         new Timeline(new KeyFrame(Duration.seconds(1), e -> updateTimerDisplay()));
@@ -97,6 +106,8 @@ public class MuseumCuratorController {
         txtaChat.appendText(msg + "\n\n");
       }
     }
+    // Force auto-scroll once the UI finishes updating
+    Platform.runLater(() -> txtaChat.setScrollTop(Double.MAX_VALUE));
   }
 
   /** Generates the system prompt based on the participant role. */

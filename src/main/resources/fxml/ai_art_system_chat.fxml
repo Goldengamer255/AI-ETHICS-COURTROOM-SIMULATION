@@ -35,7 +35,7 @@
     <!-- Chat Area with dark theme -->
     <TextArea fx:id="txtaChat" editable="false" layoutX="35.0" layoutY="80.0" opacity="0.8" prefHeight="300.0" prefWidth="726.0" style="-fx-background-color: #34495E; -fx-text-fill: #000000; -fx-border-color: #7F8C8D;" wrapText="true">
       <font>
-        <Font size="14.0" />
+        <Font size="16.0" />
       </font>
     </TextArea>
     
@@ -65,7 +65,7 @@
         <Font name="Arial Rounded MT Bold" size="12.0" />
       </font>
     </Button>
-      <Button fx:id="btnSnake" layoutX="237.0" layoutY="562.0" mnemonicParsing="false" onAction="#onPlaySnakeClicked" prefHeight="50.0" prefWidth="323.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #D2691E; -fx-border-width: 0;" text="DEBUG THE AI ART SYSTEM">
+      <Button fx:id="btnSnake" layoutX="237.0" layoutY="562.0" mnemonicParsing="false" onAction="#onPlaySnakeClicked" prefHeight="50.0" prefWidth="323.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #D2691E; -fx-border-width: 0;" text="Catch the Bug inside the Ai Art System!">
          <font>
             <Font name="System Bold" size="47.0" />
          </font>

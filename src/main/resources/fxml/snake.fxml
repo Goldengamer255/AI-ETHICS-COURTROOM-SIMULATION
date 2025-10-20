@@ -8,6 +8,7 @@
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.shape.Rectangle?>
 <?import javafx.scene.text.Font?>
+<?import javafx.scene.text.Text?>
 
 <AnchorPane fx:id="root" prefHeight="600" prefWidth="800" style="-fx-background-color: linear-gradient(to bottom right,#e8ecf3,#ffffff);" xmlns="http://javafx.com/javafx/24.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="nz.ac.auckland.se206.controllers.SnakeController">
    <children>
@@ -19,9 +20,8 @@
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="598.0" layoutX="12.0" layoutY="6.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="842.0" />
       <Canvas fx:id="canvas" height="400" layoutX="62.0" layoutY="24.0" width="400" />
       <Label fx:id="lblTimer" layoutX="620" layoutY="20" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Time Remaining: 00:00" />
-      <Label fx:id="lblInstruction" layoutX="558.0" layoutY="96.0" style="-fx-font-size: 20px; -fx-text-fill: #333333;" text="Catch the bug!" />
-      <Label fx:id="lblStatus" layoutX="467.0" layoutY="151.0" prefWidth="300" style="-fx-font-size: 24px; -fx-font-weight: bold;" textFill="GREEN" visible="false" />
-      <Button fx:id="btnStart" layoutX="209.0" layoutY="444.0" onAction="#onStartClicked" prefHeight="44.0" prefWidth="106.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 16px;" text="START">
+      <Label fx:id="lblStatus" alignment="CENTER" layoutX="549.0" layoutY="216.0" prefWidth="300" style="-fx-font-size: 24px; -fx-font-weight: bold;" textAlignment="CENTER" textFill="GREEN" />
+      <Button fx:id="btnStart" layoutX="179.0" layoutY="444.0" onAction="#onStartClicked" prefHeight="44.0" prefWidth="167.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 16px;" text="START">
          <font>
             <Font size="48.0" />
          </font>
@@ -31,5 +31,10 @@
             <Font name="System Bold" size="48.0" />
          </font>
       </Button>
+      <Text fx:id="lblInstruction" layoutX="541.0" layoutY="123.0" strokeType="OUTSIDE" strokeWidth="0.0" text="CATCH THE BUGS INSIDE TO DECODE AI ART SYSTEM AND FIND ANSWERS." textAlignment="CENTER" wrappingWidth="316.13671875">
+         <font>
+            <Font name="Arial Rounded MT Bold" size="14.0" />
+         </font>
+      </Text>
    </children>
 </AnchorPane>
