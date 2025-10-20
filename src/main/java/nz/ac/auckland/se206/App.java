@@ -1,6 +1,8 @@
 package nz.ac.auckland.se206;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
@@ -22,6 +24,10 @@ import nz.ac.auckland.se206.controllers.VerdictController;
 public class App extends Application {
 
   private static Scene scene;
+
+  // Preloaded FXML caches
+  private static Map<String, Parent> fxmlCache = new HashMap<>();
+  private static Map<String, Object> controllerCache = new HashMap<>();
 
   /**
    * The main method that launches the TrialAI application.
@@ -100,43 +106,53 @@ public class App extends Application {
    */
   public static void openChat(String rectangleId, Stage stage) throws IOException {
     String fileName = "";
+    String key = "";
+
     switch (rectangleId) {
       case "rectAiDefendant":
         fileName = "/fxml/ai_art_system_chat.fxml";
+        key = "ai_art_system_chat";
         break;
       case "rectHumanWitness":
         fileName = "/fxml/museum_curator_chat.fxml";
+        key = "museum_curator_chat";
         break;
       case "rectAiWitness":
         fileName = "/fxml/ai_art_expert_chat.fxml";
+        key = "ai_art_expert_chat";
         break;
       case "Judge":
         fileName = "/fxml/judge_chat.fxml";
         break;
-      default:
-        break;
     }
+
+    // Always reload the FXML to get a fresh root
     FXMLLoader loader = new FXMLLoader(App.class.getResource(fileName));
     Parent root = loader.load();
 
+    // Retrieve or update controller cache (so we can keep chat data)
+    Object controller = controllerCache.get(key);
+    if (controller == null) {
+      controllerCache.put(key, loader.getController());
+    } else {
+      controller = loader.getController();
+      controllerCache.put(key, controller);
+    }
+
+    // Restore chat history (from GameStateContext)
     switch (rectangleId) {
       case "rectAiDefendant":
-        AiArtSystemController systemController = loader.getController();
-        systemController.loadChatHistory();
+        ((AiArtSystemController) controller).loadChatHistory();
         break;
       case "rectHumanWitness":
-        MuseumCuratorController curatorController = loader.getController();
-        curatorController.loadChatHistory();
+        ((MuseumCuratorController) controller).loadChatHistory();
         break;
       case "rectAiWitness":
-        AiArtExpertController expertController = loader.getController();
-        expertController.loadChatHistory();
-        break;
-      default:
+        ((AiArtExpertController) controller).loadChatHistory();
         break;
     }
 
-    // open the chosen chat scene
+    // Use the new root safely
     scene = new Scene(root);
     stage.setScene(scene);
     stage.show();
@@ -157,6 +173,28 @@ public class App extends Application {
     stage.show();
     root.requestFocus();
     GameStateContext.getInstance().setStage(stage);
+
+    // Preload major FXMLs
+    new Thread(App::preloadFxmls).start();
+  }
+
+  /** Preloads main FXML files to improve scene-switching performance. */
+  private static void preloadFxmls() {
+    String[] fxmlFiles = {
+      "ai_art_expert_chat", "ai_art_system_chat", "museum_curator_chat", "verdict"
+    };
+
+    for (String file : fxmlFiles) {
+      try {
+        FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/" + file + ".fxml"));
+        Parent root = loader.load();
+        fxmlCache.put(file, root);
+        controllerCache.put(file, loader.getController());
+      } catch (IOException e) {
+        System.err.println("Failed to preload: " + file);
+        e.printStackTrace();
+      }
+    }
   }
 
   /**
@@ -165,12 +203,19 @@ public class App extends Application {
    * @param event the mouse event that triggered the method
    */
   public static void openVerdictChat() throws IOException {
-    FXMLLoader loader = new FXMLLoader(App.class.getResource("/fxml/verdict.fxml"));
-    Parent root = loader.load();
+    Parent root = fxmlCache.getOrDefault("verdict", null);
+    FXMLLoader loader;
+
+    if (root == null) {
+      loader = new FXMLLoader(App.class.getResource("/fxml/verdict.fxml"));
+      root = loader.load();
+    } else {
+      loader = new FXMLLoader(App.class.getResource("/fxml/verdict.fxml"));
+      loader.setRoot(root);
+    }
 
     VerdictController verdictController = loader.getController();
 
-    // open the verdict chat scene
     Stage stage = (Stage) GameStateContext.getInstance().getStage();
     scene = new Scene(root);
     stage.setScene(scene);
