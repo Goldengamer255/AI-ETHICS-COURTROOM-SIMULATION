@@ -35,7 +35,7 @@ public class SnakeController {
   @FXML private Label lblStatus;
 
   // game constants
-  private static final int TILE = 30, SPEED = 6;
+  private static final int TILE = 20, SPEED = 6;
   private static final int WIDTH = 400 / TILE, HEIGHT = 400 / TILE;
   private Dir direction = Dir.right;
   private boolean gameRunning = false;
