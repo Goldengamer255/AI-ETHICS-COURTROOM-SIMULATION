@@ -159,8 +159,9 @@ public class GameStateContext {
   // ==== Snake game / AI Art System integration ====
   private int bugCount = 0;
   private boolean aiBugFound = false;
+  private boolean snakeGameButtonDisabled = false;
+  private String aiSystemLogMessage = null;
 
-  // Tracks how many bugs have been caught in Snake
   public int getBugCount() {
     return bugCount;
   }
@@ -169,13 +170,30 @@ public class GameStateContext {
     this.bugCount = bugCount;
   }
 
-  // Used to signal that all bugs have been caught (trigger AI response)
   public boolean isAiBugFound() {
     return aiBugFound;
   }
 
   public void setAiBugFound(boolean aiBugFound) {
     this.aiBugFound = aiBugFound;
+  }
+
+  // Whether the "Play Snake" button is disabled
+  public boolean isSnakeGameButtonDisabled() {
+    return snakeGameButtonDisabled;
+  }
+
+  public void setSnakeGameButtonDisabled(boolean disabled) {
+    this.snakeGameButtonDisabled = disabled;
+  }
+
+  // To store AI's debug message so it persists
+  public String getAiSystemLogMessage() {
+    return aiSystemLogMessage;
+  }
+
+  public void setAiSystemLogMessage(String message) {
+    this.aiSystemLogMessage = message;
   }
 
   /** Gets the remaining time in seconds. */

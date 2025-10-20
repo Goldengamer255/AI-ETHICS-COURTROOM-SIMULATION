@@ -24,7 +24,6 @@ import javafx.stage.Stage;
 import javafx.util.Duration;
 import nz.ac.auckland.se206.GameStateContext;
 import nz.ac.auckland.se206.GameTimer;
-import nz.ac.auckland.se206.speech.TextToSpeech;
 
 public class SnakeController {
 
@@ -161,7 +160,6 @@ public class SnakeController {
   private void onGameWon() {
     // Store a flag or directly trigger AI message
     context.setAiBugFound(true);
-    TextToSpeech.speak("System debug completed"); // optional sound feedback
   }
 
   private void setupAnimation(GraphicsContext gc) {
@@ -248,6 +246,11 @@ public class SnakeController {
         context.setBugCount(bugsCaught);
         if (bugs.isEmpty()) {
           context.setAiBugFound(true);
+          context.setSnakeGameButtonDisabled(true);
+          context.setAiSystemLogMessage(
+              "YOU FOUND A BUG: \n"
+                  + " [SYSTEM_LOG]: Bug detected in optimisation module — reveals AI's disregard"
+                  + " for cultural preservation values.");
           gameOver = true;
           win = true;
           lblStatus.setTextFill(Color.GREEN);
