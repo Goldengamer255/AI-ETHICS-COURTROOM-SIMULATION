@@ -161,7 +161,7 @@ public class AiArtSystemController {
     }
   }
 
-  /** loads chat history */
+  /** loads chat history. */
   public void loadChatHistory() {
     txtaChat.clear();
     List<String> history = conversationHistory.get("AI Art System");
@@ -411,7 +411,7 @@ public class AiArtSystemController {
   /**
    * Handles Play Snake button click to navigate to snake game.
    *
-   * @throws IOException
+   * @throws IOException if FXML file not found
    */
   @FXML
   private void onPlaySnakeClicked(ActionEvent event) throws IOException {

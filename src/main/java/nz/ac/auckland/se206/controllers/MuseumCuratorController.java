@@ -101,7 +101,7 @@ public class MuseumCuratorController {
     }
   }
 
-  /** loads chat history */
+  /** loads chat history. */
   public void loadChatHistory() {
     txtaChat.clear();
     List<String> history = conversationHistory.get("Museum Curator");

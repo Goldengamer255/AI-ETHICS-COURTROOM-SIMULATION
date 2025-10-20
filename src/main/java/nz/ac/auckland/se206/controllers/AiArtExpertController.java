@@ -95,7 +95,7 @@ public class AiArtExpertController {
     }
   }
 
-  /** loads chat history */
+  /** loads chat history. */
   public void loadChatHistory() {
     txtaChat.clear();
     List<String> history = conversationHistory.get("AI Art Expert");
