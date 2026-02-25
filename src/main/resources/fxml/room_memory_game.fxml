@@ -18,7 +18,7 @@
             <Image url="@../images/memorygameimg.png" />
          </image>
       </ImageView>
-      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="598.0" layoutX="14.0" layoutY="11.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="842.0" />
+      <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="593.0" layoutX="14.0" layoutY="13.0" opacity="0.8" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="842.0" />
       <VBox layoutX="38.0" layoutY="39.0" prefHeight="299.0" prefWidth="452.0">
          <children>
             <HBox prefHeight="100.0" prefWidth="200.0">
@@ -53,7 +53,7 @@
             <Font name="Arial Rounded MT Bold" size="18.0" />
          </font>
       </Label>
-   <Button fx:id="btnEnterSecondRoom" layoutX="719.0" layoutY="552.0" mnemonicParsing="false" onAction="#onReturnToAiExpert" prefHeight="50.0" prefWidth="125.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #D2691E; -fx-border-width: 0;" text="RETURN">
+   <Button fx:id="btnEnterSecondRoom" layoutX="719.0" layoutY="539.0" mnemonicParsing="false" onAction="#onReturnToAiExpert" prefHeight="50.0" prefWidth="125.0" style="-fx-background-color: #000000; -fx-text-fill: white; -fx-font-family: Lexend; -fx-font-size: 16px; -fx-border-color: #D2691E; -fx-border-width: 0;" text="RETURN">
          <font>
             <Font name="System Bold" size="47.0" />
          </font>
