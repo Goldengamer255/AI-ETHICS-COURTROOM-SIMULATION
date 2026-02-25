@@ -43,6 +43,7 @@ public class AiArtSystemController {
   @FXML private Button btnSend;
   @FXML private Button btnReturn;
   @FXML private Label lblTimer;
+  @FXML private Button btnSnake;
   // Interactable elements
   @FXML private Parent chatRoot;
 
@@ -101,15 +102,22 @@ public class AiArtSystemController {
                 }));
     bugCheck.setCycleCount(Timeline.INDEFINITE);
     bugCheck.play();
-  }
 
-  private void showBugProgressMessage(int count) {
-    Platform.runLater(
-        () -> {
-          txtaChat.setFont(javafx.scene.text.Font.font("Consolas", 13));
-          String message = "\nYou found " + count + (count == 1 ? " bug!" : " bugs!") + "\n";
-          txtaChat.appendText(message);
-        });
+    // --- Restore Snake game state when returning to chat ---
+    GameStateContext ctx = GameStateContext.getInstance();
+
+    // Restore previous system log if available
+    String savedMessage = ctx.getAiSystemLogMessage();
+
+    // Disable the game button if needed
+    if (ctx.isSnakeGameButtonDisabled()) {
+      btnSnake.setDisable(false);
+      btnSnake.setText("Game Completed, Replay?");
+      // Update conversation history to record this event
+      List<String> currentHistory = conversationHistory.get("AI Art System");
+      currentHistory.add(savedMessage);
+      conversationHistory.put("AI Art System", currentHistory);
+    }
   }
 
   private void showFinalDebugMessage() {
@@ -153,7 +161,7 @@ public class AiArtSystemController {
     }
   }
 
-  /** loads chat history */
+  /** loads chat history. */
   public void loadChatHistory() {
     txtaChat.clear();
     List<String> history = conversationHistory.get("AI Art System");
@@ -238,7 +246,10 @@ public class AiArtSystemController {
         + " responses under 25 words. CONTEXTUAL AWARENESS: React to others' statements. If"
         + " curator mentions poverty/expired milk, reference helping museum revenue. If"
         + " expert criticizes ethics, defend with utilitarian logic. Always justify with"
-        + " data.";
+        + " data. If the player talks about anything like interactable element or find the"
+        + " bugs interactable element or similar then say that you were trying to fix bugs"
+        + " in your code to improve performance due to an error and your actions about"
+        + " replacing the historical artwork for futuristic artwork were most likely wrong.";
   }
 
   /** Sets the participant based on rectangle ID. */
@@ -400,7 +411,7 @@ public class AiArtSystemController {
   /**
    * Handles Play Snake button click to navigate to snake game.
    *
-   * @throws IOException
+   * @throws IOException if FXML file not found
    */
   @FXML
   private void onPlaySnakeClicked(ActionEvent event) throws IOException {

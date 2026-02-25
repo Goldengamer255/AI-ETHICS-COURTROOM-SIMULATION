@@ -18,9 +18,9 @@
          </image>
       </ImageView>
       <Rectangle arcHeight="5.0" arcWidth="5.0" fill="WHITE" height="587.0" layoutX="27.0" layoutY="17.0" opacity="0.85" stroke="BLACK" strokeType="INSIDE" strokeWidth="0.0" width="798.0" />
-      <Canvas fx:id="canvas" height="400" layoutX="62.0" layoutY="24.0" width="400" />
+      <Canvas fx:id="canvas" height="400" layoutX="62.0" layoutY="58.0" width="400" />
       <Label fx:id="lblTimer" layoutX="630.0" layoutY="46.0" style="-fx-font-size: 16px; -fx-font-weight: bold;" text="Time Remaining: 00:00" />
-      <Label fx:id="lblStatus" alignment="CENTER" layoutX="549.0" layoutY="216.0" prefWidth="300" style="-fx-font-size: 24px; -fx-font-weight: bold;" textAlignment="CENTER" textFill="GREEN" />
+      <Label fx:id="lblStatus" alignment="CENTER" layoutX="495.0" layoutY="204.0" prefWidth="300" style="-fx-font-size: 24px; -fx-font-weight: bold;" textAlignment="CENTER" textFill="GREEN" />
       <Button fx:id="btnStart" layoutX="179.0" layoutY="477.0" onAction="#onStartClicked" prefHeight="44.0" prefWidth="167.0" style="-fx-background-color: black; -fx-text-fill: white; -fx-font-size: 16px;" text="START">
          <font>
             <Font size="48.0" />

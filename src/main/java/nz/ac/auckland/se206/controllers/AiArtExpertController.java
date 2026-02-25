@@ -95,7 +95,7 @@ public class AiArtExpertController {
     }
   }
 
-  /** loads chat history */
+  /** loads chat history. */
   public void loadChatHistory() {
     txtaChat.clear();
     List<String> history = conversationHistory.get("AI Art Expert");
@@ -108,7 +108,22 @@ public class AiArtExpertController {
     Platform.runLater(() -> txtaChat.setScrollTop(Double.MAX_VALUE));
   }
 
-  /** Generates the system prompt based on the participant role. */
+  /**
+   * Builds the system prompt that defines the narrative and contextual setup for the AI ethics
+   * trial.
+   *
+   * <p>This method establishes the shared courtroom context — including the trial background,
+   * participants' awareness of all ongoing conversations, and the incident involving the AI Art
+   * System replacing Michelangelo’s sketches. It then extends this base context depending on the
+   * participant’s role, ensuring each AI agent (e.g., AI Art Expert) receives the appropriate
+   * behavioural and conversational context.
+   *
+   * <p>The resulting prompt guides the LLM’s behaviour to maintain coherence, role awareness, and
+   * consistent references across all trial interactions.
+   *
+   * @return a fully constructed prompt string combining the base courtroom context with
+   *     role-specific and memory-based contextual information
+   */
   private String getSystemPrompt() {
     GameStateContext context = RoomController.getContext();
     String baseContext =
@@ -179,7 +194,11 @@ public class AiArtExpertController {
         + " Offer solutions and middle ground. Keep responses under 25 words. CONTEXTUAL"
         + " AWARENESS: Mediate between AI's logic and curator's emotion. Acknowledge AI's"
         + " technical competence while supporting curator's cultural concerns. Suggest how"
-        + " AI could have been programmed better with cultural ethics.";
+        + " AI could have been programmed better with cultural ethics. If the player brings"
+        + " up the interactable element, or interactable element memory game, or decoding"
+        + " ,finding bugs game, or anything similar, say there has been a bug in the AI's code"
+        + " that led to unintended consequences in its thinking and judgement when it"
+        + " replaced all the historical artwork with futuristic artwork.";
   }
 
   /** Sets the participant based on rectangle ID. */

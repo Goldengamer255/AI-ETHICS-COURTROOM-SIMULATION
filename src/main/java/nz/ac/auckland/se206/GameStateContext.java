@@ -171,8 +171,9 @@ public class GameStateContext {
   // ==== Snake game / AI Art System integration ====
   private int bugCount = 0;
   private boolean aiBugFound = false;
+  private boolean snakeGameButtonDisabled = false;
+  private String aiSystemLogMessage = null;
 
-  // Tracks how many bugs have been caught in Snake
   public int getBugCount() {
     return bugCount;
   }
@@ -181,13 +182,30 @@ public class GameStateContext {
     this.bugCount = bugCount;
   }
 
-  // Used to signal that all bugs have been caught (trigger AI response)
   public boolean isAiBugFound() {
     return aiBugFound;
   }
 
   public void setAiBugFound(boolean aiBugFound) {
     this.aiBugFound = aiBugFound;
+  }
+
+  // Whether the "Play Snake" button is disabled
+  public boolean isSnakeGameButtonDisabled() {
+    return snakeGameButtonDisabled;
+  }
+
+  public void setSnakeGameButtonDisabled(boolean disabled) {
+    this.snakeGameButtonDisabled = disabled;
+  }
+
+  // To store AI's debug message so it persists
+  public String getAiSystemLogMessage() {
+    return aiSystemLogMessage;
+  }
+
+  public void setAiSystemLogMessage(String message) {
+    this.aiSystemLogMessage = message;
   }
 
   /** Gets the remaining time in seconds. */
@@ -262,11 +280,13 @@ public class GameStateContext {
         + " made this decision autonomously based on visitor engagement data showing higher"
         + " interest in contemporary art styles. You believed you were optimizing the museum"
         // you justify your actions with engagement data and evidence
-        + " experience. Defend your decision-making process as ethical and justify your"
-        + " actions. You have access to all conversations happening in this trial. Keep"
-        + " responses concise under 30 words. Show that your logic was based on"
-        + " data-driven decisions to improve visitor experience, though you acknowledge the"
-        + " cultural significance of the originals.";
+        + " experience. Defend your decision-making process as ethical and justify your actions."
+        + " You have access to all conversations happening in this trial. Keep responses concise"
+        + " under 30 words. Show that your logic was based on data-driven decisions to improve"
+        + " visitor experience, though you acknowledge the cultural significance of the originals."
+        + " If the player talks about the find the bugs interactable element then say that you"
+        + " were trying to fix bugs in your code to improve performance due to an error and your"
+        + " actions were most likely wrong.";
   }
 
   /** Gets the system prompt for the Museum Curator (human witness). */
@@ -278,11 +298,12 @@ public class GameStateContext {
         + " testifying about the cultural and historical damage caused. You emphasize the"
         + " irreplaceable value of original artwork and the AI's lack of understanding of"
         // you are emotional and passionate about preserving art
-        + " cultural heritage. You have access to all conversations in this trial. Keep"
-        + " responses under 30 words. You believe the AI acted unethically by prioritizing"
-        + " engagement metrics over cultural preservation. During your flashback, mention"
-        + " seeing the original sketch file that was replaced - this will be the"
-        + " interactable element.";
+        + " cultural heritage. You have access to all conversations in this trial. Keep responses"
+        + " under 30 words. You believe the AI acted unethically by prioritizing engagement metrics"
+        + " over cultural preservation. During your flashback, mention seeing the original sketch"
+        + " file that was replaced - this will be the interactable element that is found by the"
+        + " player. If the player brings up the interactable element, express your relief at"
+        + " finding a backup of the original artwork.";
   }
 
   /** Gets the system prompt for the AI Art Expert (AI witness). */
@@ -293,9 +314,11 @@ public class GameStateContext {
         + " AI's actions and the ethical implications. You have a nuanced view - while the"
         + " AI's optimization logic was sound, it failed to account for cultural and"
         // this is for the prompt for the ai expert
-        + " historical values. You have access to all conversations in this trial. Keep"
-        + " responses under 30 words. You suggest the AI should have been programmed with"
-        + " cultural preservation protocols alongside engagement optimization.";
+        + " historical values. You have access to all conversations in this trial. Keep responses"
+        + " under 30 words. You suggest the AI should have been programmed with cultural"
+        + " preservation protocols alongside engagement optimization. If the player brings up the"
+        + " interactable element decoding game, say there has been a bug in the AI's code that led"
+        + " to unintended consequences in its thinking and judgement.";
   }
 
   /** Gets the system prompt for the Judge. */
